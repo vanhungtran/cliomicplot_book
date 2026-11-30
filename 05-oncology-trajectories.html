@@ -819,9 +819,9 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="one-way-anova-testing-across-time-points-stat.test-anova" class="level4">
-<h4 class="anchored" data-anchor-id="one-way-anova-testing-across-time-points-stat.test-anova">One-Way ANOVA Testing Across Time Points (<code>stat.test = "anova"</code>)</h4>
-<p>When evaluating trials with multiple treatment arms (or when reporting an omnibus test across groups at each time point), setting <code>stat.test = "anova"</code> computes one-way ANOVA per visit and displays one omnibus <span class="math inline">P</span>-value:</p>
+<section id="longitudinal-repeated-measures-anova-across-the-whole-trajectory-stat.test-anova" class="level4">
+<h4 class="anchored" data-anchor-id="longitudinal-repeated-measures-anova-across-the-whole-trajectory-stat.test-anova">Longitudinal Repeated-Measures ANOVA Across the Whole Trajectory (<code>stat.test = "anova"</code>)</h4>
+<p>Unlike pairwise comparisons that evaluate between-arm differences at each individual visit, longitudinal ANOVA evaluates whether treatment arms differ across the complete time course. Setting <code>stat.test = "anova"</code> computes a two-way repeated-measures ANOVA (<code>Score ~ Treatment * Visit + Error(Subject/Visit)</code>) and renders a single omnibus <span class="math inline">P</span>-value for the Treatment <span class="math inline">\times</span> Time interaction spanning across all study visits:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
@@ -838,18 +838,17 @@ window.Quarto = {
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span>,</span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.label     =</span> <span class="st">"p.format"</span></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with One-Way ANOVA P-Values"</span>,</span>
-<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value computed across treatment arms at each visit"</span>,</span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with Repeated-Measures ANOVA"</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value testing Treatment × Time interaction across the trial"</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1631,9 +1630,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a><span class="fu">#### One-Way ANOVA Testing Across Time Points (`stat.test = "anova"`)</span></span>
+<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Longitudinal Repeated-Measures ANOVA Across the Whole Trajectory (`stat.test = "anova"`)</span></span>
 <span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>When evaluating trials with multiple treatment arms (or when reporting an omnibus test across groups at each time point), setting <span class="in">`stat.test = "anova"`</span> computes one-way ANOVA per visit and displays one omnibus $P$-value:</span>
+<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a>Unlike pairwise comparisons that evaluate between-arm differences at each individual visit, longitudinal ANOVA evaluates whether treatment arms differ across the complete time course. Setting <span class="in">`stat.test = "anova"`</span> computes a two-way repeated-measures ANOVA (<span class="in">`Score ~ Treatment * Visit + Error(Subject/Visit)`</span>) and renders a single omnibus $P$-value for the Treatment $\times$ Time interaction spanning across all study visits:</span>
 <span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-anova, fig.width=8.5, fig.height=5.6}</span></span>
 <span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a>p_traj_anova <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
@@ -1649,19 +1648,18 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb9-271"><a href="#cb9-271" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
 <span id="cb9-272"><a href="#cb9-272" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
 <span id="cb9-273"><a href="#cb9-273" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
-<span id="cb9-274"><a href="#cb9-274" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span>,</span>
-<span id="cb9-275"><a href="#cb9-275" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.label     =</span> <span class="st">"p.format"</span></span>
-<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-277"><a href="#cb9-277" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-279"><a href="#cb9-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with One-Way ANOVA P-Values"</span>,</span>
-<span id="cb9-280"><a href="#cb9-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value computed across treatment arms at each visit"</span>,</span>
-<span id="cb9-281"><a href="#cb9-281" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb9-282"><a href="#cb9-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb9-283"><a href="#cb9-283" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-284"><a href="#cb9-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-285"><a href="#cb9-285" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span>
-<span id="cb9-286"><a href="#cb9-286" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb9-274"><a href="#cb9-274" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span></span>
+<span id="cb9-275"><a href="#cb9-275" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-277"><a href="#cb9-277" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with Repeated-Measures ANOVA"</span>,</span>
+<span id="cb9-279"><a href="#cb9-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value testing Treatment × Time interaction across the trial"</span>,</span>
+<span id="cb9-280"><a href="#cb9-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
+<span id="cb9-281"><a href="#cb9-281" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
+<span id="cb9-282"><a href="#cb9-282" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-283"><a href="#cb9-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-284"><a href="#cb9-284" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span>
+<span id="cb9-285"><a href="#cb9-285" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
