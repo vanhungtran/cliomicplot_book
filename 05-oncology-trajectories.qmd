@@ -182,21 +182,23 @@ p_traj_step3 <- cliplot(
 p_traj_step3
 ```
 
-### Step 4: Add Statistical Significance Comparisons Across All Time Points
+### Step 4: Add Statistical Significance Comparisons and Confidence Intervals
 
-`type_trajectory()` provides built-in statistical testing across longitudinal visits via `stat.test`:
-- **Pairwise Comparisons (`stat.test = "t.test"` or `"wilcox.test"`)**: Evaluates between-arm differences at each visit and renders comparison brackets with formatted $P$-values (`stat.label = "p.nature"`, `"p.format"`, or `"p.signif"`).
-- **Omnibus Multi-Group Testing (`stat.test = "anova"` or `"kruskal.test"`)**: Computes one-way ANOVA across treatment arms at each time point and displays a single omnibus $P$-value above each visit.
+`type_trajectory()` provides built-in statistical testing across longitudinal visits via `stat.test` and confidence interval options:
+- **Pairwise Comparisons with 95% CIs (`stat.test = "t.test"`, `stat.ci = TRUE`)**: Evaluates between-arm differences at each visit and renders comparison brackets with formatted $P$-values and 95% confidence intervals of the difference (`stat.ci = TRUE`).
+- **Confidence Interval Ribbons and Error Bars (`show_ci = TRUE`, `errorbar = "ci"`)**: Overlays 95% confidence interval shaded ribbons around the group means with Student's $t$ confidence interval crossbars.
+- **Omnibus Repeated-Measures ANOVA (`stat.test = "anova"`)**: Computes two-way repeated-measures ANOVA across the whole time course, rendering a single omnibus interaction $P$-value across the trial.
 
-#### Pairwise Between-Arm Comparisons (`stat.test = "t.test"`)
+#### Pairwise Between-Arm Comparisons with Confidence Intervals (`stat.test = "t.test"`, `stat.ci = TRUE`)
 
-```{r traj-step4-stats, fig.width=8.5, fig.height=5.6}
+```{r traj-step4-stats, fig.width=8.5, fig.height=5.8}
 p_traj_step4 <- cliplot(
   Score ~ Visit | Treatment,
   data = df_trial,
   type = type_trajectory(
+    show_ci        = TRUE,
     show_errorbar  = TRUE,
-    errorbar       = "se",
+    errorbar       = "ci",
     errorbar_width = 0.15,
     errorbar_lwd   = 0.85,
     point_shape    = 21,
@@ -205,12 +207,13 @@ p_traj_step4 <- cliplot(
     dodge          = 0.16,
     severity_bands = NULL,
     stat.test      = "t.test",
-    stat.label     = "p.nature"
+    stat.label     = "p.nature",
+    stat.ci        = TRUE
   ),
   palette = "nature",
   theme   = "nature",
-  title   = "Mean Trajectory with Standard Error Bars Across Recovery Time Points",
-  subtitle = "Biologic vs Placebo with SE crossbars and between-arm pairwise p-values",
+  title   = "Mean Trajectory with 95% Confidence Intervals Across Recovery Time Points",
+  subtitle = "Biologic vs Placebo with 95% CI ribbons, CI crossbars, and between-arm difference CIs",
   xlab    = "Study Visit / Timeline",
   ylab    = "Clinical Severity Score (Points)"
 )
