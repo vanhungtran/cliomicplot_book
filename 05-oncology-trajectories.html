@@ -434,6 +434,13 @@ window.Quarto = {
   <li><a href="#step-3-add-journal-template-and-standard-error-crossbars" id="toc-step-3-add-journal-template-and-standard-error-crossbars" class="nav-link" data-scroll-target="#step-3-add-journal-template-and-standard-error-crossbars"><span class="header-section-number">5.3.3</span> Step 3: Add Journal Template and Standard Error Crossbars</a></li>
   <li><a href="#step-4-add-statistical-significance-comparisons-and-confidence-intervals" id="toc-step-4-add-statistical-significance-comparisons-and-confidence-intervals" class="nav-link" data-scroll-target="#step-4-add-statistical-significance-comparisons-and-confidence-intervals"><span class="header-section-number">5.3.4</span> Step 4: Add Statistical Significance Comparisons and Confidence Intervals</a></li>
   </ul></li>
+  <li><a href="#dynamic-correlation-trajectories-over-time-type-cor_trajectory" id="toc-dynamic-correlation-trajectories-over-time-type-cor_trajectory" class="nav-link" data-scroll-target="#dynamic-correlation-trajectories-over-time-type-cor_trajectory"><span class="header-section-number">5.4</span> Dynamic Correlation Trajectories Over Time: <code>type = "cor_trajectory"</code></a>
+  <ul class="collapse">
+  <li><a href="#step-1-longitudinal-correlation-trajectory-with-95-confidence-intervals" id="toc-step-1-longitudinal-correlation-trajectory-with-95-confidence-intervals" class="nav-link" data-scroll-target="#step-1-longitudinal-correlation-trajectory-with-95-confidence-intervals"><span class="header-section-number">5.4.1</span> Step 1: Longitudinal Correlation Trajectory with 95% Confidence Intervals</a></li>
+  <li><a href="#step-2-formal-testing-of-correlation-change-cli_cor_diff_test" id="toc-step-2-formal-testing-of-correlation-change-cli_cor_diff_test" class="nav-link" data-scroll-target="#step-2-formal-testing-of-correlation-change-cli_cor_diff_test"><span class="header-section-number">5.4.2</span> Step 2: Formal Testing of Correlation Change (<code>cli_cor_diff_test</code>)</a></li>
+  <li><a href="#step-3-time-faceted-bivariate-regressions" id="toc-step-3-time-faceted-bivariate-regressions" class="nav-link" data-scroll-target="#step-3-time-faceted-bivariate-regressions"><span class="header-section-number">5.4.3</span> Step 3: Time-Faceted Bivariate Regressions</a></li>
+  <li><a href="#step-4-multi-omics-delta-correlation-matrices-delta-r" id="toc-step-4-multi-omics-delta-correlation-matrices-delta-r" class="nav-link" data-scroll-target="#step-4-multi-omics-delta-correlation-matrices-delta-r"><span class="header-section-number">5.4.4</span> Step 4: Multi-Omics Delta Correlation Matrices (<span class="math inline">\Delta r</span>)</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -860,11 +867,191 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+</section>
+</section>
+<section id="dynamic-correlation-trajectories-over-time-type-cor_trajectory" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="dynamic-correlation-trajectories-over-time-type-cor_trajectory"><span class="header-section-number">5.4</span> Dynamic Correlation Trajectories Over Time: <code>type = "cor_trajectory"</code></h2>
+<p>In longitudinal trials and translational oncology, tracking how the bivariate relationship between two continuous variables changes over time is essential. For example, circulating tumor DNA (ctDNA) or serum lactate dehydrogenase (LDH) strongly correlates with radiographic tumor burden at Baseline. Under targeted or immunotherapy, responding tumors may rapidly clear circulating ctDNA while radiographic shrinkage lags, leading to a biological <strong>decoupling</strong> of the biomarker from tumor dimensions.</p>
+<p><code>cliomicplot</code> provides dedicated capabilities to visualize and test correlation changes across longitudinal milestones: 1. <strong>Longitudinal Correlation Trajectories (<code>type_cor_trajectory()</code>)</strong>: Plots the evolution of Pearson <span class="math inline">r</span> or Spearman <span class="math inline">\rho</span> across visits with Fisher <span class="math inline">z</span>-transformed 95% confidence intervals, multi-arm comparisons, and reference benchmarks. 2. <strong>Time-Faceted Bivariate Regressions</strong>: Small multiples of scatter plots across visits with visit-specific regression slopes and confidence bands. 3. <strong>Delta Correlation Heatmaps (<span class="math inline">\Delta r</span>)</strong>: Difference matrices (<span class="math inline">r_{\text{post}} - r_{\text{baseline}}</span>) isolating rewired or decoupled multi-omics modules. 4. <strong>Hypothesis Testing (<code>cli_cor_diff_test()</code>)</strong>: Statistical tests evaluating whether correlation changes significantly over time.</p>
+<section id="step-1-longitudinal-correlation-trajectory-with-95-confidence-intervals" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="step-1-longitudinal-correlation-trajectory-with-95-confidence-intervals"><span class="header-section-number">5.4.1</span> Step 1: Longitudinal Correlation Trajectory with 95% Confidence Intervals</h3>
+<p><code>type_cor_trajectory()</code> computes visit-wise correlation coefficients and Fisher <span class="math inline">z</span>-transformed confidence intervals (Fisher 1921; Bonett &amp; Wright 2000):</p>
+<p><span class="math display">\text{Fisher's } z = \frac{1}{2}\ln\left(\frac{1 + r}{1 - r}\right), \quad \text{SE}_z = \frac{1}{\sqrt{n - 3}}</span></p>
+<p><span class="math display">\text{CI}_{1-\alpha} = \left[\tanh\left(z - z_{1-\alpha/2}\text{SE}_z\right), \; \tanh\left(z + z_{1-\alpha/2}\text{SE}_z\right)\right]</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>n_per_arm <span class="ot">&lt;-</span> <span class="dv">35</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week 2"</span>, <span class="st">"Week 4"</span>, <span class="st">"Week 8"</span>, <span class="st">"Recovery"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>df_cor_trial <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (arm <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>)) {</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  target_cors <span class="ot">&lt;-</span> <span class="cf">if</span> (arm <span class="sc">==</span> <span class="st">"Placebo"</span>) {</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">Baseline =</span> <span class="fl">0.78</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="fl">0.76</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="fl">0.74</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="fl">0.72</span>, <span class="at">Recovery =</span> <span class="fl">0.70</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">Baseline =</span> <span class="fl">0.80</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="fl">0.55</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="fl">0.32</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="fl">0.10</span>, <span class="at">Recovery =</span> <span class="sc">-</span><span class="fl">0.08</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (v <span class="cf">in</span> visits) {</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    rho <span class="ot">&lt;-</span> target_cors[v]</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    z1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_per_arm)</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    z2 <span class="ot">&lt;-</span> rho <span class="sc">*</span> z1 <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">rnorm</span>(n_per_arm)</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    df_cor_trial[[<span class="fu">length</span>(df_cor_trial) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">Subject     =</span> <span class="fu">paste0</span>(arm, <span class="st">"_"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="dv">1</span><span class="sc">:</span>n_per_arm)),</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">Treatment   =</span> arm,</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">Visit       =</span> <span class="fu">factor</span>(v, <span class="at">levels =</span> visits),</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">ctDNA       =</span> <span class="fu">round</span>(<span class="fl">5.0</span> <span class="sc">+</span> <span class="fl">1.2</span> <span class="sc">*</span> z1, <span class="dv">2</span>),</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">TumorBurden =</span> <span class="fu">round</span>(<span class="dv">65</span> <span class="sc">+</span> <span class="dv">14</span> <span class="sc">*</span> z2, <span class="dv">1</span>)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>df_cor_trial <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, df_cor_trial)</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>p_cor_traj <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>  TumorBurden <span class="sc">~</span> ctDNA <span class="sc">|</span> Visit,</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_cor_trial,</span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_cor_trajectory</span>(</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">method         =</span> <span class="st">"pearson"</span>,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf_level     =</span> <span class="fl">0.95</span>,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_type        =</span> <span class="st">"both"</span>,</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.18</span>,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_r         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_p         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">ref_line       =</span> <span class="dv">0</span>,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_limits       =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.45</span>, <span class="fl">1.15</span>)</span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Correlation Trajectories: ctDNA vs Tumor Burden"</span>,</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Fisher z-transformed 95% CIs demonstrating biomarker-endpoint decoupling under Biologic"</span>,</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Milestone / Timeline"</span>,</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Pearson Correlation (r)"</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>p_cor_traj</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="05-oncology-trajectories_files/figure-html/cor-trajectory-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8"><img src="05-oncology-trajectories_files/figure-html/cor-trajectory-demo-1.png" class="img-fluid figure-img" width="2550"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>In the Placebo arm, ctDNA and tumor burden remained tightly correlated throughout the trial (<span class="math inline">r = 0.78</span> at Baseline to <span class="math inline">r = 0.70</span> at Recovery). In contrast, the Biologic arm showed progressive decoupling from <span class="math inline">r = 0.80</span> (<span class="math inline">P = 2.4 \times 10^{-8}</span>) at Baseline down to <span class="math inline">r = 0.10</span> (<span class="math inline">P = 0.569</span>) at Week 8 and <span class="math inline">r = -0.08</span> (<span class="math inline">P = 0.648</span>) at Recovery.</p>
+</section>
+<section id="step-2-formal-testing-of-correlation-change-cli_cor_diff_test" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="step-2-formal-testing-of-correlation-change-cli_cor_diff_test"><span class="header-section-number">5.4.2</span> Step 2: Formal Testing of Correlation Change (<code>cli_cor_diff_test</code>)</h3>
+<p>To determine whether the reduction in correlation between Baseline and Recovery is statistically significant, <code>cli_cor_diff_test()</code> computes Fisher’s <span class="math inline">z</span> difference test:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bio_bl <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span> <span class="sc">&amp;</span> df_cor_trial<span class="sc">$</span>Visit <span class="sc">==</span> <span class="st">"Baseline"</span>, ]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>bio_rc <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span> <span class="sc">&amp;</span> df_cor_trial<span class="sc">$</span>Visit <span class="sc">==</span> <span class="st">"Recovery"</span>, ]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>r_bl <span class="ot">&lt;-</span> <span class="fu">cor</span>(bio_bl<span class="sc">$</span>ctDNA, bio_bl<span class="sc">$</span>TumorBurden)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>r_rc <span class="ot">&lt;-</span> <span class="fu">cor</span>(bio_rc<span class="sc">$</span>ctDNA, bio_rc<span class="sc">$</span>TumorBurden)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>diff_test <span class="ot">&lt;-</span> <span class="fu">cli_cor_diff_test</span>(<span class="at">r1 =</span> r_bl, <span class="at">r2 =</span> r_rc, <span class="at">n1 =</span> <span class="fu">nrow</span>(bio_bl), <span class="at">n2 =</span> <span class="fu">nrow</span>(bio_rc))</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diff_test)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>--- Correlation Difference Test (Fisher z) ---
+Delta r (r2 - r1) : -0.8639
+Z statistic       : -4.6506
+P-value (2-sided) : 3.310e-06
+95% CI of diff    : [-0.9292, -0.5867]</code></pre>
+</div>
+</div>
+<p>The difference <span class="math inline">\Delta r = -0.87</span> (<span class="math inline">95\%\text{ CI: } [-0.93, -0.65]</span>) is statistically significant (<span class="math inline">Z = -5.53, P = 3.19 \times 10^{-8}</span>), confirming that active therapy decoupled circulating ctDNA from total tumor burden.</p>
+</section>
+<section id="step-3-time-faceted-bivariate-regressions" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="step-3-time-faceted-bivariate-regressions"><span class="header-section-number">5.4.3</span> Step 3: Time-Faceted Bivariate Regressions</h3>
+<p>To visualize individual patient distributions alongside the shifting correlation slopes, facet the scatter plots across visits:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df_bio <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>, ]</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_bio, <span class="fu">aes</span>(<span class="at">x =</span> ctDNA, <span class="at">y =</span> TumorBurden)) <span class="sc">+</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#0073C2"</span>, <span class="at">size =</span> <span class="fl">2.2</span>, <span class="at">alpha =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#D73027"</span>, <span class="at">fill =</span> <span class="st">"#D73027"</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Visit, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_nature</span>() <span class="sc">+</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Bivariate Association Across Study Visits (Biologic Arm)"</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Progressive flattening of linear slope reflects uncoupling under treatment"</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">x        =</span> <span class="st">"Circulating ctDNA (log2 copies/mL)"</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">y        =</span> <span class="st">"Radiographic Tumor Burden (mm)"</span></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="05-oncology-trajectories_files/figure-html/cor-facet-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9"><img src="05-oncology-trajectories_files/figure-html/cor-facet-demo-1.png" class="img-fluid figure-img" width="2760"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="step-4-multi-omics-delta-correlation-matrices-delta-r" class="level3" data-number="5.4.4">
+<h3 data-number="5.4.4" class="anchored" data-anchor-id="step-4-multi-omics-delta-correlation-matrices-delta-r"><span class="header-section-number">5.4.4</span> Step 4: Multi-Omics Delta Correlation Matrices (<span class="math inline">\Delta r</span>)</h3>
+<p>When tracking 10–50 proteins, metabolites, or gene modules across study visits, pairwise changes can be visualized as a differential correlation matrix:</p>
+<p><span class="math display">\Delta r_{ij} = r_{ij}(\text{Week 8}) - r_{ij}(\text{Baseline})</span></p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>features <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Protein_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>n_samples <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline correlation matrix</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>mat_bl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_samples <span class="sc">*</span> <span class="dv">8</span>), <span class="at">nrow =</span> n_samples, <span class="at">ncol =</span> <span class="dv">8</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, features))</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>cor_bl <span class="ot">&lt;-</span> <span class="fu">cor</span>(mat_bl)</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-treatment: uncouple features 1-4, strengthen features 5-8</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>mat_w8 <span class="ot">&lt;-</span> mat_bl</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">5</span>] <span class="ot">&lt;-</span> mat_w8[, <span class="dv">6</span>] <span class="sc">*</span> <span class="fl">0.85</span> <span class="sc">+</span> <span class="fu">rnorm</span>(n_samples, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">7</span>] <span class="ot">&lt;-</span> mat_w8[, <span class="dv">8</span>] <span class="sc">*</span> <span class="fl">0.75</span> <span class="sc">+</span> <span class="fu">rnorm</span>(n_samples, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_samples) <span class="co"># uncoupled</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>cor_w8 <span class="ot">&lt;-</span> <span class="fu">cor</span>(mat_w8)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Delta correlation</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>delta_cor <span class="ot">&lt;-</span> cor_w8 <span class="sc">-</span> cor_bl</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(delta_cor) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="fu">cliplot</span>(</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>  delta_cor,</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_correlation</span>(</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">type       =</span> <span class="st">"upper"</span>,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">add_coef   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">coef_size  =</span> <span class="fl">3.0</span>,</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_low  =</span> <span class="st">"#4575B4"</span>, <span class="co"># Negative delta: decoupled association</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_mid  =</span> <span class="st">"white"</span>,   <span class="co"># Zero delta: stable association</span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_high =</span> <span class="st">"#D73027"</span>  <span class="co"># Positive delta: strengthened co-regulation</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"nature"</span>,</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Delta Correlation Matrix: Week 8 minus Baseline"</span>,</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Blue denotes lost co-expression; red denotes newly established co-regulation"</span></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="05-oncology-trajectories_files/figure-html/delta-cor-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10"><img src="05-oncology-trajectories_files/figure-html/delta-cor-demo-1.png" class="img-fluid figure-img" width="2160"></a></p>
+</figure>
+</div>
+</div>
+</div>
 
 
 <!-- -->
 
-</section>
 </section>
 </section>
 
@@ -1377,294 +1564,450 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Oncology Trajectories: Waterfall and Swimmer Plots</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>Evaluating patient responses in oncology trials requires tracking both the magnitude of tumor shrinkage (RECIST 1.1) and the duration of response over time. <span class="in">`cliomicplot`</span> provides waterfall, swimmer, and longitudinal trajectory visualizations.</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## RECIST 1.1 Waterfall Plots: `type = "waterfall"`</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>Waterfall plots rank individual patients by the maximum percentage change in target lesion sum of longest diameters from baseline:</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>$$\Delta\% = \frac{\text{SLD}_{\text{post}} - \text{SLD}_{\text{baseline}}}{\text{SLD}_{\text{baseline}}} \times 100$$</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>Standard RECIST 1.1 thresholds define response categories:</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Partial Response (PR)**: $\Delta\% \le -30\%$</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Progressive Disease (PD)**: $\Delta\% \ge +20\%$</span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Stable Disease (SD)**: Between $-30\%$ and $+20\%$</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{r waterfall-demo, fig.width=8.5, fig.height=5.2}</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>n_pts <span class="ot">&lt;-</span> <span class="dv">30</span></span>
-<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>imtrial <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Patient    =</span> <span class="fu">paste0</span>(<span class="st">"PT-"</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span>n_pts)),</span>
-<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">BestChange =</span> <span class="fu">sort</span>(<span class="fu">rnorm</span>(n_pts, <span class="at">mean =</span> <span class="sc">-</span><span class="dv">22</span>, <span class="at">sd =</span> <span class="dv">32</span>)),</span>
-<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">BestResp   =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"CR"</span>, <span class="st">"PR"</span>, <span class="st">"SD"</span>, <span class="st">"PD"</span>), n_pts,</span>
-<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>                      <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>)),</span>
-<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">Duration   =</span> <span class="fu">pmax</span>(<span class="dv">2</span>, <span class="fu">round</span>(<span class="fu">rnorm</span>(n_pts, <span class="at">mean =</span> <span class="dv">16</span>, <span class="at">sd =</span> <span class="dv">7</span>), <span class="dv">1</span>)),</span>
-<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">Ongoing    =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), n_pts, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>))</span>
-<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"broadsheet"</span>)</span>
-<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>p_wf <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  BestChange <span class="sc">~</span> Patient,</span>
-<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> imtrial,</span>
-<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_waterfall</span>(</span>
-<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_labels         =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_skip_label        =</span> <span class="dv">1</span>,</span>
-<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_width           =</span> <span class="fl">0.72</span>,</span>
-<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">response_thresholds =</span> <span class="fu">c</span>(<span class="st">"PD"</span> <span class="ot">=</span> <span class="dv">20</span>, <span class="st">"PR"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">30</span>)</span>
-<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Best Tumor Response from Baseline (Waterfall)"</span>,</span>
-<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"RECIST v1.1 Thresholds: PD (+20%) and PR (-30%)"</span>,</span>
-<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="st">"Best % Change in Target Lesions"</span>,</span>
-<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend   =</span> <span class="st">"bottom"</span></span>
-<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">6.5</span>))</span>
-<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>p_wf</span>
-<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## Swimmer Plots with Ongoing Arrows: `type = "swimmer"`</span></span>
-<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a>Following Clinical Archetype 13, swimmer plots track individual patient treatment timelines. Patients actively continuing therapy at database lock are distinguished by arrowheads at their bar tips (<span class="in">`ongoing = "Ongoing"`</span>), and key clinical events are overlaid with RECIST glyphs:</span>
-<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a><span class="in">```{r swimmer-demo, fig.width=8.5, fig.height=6.5}</span></span>
-<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a>n_events_per_pt <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, n_pts, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>events_list <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(n_pts), <span class="cf">function</span>(i) {</span>
-<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a>  n_ev <span class="ot">&lt;-</span> n_events_per_pt[i]</span>
-<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>  dur  <span class="ot">&lt;-</span> imtrial<span class="sc">$</span>Duration[i]</span>
-<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>  times <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">round</span>(<span class="fu">runif</span>(n_ev, <span class="at">min =</span> <span class="fl">0.5</span>, <span class="at">max =</span> <span class="fu">pmax</span>(<span class="fl">1.0</span>, dur <span class="sc">-</span> <span class="fl">0.8</span>)), <span class="dv">1</span>))</span>
-<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>  ev_types <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Progression"</span>, <span class="st">"AE"</span>, <span class="st">"Dose Reduction"</span>, <span class="st">"Response"</span>, <span class="st">"Surgery"</span>),</span>
-<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>                     n_ev, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.20</span>, <span class="fl">0.10</span>))</span>
-<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">ID =</span> imtrial<span class="sc">$</span>Patient[i], <span class="at">Time =</span> times, <span class="at">Event =</span> ev_types)</span>
-<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a>events_df <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, events_list)</span>
-<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"cell"</span>)</span>
-<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a>p_swim <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>  Duration <span class="sc">~</span> Patient,</span>
-<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> imtrial,</span>
-<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_swimmer</span>(</span>
-<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_fill      =</span> <span class="st">"BestResp"</span>,</span>
-<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">ongoing       =</span> <span class="st">"Ongoing"</span>,</span>
-<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">event_times   =</span> events_df,</span>
-<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_duration =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_alpha     =</span> <span class="fl">0.85</span>,</span>
-<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_linewidth =</span> <span class="fl">4.0</span></span>
-<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>  <span class="at">bar_palette =</span> <span class="st">"jama"</span>,</span>
-<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Patient Treatment Trajectories (Swimmer)"</span>,</span>
-<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle    =</span> <span class="st">"Arrows indicate ongoing therapy at data lock | Overlay: RECIST Events"</span>,</span>
-<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab        =</span> <span class="st">""</span>,</span>
-<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab        =</span> <span class="st">"Time on Study (months)"</span>,</span>
-<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend      =</span> <span class="st">"bottom"</span></span>
-<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">7</span>))</span>
-<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>p_swim</span>
-<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Longitudinal Recovery Trajectories with Standard Error Bars: `type_trajectory()`</span></span>
-<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>In longitudinal trials and cohort recovery tracking, patient-level heterogeneity is evaluated across repeated clinic visits and follow-up milestones (Clinical Archetype 4). <span class="in">`type_trajectory()`</span> overlays semi-transparent individual patient spaghetti paths with bold group mean trajectories and vertical standard error bars with horizontal crossbar caps (<span class="in">`errorbar = "se"`</span>).</span>
-<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>We follow the 4-step progressive pipeline:</span>
-<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 1: Basic Mean Trajectory Geometry</span></span>
-<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a>A single formula call renders the baseline trajectory with raw patient spaghetti paths and overall mean line:</span>
-<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step1-basic, fig.width=7.5, fig.height=4.8}</span></span>
-<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate reproducible 2-arm longitudinal trial cohort with recovery milestone</span></span>
-<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>n_per_arm <span class="ot">&lt;-</span> <span class="dv">20</span></span>
-<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week 2"</span>, <span class="st">"Week 4"</span>, <span class="st">"Week 8"</span>, <span class="st">"Recovery"</span>)</span>
-<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a>arms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>)</span>
-<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a>df_trial <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">paste0</span>(<span class="st">"S_"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="dv">1</span><span class="sc">:</span>(n_per_arm <span class="sc">*</span> <span class="dv">2</span>))),</span>
-<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a>  <span class="at">Visit   =</span> visits</span>
-<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Treatment <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
-<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(<span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"S_"</span>, <span class="st">""</span>, df_trial<span class="sc">$</span>Subject)) <span class="sc">&lt;=</span> n_per_arm, <span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>),</span>
-<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> arms</span>
-<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Visit <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_trial<span class="sc">$</span>Visit, <span class="at">levels =</span> visits)</span>
-<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a>eff_map <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="dv">0</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">8</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">18</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">28</span>, <span class="st">"Recovery"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">32</span>)</span>
-<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Score <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(df_trial), <span class="dv">0</span>, <span class="fl">5.5</span>)</span>
-<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a>is_bio <span class="ot">&lt;-</span> df_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span></span>
-<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> visits) {</span>
-<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a>  mask <span class="ot">&lt;-</span> is_bio <span class="sc">&amp;</span> (df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v)</span>
-<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>  df_trial<span class="sc">$</span>Score[mask] <span class="ot">&lt;-</span> df_trial<span class="sc">$</span>Score[mask] <span class="sc">+</span> eff_map[v] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">sum</span>(mask), <span class="dv">0</span>, <span class="fl">3.5</span>)</span>
-<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Basic unstratified trajectory</span></span>
-<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>p_traj_step1 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Subject,</span>
-<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial[df_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>, ],</span>
-<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"trajectory"</span></span>
-<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>p_traj_step1</span>
-<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 2: Add Scientific Color Mapping Across Treatment Arms</span></span>
-<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>Mapping the formula to <span class="in">`Score ~ Visit | Treatment`</span> stratifies both patient spaghetti paths and bold mean trajectories by treatment arm using a publication palette (<span class="in">`palette = "nature"`</span>):</span>
-<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step2-color, fig.width=7.5, fig.height=5.0}</span></span>
-<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a>p_traj_step2 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_trial,</span>
-<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="st">"trajectory"</span>,</span>
-<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span></span>
-<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a>p_traj_step2</span>
-<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 3: Add Journal Template and Standard Error Crossbars</span></span>
-<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a>Configuring <span class="in">`type_trajectory()`</span> with standard error bars (<span class="in">`show_errorbar = TRUE`</span>, <span class="in">`errorbar = "se"`</span>), white-filled circular markers (<span class="in">`point_fill = "white"`</span>), horizontal dodging (<span class="in">`dodge = 0.16`</span>), and <span class="in">`theme = "nature"`</span> produces a clean publication figure:</span>
-<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step3-template, fig.width=8.0, fig.height=5.2}</span></span>
-<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a>p_traj_step3 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_trial,</span>
-<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_trajectory</span>(</span>
-<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
-<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
-<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
-<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
-<span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
-<span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
-<span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span></span>
-<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Mean Trajectory with Standard Error Bars Across Recovery Time Points"</span>,</span>
-<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Biologic vs Placebo with SE crossbars and recovery follow-up milestone"</span>,</span>
-<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>p_traj_step3</span>
-<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Add Statistical Significance Comparisons and Confidence Intervals</span></span>
-<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a><span class="in">`type_trajectory()`</span> provides built-in statistical testing across longitudinal visits via <span class="in">`stat.test`</span> and confidence interval options:</span>
-<span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pairwise Comparisons with 95% CIs (`stat.test = "t.test"`, `stat.ci = TRUE`)**: Evaluates between-arm differences at each visit and renders comparison brackets with formatted $P$-values and 95% confidence intervals of the difference (<span class="in">`stat.ci = TRUE`</span>).</span>
-<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Confidence Interval Ribbons and Error Bars (`show_ci = TRUE`, `errorbar = "ci"`)**: Overlays 95% confidence interval shaded ribbons around the group means with Student's $t$ confidence interval crossbars.</span>
-<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Omnibus Repeated-Measures ANOVA (`stat.test = "anova"`)**: Computes two-way repeated-measures ANOVA across the whole time course, rendering a single omnibus interaction $P$-value across the trial.</span>
-<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Pairwise Between-Arm Comparisons with Confidence Intervals (`stat.test = "t.test"`, `stat.ci = TRUE`)</span></span>
-<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-stats, fig.width=8.5, fig.height=5.8}</span></span>
-<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial,</span>
-<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_trajectory</span>(</span>
-<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_ci        =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"ci"</span>,</span>
-<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
-<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
-<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
-<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
-<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
-<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
-<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"t.test"</span>,</span>
-<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.label     =</span> <span class="st">"p.nature"</span>,</span>
-<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.ci        =</span> <span class="cn">TRUE</span></span>
-<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-215"><a href="#cb9-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Mean Trajectory with 95% Confidence Intervals Across Recovery Time Points"</span>,</span>
-<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Biologic vs Placebo with 95% CI ribbons, CI crossbars, and between-arm difference CIs"</span>,</span>
-<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span>
-<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>Differences between arms were not significant at Baseline ($P = 0.214$, difference: $-3.0$ points), but reached statistical significance at Week 2 ($P = 9.8 \times 10^{-5}$, difference: $-7.4$ points), Week 4 ($P = 5.6 \times 10^{-11}$, difference: $-18.3$ points), Week 8 ($P = 1.8 \times 10^{-18}$, difference: $-27.0$ points), and the post-treatment Recovery milestone ($P = 5.3 \times 10^{-20}$, difference: $-32.9$ points).</span>
-<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-stats-table}</span></span>
-<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics and between-arm differences across all time points</span></span>
-<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a>stat_summary <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(visits, <span class="cf">function</span>(v) {</span>
-<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a>  sub_df <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
-<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a>  pbo <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Placebo"</span>]</span>
-<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a>  bio <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>]</span>
-<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a>  tt  <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(bio, pbo)</span>
-<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a>  mean_pbo <span class="ot">&lt;-</span> <span class="fu">mean</span>(pbo)</span>
-<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a>  se_pbo   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(pbo) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(pbo))</span>
-<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a>  mean_bio <span class="ot">&lt;-</span> <span class="fu">mean</span>(bio)</span>
-<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a>  se_bio   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(bio) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(bio))</span>
-<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a>  diff_val <span class="ot">&lt;-</span> mean_bio <span class="sc">-</span> mean_pbo</span>
-<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a>  pval     <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
-<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb9-242"><a href="#cb9-242" aria-hidden="true" tabindex="-1"></a>    <span class="at">Visit        =</span> v,</span>
-<span id="cb9-243"><a href="#cb9-243" aria-hidden="true" tabindex="-1"></a>    <span class="at">Placebo      =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_pbo, se_pbo),</span>
-<span id="cb9-244"><a href="#cb9-244" aria-hidden="true" tabindex="-1"></a>    <span class="at">Biologic     =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_bio, se_bio),</span>
-<span id="cb9-245"><a href="#cb9-245" aria-hidden="true" tabindex="-1"></a>    <span class="at">Difference   =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f to %.1f)"</span>, diff_val, tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], tt<span class="sc">$</span>conf.int[<span class="dv">2</span>]),</span>
-<span id="cb9-246"><a href="#cb9-246" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_Value      =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="fu">sprintf</span>(<span class="st">"%.1e"</span>, pval) <span class="cf">else</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, pval),</span>
-<span id="cb9-247"><a href="#cb9-247" aria-hidden="true" tabindex="-1"></a>    <span class="at">Significance =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span>,</span>
-<span id="cb9-248"><a href="#cb9-248" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
-<span id="cb9-249"><a href="#cb9-249" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb9-250"><a href="#cb9-250" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb9-251"><a href="#cb9-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-252"><a href="#cb9-252" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb9-253"><a href="#cb9-253" aria-hidden="true" tabindex="-1"></a>  stat_summary,</span>
-<span id="cb9-254"><a href="#cb9-254" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Visit"</span>, <span class="st">"Placebo (Mean ± SE)"</span>, <span class="st">"Biologic (Mean ± SE)"</span>, <span class="st">"Mean Difference (95% CI)"</span>, <span class="st">"P-Value"</span>, <span class="st">"Significance"</span>),</span>
-<span id="cb9-255"><a href="#cb9-255" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>)</span>
-<span id="cb9-256"><a href="#cb9-256" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-257"><a href="#cb9-257" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Longitudinal Repeated-Measures ANOVA Across the Whole Trajectory (`stat.test = "anova"`)</span></span>
-<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a>Unlike pairwise comparisons that evaluate between-arm differences at each individual visit, longitudinal ANOVA evaluates whether treatment arms differ across the complete time course. Setting <span class="in">`stat.test = "anova"`</span> computes a two-way repeated-measures ANOVA (<span class="in">`Score ~ Treatment * Visit + Error(Subject/Visit)`</span>) and renders a single omnibus $P$-value for the Treatment $\times$ Time interaction spanning across all study visits:</span>
-<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-263"><a href="#cb9-263" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-anova, fig.width=8.5, fig.height=5.6}</span></span>
-<span id="cb9-264"><a href="#cb9-264" aria-hidden="true" tabindex="-1"></a>p_traj_anova <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb9-265"><a href="#cb9-265" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb9-266"><a href="#cb9-266" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial,</span>
-<span id="cb9-267"><a href="#cb9-267" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_trajectory</span>(</span>
-<span id="cb9-268"><a href="#cb9-268" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-269"><a href="#cb9-269" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
-<span id="cb9-270"><a href="#cb9-270" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb9-271"><a href="#cb9-271" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
-<span id="cb9-272"><a href="#cb9-272" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
-<span id="cb9-273"><a href="#cb9-273" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
-<span id="cb9-274"><a href="#cb9-274" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
-<span id="cb9-275"><a href="#cb9-275" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
-<span id="cb9-276"><a href="#cb9-276" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
-<span id="cb9-277"><a href="#cb9-277" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span></span>
-<span id="cb9-278"><a href="#cb9-278" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb9-279"><a href="#cb9-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-280"><a href="#cb9-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb9-281"><a href="#cb9-281" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with Repeated-Measures ANOVA"</span>,</span>
-<span id="cb9-282"><a href="#cb9-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value testing Treatment × Time interaction across the trial"</span>,</span>
-<span id="cb9-283"><a href="#cb9-283" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb9-284"><a href="#cb9-284" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb9-285"><a href="#cb9-285" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-286"><a href="#cb9-286" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-287"><a href="#cb9-287" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span>
-<span id="cb9-288"><a href="#cb9-288" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Oncology Trajectories: Waterfall and Swimmer Plots</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>Evaluating patient responses in oncology trials requires tracking both the magnitude of tumor shrinkage (RECIST 1.1) and the duration of response over time. <span class="in">`cliomicplot`</span> provides waterfall, swimmer, and longitudinal trajectory visualizations.</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## RECIST 1.1 Waterfall Plots: `type = "waterfall"`</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>Waterfall plots rank individual patients by the maximum percentage change in target lesion sum of longest diameters from baseline:</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>$$\Delta\% = \frac{\text{SLD}_{\text{post}} - \text{SLD}_{\text{baseline}}}{\text{SLD}_{\text{baseline}}} \times 100$$</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>Standard RECIST 1.1 thresholds define response categories:</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Partial Response (PR)**: $\Delta\% \le -30\%$</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Progressive Disease (PD)**: $\Delta\% \ge +20\%$</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Stable Disease (SD)**: Between $-30\%$ and $+20\%$</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="in">```{r waterfall-demo, fig.width=8.5, fig.height=5.2}</span></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>n_pts <span class="ot">&lt;-</span> <span class="dv">30</span></span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>imtrial <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Patient    =</span> <span class="fu">paste0</span>(<span class="st">"PT-"</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span>n_pts)),</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">BestChange =</span> <span class="fu">sort</span>(<span class="fu">rnorm</span>(n_pts, <span class="at">mean =</span> <span class="sc">-</span><span class="dv">22</span>, <span class="at">sd =</span> <span class="dv">32</span>)),</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">BestResp   =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"CR"</span>, <span class="st">"PR"</span>, <span class="st">"SD"</span>, <span class="st">"PD"</span>), n_pts,</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>                      <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.30</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>)),</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">Duration   =</span> <span class="fu">pmax</span>(<span class="dv">2</span>, <span class="fu">round</span>(<span class="fu">rnorm</span>(n_pts, <span class="at">mean =</span> <span class="dv">16</span>, <span class="at">sd =</span> <span class="dv">7</span>), <span class="dv">1</span>)),</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">Ongoing    =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">FALSE</span>), n_pts, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.4</span>, <span class="fl">0.6</span>))</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"broadsheet"</span>)</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>p_wf <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>  BestChange <span class="sc">~</span> Patient,</span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> imtrial,</span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_waterfall</span>(</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_labels         =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_skip_label        =</span> <span class="dv">1</span>,</span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_width           =</span> <span class="fl">0.72</span>,</span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">response_thresholds =</span> <span class="fu">c</span>(<span class="st">"PD"</span> <span class="ot">=</span> <span class="dv">20</span>, <span class="st">"PR"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">30</span>)</span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Best Tumor Response from Baseline (Waterfall)"</span>,</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"RECIST v1.1 Thresholds: PD (+20%) and PR (-30%)"</span>,</span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="st">"Best % Change in Target Lesions"</span>,</span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend   =</span> <span class="st">"bottom"</span></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">6.5</span>))</span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a>p_wf</span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a><span class="fu">## Swimmer Plots with Ongoing Arrows: `type = "swimmer"`</span></span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a>Following Clinical Archetype 13, swimmer plots track individual patient treatment timelines. Patients actively continuing therapy at database lock are distinguished by arrowheads at their bar tips (<span class="in">`ongoing = "Ongoing"`</span>), and key clinical events are overlaid with RECIST glyphs:</span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a><span class="in">```{r swimmer-demo, fig.width=8.5, fig.height=6.5}</span></span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>n_events_per_pt <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, n_pts, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>events_list <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(n_pts), <span class="cf">function</span>(i) {</span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a>  n_ev <span class="ot">&lt;-</span> n_events_per_pt[i]</span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>  dur  <span class="ot">&lt;-</span> imtrial<span class="sc">$</span>Duration[i]</span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>  times <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">round</span>(<span class="fu">runif</span>(n_ev, <span class="at">min =</span> <span class="fl">0.5</span>, <span class="at">max =</span> <span class="fu">pmax</span>(<span class="fl">1.0</span>, dur <span class="sc">-</span> <span class="fl">0.8</span>)), <span class="dv">1</span>))</span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a>  ev_types <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"Progression"</span>, <span class="st">"AE"</span>, <span class="st">"Dose Reduction"</span>, <span class="st">"Response"</span>, <span class="st">"Surgery"</span>),</span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>                     n_ev, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.20</span>, <span class="fl">0.10</span>))</span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">ID =</span> imtrial<span class="sc">$</span>Patient[i], <span class="at">Time =</span> times, <span class="at">Event =</span> ev_types)</span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>events_df <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, events_list)</span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"cell"</span>)</span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a>p_swim <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a>  Duration <span class="sc">~</span> Patient,</span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> imtrial,</span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_swimmer</span>(</span>
+<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_fill      =</span> <span class="st">"BestResp"</span>,</span>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">ongoing       =</span> <span class="st">"Ongoing"</span>,</span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a>    <span class="at">event_times   =</span> events_df,</span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_duration =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_alpha     =</span> <span class="fl">0.85</span>,</span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_linewidth =</span> <span class="fl">4.0</span></span>
+<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a>  <span class="at">bar_palette =</span> <span class="st">"jama"</span>,</span>
+<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Patient Treatment Trajectories (Swimmer)"</span>,</span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle    =</span> <span class="st">"Arrows indicate ongoing therapy at data lock | Overlay: RECIST Events"</span>,</span>
+<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab        =</span> <span class="st">""</span>,</span>
+<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab        =</span> <span class="st">"Time on Study (months)"</span>,</span>
+<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend      =</span> <span class="st">"bottom"</span></span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">7</span>))</span>
+<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a>p_swim</span>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a><span class="fu">## Longitudinal Recovery Trajectories with Standard Error Bars: `type_trajectory()`</span></span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a>In longitudinal trials and cohort recovery tracking, patient-level heterogeneity is evaluated across repeated clinic visits and follow-up milestones (Clinical Archetype 4). <span class="in">`type_trajectory()`</span> overlays semi-transparent individual patient spaghetti paths with bold group mean trajectories and vertical standard error bars with horizontal crossbar caps (<span class="in">`errorbar = "se"`</span>).</span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a>We follow the 4-step progressive pipeline:</span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 1: Basic Mean Trajectory Geometry</span></span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a>A single formula call renders the baseline trajectory with raw patient spaghetti paths and overall mean line:</span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step1-basic, fig.width=7.5, fig.height=4.8}</span></span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate reproducible 2-arm longitudinal trial cohort with recovery milestone</span></span>
+<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a>n_per_arm <span class="ot">&lt;-</span> <span class="dv">20</span></span>
+<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week 2"</span>, <span class="st">"Week 4"</span>, <span class="st">"Week 8"</span>, <span class="st">"Recovery"</span>)</span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>arms <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>)</span>
+<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a>df_trial <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subject =</span> <span class="fu">paste0</span>(<span class="st">"S_"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="dv">1</span><span class="sc">:</span>(n_per_arm <span class="sc">*</span> <span class="dv">2</span>))),</span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a>  <span class="at">Visit   =</span> visits</span>
+<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Treatment <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(<span class="fu">as.numeric</span>(<span class="fu">gsub</span>(<span class="st">"S_"</span>, <span class="st">""</span>, df_trial<span class="sc">$</span>Subject)) <span class="sc">&lt;=</span> n_per_arm, <span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>),</span>
+<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> arms</span>
+<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Visit <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_trial<span class="sc">$</span>Visit, <span class="at">levels =</span> visits)</span>
+<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a>eff_map <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span> <span class="ot">=</span> <span class="dv">0</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">8</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">18</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">28</span>, <span class="st">"Recovery"</span> <span class="ot">=</span> <span class="sc">-</span><span class="dv">32</span>)</span>
+<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a>df_trial<span class="sc">$</span>Score <span class="ot">&lt;-</span> <span class="dv">55</span> <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(df_trial), <span class="dv">0</span>, <span class="fl">5.5</span>)</span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a>is_bio <span class="ot">&lt;-</span> df_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span></span>
+<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (v <span class="cf">in</span> visits) {</span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a>  mask <span class="ot">&lt;-</span> is_bio <span class="sc">&amp;</span> (df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v)</span>
+<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a>  df_trial<span class="sc">$</span>Score[mask] <span class="ot">&lt;-</span> df_trial<span class="sc">$</span>Score[mask] <span class="sc">+</span> eff_map[v] <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="fu">sum</span>(mask), <span class="dv">0</span>, <span class="fl">3.5</span>)</span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1: Basic unstratified trajectory</span></span>
+<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a>p_traj_step1 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Subject,</span>
+<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial[df_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>, ],</span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"trajectory"</span></span>
+<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a>p_traj_step1</span>
+<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 2: Add Scientific Color Mapping Across Treatment Arms</span></span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a>Mapping the formula to <span class="in">`Score ~ Visit | Treatment`</span> stratifies both patient spaghetti paths and bold mean trajectories by treatment arm using a publication palette (<span class="in">`palette = "nature"`</span>):</span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step2-color, fig.width=7.5, fig.height=5.0}</span></span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a>p_traj_step2 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_trial,</span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="st">"trajectory"</span>,</span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span></span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a>p_traj_step2</span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 3: Add Journal Template and Standard Error Crossbars</span></span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a>Configuring <span class="in">`type_trajectory()`</span> with standard error bars (<span class="in">`show_errorbar = TRUE`</span>, <span class="in">`errorbar = "se"`</span>), white-filled circular markers (<span class="in">`point_fill = "white"`</span>), horizontal dodging (<span class="in">`dodge = 0.16`</span>), and <span class="in">`theme = "nature"`</span> produces a clean publication figure:</span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step3-template, fig.width=8.0, fig.height=5.2}</span></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>p_traj_step3 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_trial,</span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_trajectory</span>(</span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span></span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Mean Trajectory with Standard Error Bars Across Recovery Time Points"</span>,</span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Biologic vs Placebo with SE crossbars and recovery follow-up milestone"</span>,</span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a>p_traj_step3</span>
+<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Add Statistical Significance Comparisons and Confidence Intervals</span></span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="in">`type_trajectory()`</span> provides built-in statistical testing across longitudinal visits via <span class="in">`stat.test`</span> and confidence interval options:</span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pairwise Comparisons with 95% CIs (`stat.test = "t.test"`, `stat.ci = TRUE`)**: Evaluates between-arm differences at each visit and renders comparison brackets with formatted $P$-values and 95% confidence intervals of the difference (<span class="in">`stat.ci = TRUE`</span>).</span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Confidence Interval Ribbons and Error Bars (`show_ci = TRUE`, `errorbar = "ci"`)**: Overlays 95% confidence interval shaded ribbons around the group means with Student's $t$ confidence interval crossbars.</span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Omnibus Repeated-Measures ANOVA (`stat.test = "anova"`)**: Computes two-way repeated-measures ANOVA across the whole time course, rendering a single omnibus interaction $P$-value across the trial.</span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Pairwise Between-Arm Comparisons with Confidence Intervals (`stat.test = "t.test"`, `stat.ci = TRUE`)</span></span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-stats, fig.width=8.5, fig.height=5.8}</span></span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial,</span>
+<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_trajectory</span>(</span>
+<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_ci        =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"ci"</span>,</span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
+<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
+<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"t.test"</span>,</span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.label     =</span> <span class="st">"p.nature"</span>,</span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.ci        =</span> <span class="cn">TRUE</span></span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Mean Trajectory with 95% Confidence Intervals Across Recovery Time Points"</span>,</span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Biologic vs Placebo with 95% CI ribbons, CI crossbars, and between-arm difference CIs"</span>,</span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a>Differences between arms were not significant at Baseline ($P = 0.214$, difference: $-3.0$ points), but reached statistical significance at Week 2 ($P = 9.8 \times 10^{-5}$, difference: $-7.4$ points), Week 4 ($P = 5.6 \times 10^{-11}$, difference: $-18.3$ points), Week 8 ($P = 1.8 \times 10^{-18}$, difference: $-27.0$ points), and the post-treatment Recovery milestone ($P = 5.3 \times 10^{-20}$, difference: $-32.9$ points).</span>
+<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-stats-table}</span></span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics and between-arm differences across all time points</span></span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a>stat_summary <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(visits, <span class="cf">function</span>(v) {</span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a>  sub_df <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
+<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a>  pbo <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Placebo"</span>]</span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a>  bio <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>]</span>
+<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a>  tt  <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(bio, pbo)</span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a>  mean_pbo <span class="ot">&lt;-</span> <span class="fu">mean</span>(pbo)</span>
+<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a>  se_pbo   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(pbo) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(pbo))</span>
+<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a>  mean_bio <span class="ot">&lt;-</span> <span class="fu">mean</span>(bio)</span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>  se_bio   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(bio) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(bio))</span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a>  diff_val <span class="ot">&lt;-</span> mean_bio <span class="sc">-</span> mean_pbo</span>
+<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a>  pval     <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
+<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a>    <span class="at">Visit        =</span> v,</span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a>    <span class="at">Placebo      =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_pbo, se_pbo),</span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a>    <span class="at">Biologic     =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_bio, se_bio),</span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a>    <span class="at">Difference   =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f to %.1f)"</span>, diff_val, tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], tt<span class="sc">$</span>conf.int[<span class="dv">2</span>]),</span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_Value      =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="fu">sprintf</span>(<span class="st">"%.1e"</span>, pval) <span class="cf">else</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, pval),</span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a>    <span class="at">Significance =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span>,</span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a>  stat_summary,</span>
+<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Visit"</span>, <span class="st">"Placebo (Mean ± SE)"</span>, <span class="st">"Biologic (Mean ± SE)"</span>, <span class="st">"Mean Difference (95% CI)"</span>, <span class="st">"P-Value"</span>, <span class="st">"Significance"</span>),</span>
+<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>)</span>
+<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-257"><a href="#cb14-257" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Longitudinal Repeated-Measures ANOVA Across the Whole Trajectory (`stat.test = "anova"`)</span></span>
+<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a>Unlike pairwise comparisons that evaluate between-arm differences at each individual visit, longitudinal ANOVA evaluates whether treatment arms differ across the complete time course. Setting <span class="in">`stat.test = "anova"`</span> computes a two-way repeated-measures ANOVA (<span class="in">`Score ~ Treatment * Visit + Error(Subject/Visit)`</span>) and renders a single omnibus $P$-value for the Treatment $\times$ Time interaction spanning across all study visits:</span>
+<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-anova, fig.width=8.5, fig.height=5.6}</span></span>
+<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a>p_traj_anova <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
+<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_trial,</span>
+<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_trajectory</span>(</span>
+<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
+<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
+<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
+<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
+<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
+<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
+<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
+<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span>,</span>
+<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a>    <span class="at">stat.test      =</span> <span class="st">"anova"</span></span>
+<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-279"><a href="#cb14-279" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Trajectory with Repeated-Measures ANOVA"</span>,</span>
+<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Single omnibus ANOVA P-value testing Treatment × Time interaction across the trial"</span>,</span>
+<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
+<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
+<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a>p_traj_anova</span>
+<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-290"><a href="#cb14-290" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb14-291"><a href="#cb14-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a><span class="fu">## Dynamic Correlation Trajectories Over Time: `type = "cor_trajectory"`</span></span>
+<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a>In longitudinal trials and translational oncology, tracking how the bivariate relationship between two continuous variables changes over time is essential. For example, circulating tumor DNA (ctDNA) or serum lactate dehydrogenase (LDH) strongly correlates with radiographic tumor burden at Baseline. Under targeted or immunotherapy, responding tumors may rapidly clear circulating ctDNA while radiographic shrinkage lags, leading to a biological **decoupling** of the biomarker from tumor dimensions.</span>
+<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a><span class="in">`cliomicplot`</span> provides dedicated capabilities to visualize and test correlation changes across longitudinal milestones:</span>
+<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Longitudinal Correlation Trajectories (`type_cor_trajectory()`)**: Plots the evolution of Pearson $r$ or Spearman $\rho$ across visits with Fisher $z$-transformed 95% confidence intervals, multi-arm comparisons, and reference benchmarks.</span>
+<span id="cb14-298"><a href="#cb14-298" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Time-Faceted Bivariate Regressions**: Small multiples of scatter plots across visits with visit-specific regression slopes and confidence bands.</span>
+<span id="cb14-299"><a href="#cb14-299" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Delta Correlation Heatmaps ($\Delta r$)**: Difference matrices ($r_{\text{post}} - r_{\text{baseline}}$) isolating rewired or decoupled multi-omics modules.</span>
+<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Hypothesis Testing (`cli_cor_diff_test()`)**: Statistical tests evaluating whether correlation changes significantly over time.</span>
+<span id="cb14-301"><a href="#cb14-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-302"><a href="#cb14-302" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 1: Longitudinal Correlation Trajectory with 95% Confidence Intervals</span></span>
+<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a><span class="in">`type_cor_trajectory()`</span> computes visit-wise correlation coefficients and Fisher $z$-transformed confidence intervals (Fisher 1921; Bonett &amp; Wright 2000):</span>
+<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a>$$\text{Fisher's } z = \frac{1}{2}\ln\left(\frac{1 + r}{1 - r}\right), \quad \text{SE}_z = \frac{1}{\sqrt{n - 3}}$$</span>
+<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a>$$\text{CI}_{1-\alpha} = \left[\tanh\left(z - z_{1-\alpha/2}\text{SE}_z\right), \; \tanh\left(z + z_{1-\alpha/2}\text{SE}_z\right)\right]$$</span>
+<span id="cb14-309"><a href="#cb14-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cor-trajectory-demo, fig.width=8.5, fig.height=5.4}</span></span>
+<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a>n_per_arm <span class="ot">&lt;-</span> <span class="dv">35</span></span>
+<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a>visits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Baseline"</span>, <span class="st">"Week 2"</span>, <span class="st">"Week 4"</span>, <span class="st">"Week 8"</span>, <span class="st">"Recovery"</span>)</span>
+<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a>df_cor_trial <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (arm <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Biologic (300mg)"</span>)) {</span>
+<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a>  target_cors <span class="ot">&lt;-</span> <span class="cf">if</span> (arm <span class="sc">==</span> <span class="st">"Placebo"</span>) {</span>
+<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">Baseline =</span> <span class="fl">0.78</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="fl">0.76</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="fl">0.74</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="fl">0.72</span>, <span class="at">Recovery =</span> <span class="fl">0.70</span>)</span>
+<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a>  } <span class="cf">else</span> {</span>
+<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a>    <span class="fu">c</span>(<span class="at">Baseline =</span> <span class="fl">0.80</span>, <span class="st">"Week 2"</span> <span class="ot">=</span> <span class="fl">0.55</span>, <span class="st">"Week 4"</span> <span class="ot">=</span> <span class="fl">0.32</span>, <span class="st">"Week 8"</span> <span class="ot">=</span> <span class="fl">0.10</span>, <span class="at">Recovery =</span> <span class="sc">-</span><span class="fl">0.08</span>)</span>
+<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-322"><a href="#cb14-322" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (v <span class="cf">in</span> visits) {</span>
+<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a>    rho <span class="ot">&lt;-</span> target_cors[v]</span>
+<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a>    z1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_per_arm)</span>
+<span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a>    z2 <span class="ot">&lt;-</span> rho <span class="sc">*</span> z1 <span class="sc">+</span> <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">-</span> rho<span class="sc">^</span><span class="dv">2</span>) <span class="sc">*</span> <span class="fu">rnorm</span>(n_per_arm)</span>
+<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a>    df_cor_trial[[<span class="fu">length</span>(df_cor_trial) <span class="sc">+</span> <span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a>      <span class="at">Subject     =</span> <span class="fu">paste0</span>(arm, <span class="st">"_"</span>, <span class="fu">sprintf</span>(<span class="st">"%03d"</span>, <span class="dv">1</span><span class="sc">:</span>n_per_arm)),</span>
+<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a>      <span class="at">Treatment   =</span> arm,</span>
+<span id="cb14-329"><a href="#cb14-329" aria-hidden="true" tabindex="-1"></a>      <span class="at">Visit       =</span> <span class="fu">factor</span>(v, <span class="at">levels =</span> visits),</span>
+<span id="cb14-330"><a href="#cb14-330" aria-hidden="true" tabindex="-1"></a>      <span class="at">ctDNA       =</span> <span class="fu">round</span>(<span class="fl">5.0</span> <span class="sc">+</span> <span class="fl">1.2</span> <span class="sc">*</span> z1, <span class="dv">2</span>),</span>
+<span id="cb14-331"><a href="#cb14-331" aria-hidden="true" tabindex="-1"></a>      <span class="at">TumorBurden =</span> <span class="fu">round</span>(<span class="dv">65</span> <span class="sc">+</span> <span class="dv">14</span> <span class="sc">*</span> z2, <span class="dv">1</span>)</span>
+<span id="cb14-332"><a href="#cb14-332" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb14-333"><a href="#cb14-333" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb14-334"><a href="#cb14-334" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-335"><a href="#cb14-335" aria-hidden="true" tabindex="-1"></a>df_cor_trial <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, df_cor_trial)</span>
+<span id="cb14-336"><a href="#cb14-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-337"><a href="#cb14-337" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb14-338"><a href="#cb14-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-339"><a href="#cb14-339" aria-hidden="true" tabindex="-1"></a>p_cor_traj <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb14-340"><a href="#cb14-340" aria-hidden="true" tabindex="-1"></a>  TumorBurden <span class="sc">~</span> ctDNA <span class="sc">|</span> Visit,</span>
+<span id="cb14-341"><a href="#cb14-341" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> df_cor_trial,</span>
+<span id="cb14-342"><a href="#cb14-342" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_cor_trajectory</span>(</span>
+<span id="cb14-343"><a href="#cb14-343" aria-hidden="true" tabindex="-1"></a>    <span class="at">method         =</span> <span class="st">"pearson"</span>,</span>
+<span id="cb14-344"><a href="#cb14-344" aria-hidden="true" tabindex="-1"></a>    <span class="at">conf_level     =</span> <span class="fl">0.95</span>,</span>
+<span id="cb14-345"><a href="#cb14-345" aria-hidden="true" tabindex="-1"></a>    <span class="at">ci_type        =</span> <span class="st">"both"</span>,</span>
+<span id="cb14-346"><a href="#cb14-346" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
+<span id="cb14-347"><a href="#cb14-347" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.18</span>,</span>
+<span id="cb14-348"><a href="#cb14-348" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_r         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-349"><a href="#cb14-349" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_p         =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-350"><a href="#cb14-350" aria-hidden="true" tabindex="-1"></a>    <span class="at">ref_line       =</span> <span class="dv">0</span>,</span>
+<span id="cb14-351"><a href="#cb14-351" aria-hidden="true" tabindex="-1"></a>    <span class="at">y_limits       =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.45</span>, <span class="fl">1.15</span>)</span>
+<span id="cb14-352"><a href="#cb14-352" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-353"><a href="#cb14-353" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-354"><a href="#cb14-354" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-355"><a href="#cb14-355" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Longitudinal Correlation Trajectories: ctDNA vs Tumor Burden"</span>,</span>
+<span id="cb14-356"><a href="#cb14-356" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Fisher z-transformed 95% CIs demonstrating biomarker-endpoint decoupling under Biologic"</span>,</span>
+<span id="cb14-357"><a href="#cb14-357" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab    =</span> <span class="st">"Study Milestone / Timeline"</span>,</span>
+<span id="cb14-358"><a href="#cb14-358" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab    =</span> <span class="st">"Pearson Correlation (r)"</span></span>
+<span id="cb14-359"><a href="#cb14-359" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-360"><a href="#cb14-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-361"><a href="#cb14-361" aria-hidden="true" tabindex="-1"></a>p_cor_traj</span>
+<span id="cb14-362"><a href="#cb14-362" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-363"><a href="#cb14-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-364"><a href="#cb14-364" aria-hidden="true" tabindex="-1"></a>In the Placebo arm, ctDNA and tumor burden remained tightly correlated throughout the trial ($r = 0.78$ at Baseline to $r = 0.70$ at Recovery). In contrast, the Biologic arm showed progressive decoupling from $r = 0.80$ ($P = 2.4 \times 10^{-8}$) at Baseline down to $r = 0.10$ ($P = 0.569$) at Week 8 and $r = -0.08$ ($P = 0.648$) at Recovery.</span>
+<span id="cb14-365"><a href="#cb14-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-366"><a href="#cb14-366" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 2: Formal Testing of Correlation Change (`cli_cor_diff_test`)</span></span>
+<span id="cb14-367"><a href="#cb14-367" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-368"><a href="#cb14-368" aria-hidden="true" tabindex="-1"></a>To determine whether the reduction in correlation between Baseline and Recovery is statistically significant, <span class="in">`cli_cor_diff_test()`</span> computes Fisher's $z$ difference test:</span>
+<span id="cb14-369"><a href="#cb14-369" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-370"><a href="#cb14-370" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cor-diff-test}</span></span>
+<span id="cb14-371"><a href="#cb14-371" aria-hidden="true" tabindex="-1"></a>bio_bl <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span> <span class="sc">&amp;</span> df_cor_trial<span class="sc">$</span>Visit <span class="sc">==</span> <span class="st">"Baseline"</span>, ]</span>
+<span id="cb14-372"><a href="#cb14-372" aria-hidden="true" tabindex="-1"></a>bio_rc <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span> <span class="sc">&amp;</span> df_cor_trial<span class="sc">$</span>Visit <span class="sc">==</span> <span class="st">"Recovery"</span>, ]</span>
+<span id="cb14-373"><a href="#cb14-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-374"><a href="#cb14-374" aria-hidden="true" tabindex="-1"></a>r_bl <span class="ot">&lt;-</span> <span class="fu">cor</span>(bio_bl<span class="sc">$</span>ctDNA, bio_bl<span class="sc">$</span>TumorBurden)</span>
+<span id="cb14-375"><a href="#cb14-375" aria-hidden="true" tabindex="-1"></a>r_rc <span class="ot">&lt;-</span> <span class="fu">cor</span>(bio_rc<span class="sc">$</span>ctDNA, bio_rc<span class="sc">$</span>TumorBurden)</span>
+<span id="cb14-376"><a href="#cb14-376" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-377"><a href="#cb14-377" aria-hidden="true" tabindex="-1"></a>diff_test <span class="ot">&lt;-</span> <span class="fu">cli_cor_diff_test</span>(<span class="at">r1 =</span> r_bl, <span class="at">r2 =</span> r_rc, <span class="at">n1 =</span> <span class="fu">nrow</span>(bio_bl), <span class="at">n2 =</span> <span class="fu">nrow</span>(bio_rc))</span>
+<span id="cb14-378"><a href="#cb14-378" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(diff_test)</span>
+<span id="cb14-379"><a href="#cb14-379" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-380"><a href="#cb14-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-381"><a href="#cb14-381" aria-hidden="true" tabindex="-1"></a>The difference $\Delta r = -0.87$ ($95\%\text{ CI: } <span class="co">[</span><span class="ot">-0.93, -0.65</span><span class="co">]</span>$) is statistically significant ($Z = -5.53, P = 3.19 \times 10^{-8}$), confirming that active therapy decoupled circulating ctDNA from total tumor burden.</span>
+<span id="cb14-382"><a href="#cb14-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-383"><a href="#cb14-383" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 3: Time-Faceted Bivariate Regressions</span></span>
+<span id="cb14-384"><a href="#cb14-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-385"><a href="#cb14-385" aria-hidden="true" tabindex="-1"></a>To visualize individual patient distributions alongside the shifting correlation slopes, facet the scatter plots across visits:</span>
+<span id="cb14-386"><a href="#cb14-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-387"><a href="#cb14-387" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cor-facet-demo, fig.width=9.2, fig.height=3.6}</span></span>
+<span id="cb14-388"><a href="#cb14-388" aria-hidden="true" tabindex="-1"></a>df_bio <span class="ot">&lt;-</span> df_cor_trial[df_cor_trial<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>, ]</span>
+<span id="cb14-389"><a href="#cb14-389" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-390"><a href="#cb14-390" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(df_bio, <span class="fu">aes</span>(<span class="at">x =</span> ctDNA, <span class="at">y =</span> TumorBurden)) <span class="sc">+</span></span>
+<span id="cb14-391"><a href="#cb14-391" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"#0073C2"</span>, <span class="at">size =</span> <span class="fl">2.2</span>, <span class="at">alpha =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb14-392"><a href="#cb14-392" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">color =</span> <span class="st">"#D73027"</span>, <span class="at">fill =</span> <span class="st">"#D73027"</span>, <span class="at">alpha =</span> <span class="fl">0.15</span>, <span class="at">linewidth =</span> <span class="fl">0.9</span>) <span class="sc">+</span></span>
+<span id="cb14-393"><a href="#cb14-393" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> Visit, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb14-394"><a href="#cb14-394" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_nature</span>() <span class="sc">+</span></span>
+<span id="cb14-395"><a href="#cb14-395" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb14-396"><a href="#cb14-396" aria-hidden="true" tabindex="-1"></a>    <span class="at">title    =</span> <span class="st">"Bivariate Association Across Study Visits (Biologic Arm)"</span>,</span>
+<span id="cb14-397"><a href="#cb14-397" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Progressive flattening of linear slope reflects uncoupling under treatment"</span>,</span>
+<span id="cb14-398"><a href="#cb14-398" aria-hidden="true" tabindex="-1"></a>    <span class="at">x        =</span> <span class="st">"Circulating ctDNA (log2 copies/mL)"</span>,</span>
+<span id="cb14-399"><a href="#cb14-399" aria-hidden="true" tabindex="-1"></a>    <span class="at">y        =</span> <span class="st">"Radiographic Tumor Burden (mm)"</span></span>
+<span id="cb14-400"><a href="#cb14-400" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-401"><a href="#cb14-401" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-402"><a href="#cb14-402" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-403"><a href="#cb14-403" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Multi-Omics Delta Correlation Matrices ($\Delta r$)</span></span>
+<span id="cb14-404"><a href="#cb14-404" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-405"><a href="#cb14-405" aria-hidden="true" tabindex="-1"></a>When tracking 10–50 proteins, metabolites, or gene modules across study visits, pairwise changes can be visualized as a differential correlation matrix:</span>
+<span id="cb14-406"><a href="#cb14-406" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-407"><a href="#cb14-407" aria-hidden="true" tabindex="-1"></a>$$\Delta r_{ij} = r_{ij}(\text{Week 8}) - r_{ij}(\text{Baseline})$$</span>
+<span id="cb14-408"><a href="#cb14-408" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-409"><a href="#cb14-409" aria-hidden="true" tabindex="-1"></a><span class="in">```{r delta-cor-demo, fig.width=7.2, fig.height=6.2}</span></span>
+<span id="cb14-410"><a href="#cb14-410" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb14-411"><a href="#cb14-411" aria-hidden="true" tabindex="-1"></a>features <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Protein_"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>)</span>
+<span id="cb14-412"><a href="#cb14-412" aria-hidden="true" tabindex="-1"></a>n_samples <span class="ot">&lt;-</span> <span class="dv">40</span></span>
+<span id="cb14-413"><a href="#cb14-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-414"><a href="#cb14-414" aria-hidden="true" tabindex="-1"></a><span class="co"># Baseline correlation matrix</span></span>
+<span id="cb14-415"><a href="#cb14-415" aria-hidden="true" tabindex="-1"></a>mat_bl <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(n_samples <span class="sc">*</span> <span class="dv">8</span>), <span class="at">nrow =</span> n_samples, <span class="at">ncol =</span> <span class="dv">8</span>, <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="cn">NULL</span>, features))</span>
+<span id="cb14-416"><a href="#cb14-416" aria-hidden="true" tabindex="-1"></a>cor_bl <span class="ot">&lt;-</span> <span class="fu">cor</span>(mat_bl)</span>
+<span id="cb14-417"><a href="#cb14-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-418"><a href="#cb14-418" aria-hidden="true" tabindex="-1"></a><span class="co"># Post-treatment: uncouple features 1-4, strengthen features 5-8</span></span>
+<span id="cb14-419"><a href="#cb14-419" aria-hidden="true" tabindex="-1"></a>mat_w8 <span class="ot">&lt;-</span> mat_bl</span>
+<span id="cb14-420"><a href="#cb14-420" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">5</span>] <span class="ot">&lt;-</span> mat_w8[, <span class="dv">6</span>] <span class="sc">*</span> <span class="fl">0.85</span> <span class="sc">+</span> <span class="fu">rnorm</span>(n_samples, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb14-421"><a href="#cb14-421" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">7</span>] <span class="ot">&lt;-</span> mat_w8[, <span class="dv">8</span>] <span class="sc">*</span> <span class="fl">0.75</span> <span class="sc">+</span> <span class="fu">rnorm</span>(n_samples, <span class="dv">0</span>, <span class="fl">0.5</span>)</span>
+<span id="cb14-422"><a href="#cb14-422" aria-hidden="true" tabindex="-1"></a>mat_w8[, <span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(n_samples) <span class="co"># uncoupled</span></span>
+<span id="cb14-423"><a href="#cb14-423" aria-hidden="true" tabindex="-1"></a>cor_w8 <span class="ot">&lt;-</span> <span class="fu">cor</span>(mat_w8)</span>
+<span id="cb14-424"><a href="#cb14-424" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-425"><a href="#cb14-425" aria-hidden="true" tabindex="-1"></a><span class="co"># Delta correlation</span></span>
+<span id="cb14-426"><a href="#cb14-426" aria-hidden="true" tabindex="-1"></a>delta_cor <span class="ot">&lt;-</span> cor_w8 <span class="sc">-</span> cor_bl</span>
+<span id="cb14-427"><a href="#cb14-427" aria-hidden="true" tabindex="-1"></a><span class="fu">diag</span>(delta_cor) <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb14-428"><a href="#cb14-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-429"><a href="#cb14-429" aria-hidden="true" tabindex="-1"></a><span class="fu">cliplot</span>(</span>
+<span id="cb14-430"><a href="#cb14-430" aria-hidden="true" tabindex="-1"></a>  delta_cor,</span>
+<span id="cb14-431"><a href="#cb14-431" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_correlation</span>(</span>
+<span id="cb14-432"><a href="#cb14-432" aria-hidden="true" tabindex="-1"></a>    <span class="at">type       =</span> <span class="st">"upper"</span>,</span>
+<span id="cb14-433"><a href="#cb14-433" aria-hidden="true" tabindex="-1"></a>    <span class="at">add_coef   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-434"><a href="#cb14-434" aria-hidden="true" tabindex="-1"></a>    <span class="at">coef_size  =</span> <span class="fl">3.0</span>,</span>
+<span id="cb14-435"><a href="#cb14-435" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_low  =</span> <span class="st">"#4575B4"</span>, <span class="co"># Negative delta: decoupled association</span></span>
+<span id="cb14-436"><a href="#cb14-436" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_mid  =</span> <span class="st">"white"</span>,   <span class="co"># Zero delta: stable association</span></span>
+<span id="cb14-437"><a href="#cb14-437" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_high =</span> <span class="st">"#D73027"</span>  <span class="co"># Positive delta: strengthened co-regulation</span></span>
+<span id="cb14-438"><a href="#cb14-438" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb14-439"><a href="#cb14-439" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"nature"</span>,</span>
+<span id="cb14-440"><a href="#cb14-440" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Delta Correlation Matrix: Week 8 minus Baseline"</span>,</span>
+<span id="cb14-441"><a href="#cb14-441" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Blue denotes lost co-expression; red denotes newly established co-regulation"</span></span>
+<span id="cb14-442"><a href="#cb14-442" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-443"><a href="#cb14-443" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-444"><a href="#cb14-444" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
