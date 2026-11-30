@@ -253,9 +253,9 @@ knitr::kable(
 )
 ```
 
-#### One-Way ANOVA Testing Across Time Points (`stat.test = "anova"`)
+#### Longitudinal Repeated-Measures ANOVA Across the Whole Trajectory (`stat.test = "anova"`)
 
-When evaluating trials with multiple treatment arms (or when reporting an omnibus test across groups at each time point), setting `stat.test = "anova"` computes one-way ANOVA per visit and displays one omnibus $P$-value:
+Unlike pairwise comparisons that evaluate between-arm differences at each individual visit, longitudinal ANOVA evaluates whether treatment arms differ across the complete time course. Setting `stat.test = "anova"` computes a two-way repeated-measures ANOVA (`Score ~ Treatment * Visit + Error(Subject/Visit)`) and renders a single omnibus $P$-value for the Treatment $\times$ Time interaction spanning across all study visits:
 
 ```{r traj-step4-anova, fig.width=8.5, fig.height=5.6}
 p_traj_anova <- cliplot(
@@ -271,13 +271,12 @@ p_traj_anova <- cliplot(
     point_fill     = "white",
     dodge          = 0.16,
     severity_bands = NULL,
-    stat.test      = "anova",
-    stat.label     = "p.format"
+    stat.test      = "anova"
   ),
   palette = "nature",
   theme   = "nature",
-  title   = "Longitudinal Trajectory with One-Way ANOVA P-Values",
-  subtitle = "Single omnibus ANOVA P-value computed across treatment arms at each visit",
+  title   = "Longitudinal Trajectory with Repeated-Measures ANOVA",
+  subtitle = "Single omnibus ANOVA P-value testing Treatment × Time interaction across the trial",
   xlab    = "Study Visit / Timeline",
   ylab    = "Clinical Severity Score (Points)"
 )
