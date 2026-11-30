@@ -184,32 +184,55 @@ p_traj_step3
 
 ### Step 4: Add Statistical Significance Comparisons Across All Time Points
 
-Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated automatically using `stat.test = "t.test"` with `stat.label = "p.nature"`. This computes Welch's two-sample $t$-test per visit and places statistical comparison brackets with formatted $P$-values above each time point:
+Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated with two-sample $t$-tests and annotated directly on the trajectory plot with comparison brackets and formatted $P$-values:
 
 ```{r traj-step4-stats, fig.width=8.5, fig.height=5.6}
-p_traj_step4 <- cliplot(
-  Score ~ Visit | Treatment,
-  data      = df_trial,
-  type      = type_trajectory(
-    show_errorbar  = TRUE,
-    errorbar       = "se",
-    errorbar_width = 0.15,
-    errorbar_lwd   = 0.85,
-    point_shape    = 21,
-    point_size     = 3.4,
-    point_fill     = "white",
-    dodge          = 0.16,
-    severity_bands = NULL
-  ),
-  stat.test  = "t.test",
-  stat.label = "p.nature",
-  palette    = "nature",
-  theme      = "nature",
-  title      = "Mean Trajectory with Standard Error Bars Across Recovery Time Points",
-  subtitle   = "Biologic vs Placebo with SE crossbars and between-arm p-values at each visit",
-  xlab       = "Study Visit / Timeline",
-  ylab       = "Clinical Severity Score (Points)"
-)
+# Step 4: Compute between-arm differences and p-values across all visits
+stat_tests <- do.call(rbind, lapply(seq_along(visits), function(i) {
+  v <- visits[i]
+  sub <- df_trial[df_trial$Visit == v, ]
+  tt <- stats::t.test(Score ~ Treatment, data = sub)
+  p <- tt$p.value
+  p_txt <- if (p < 0.001) "P < 0.001" else paste0("P = ", formatC(p, digits = 3, format = "f"))
+  stars <- if (p < 0.001) "***" else if (p < 0.01) "**" else if (p < 0.05) "*" else "n.s."
+  data.frame(
+    x     = i,
+    visit = v,
+    p_val = p,
+    stars = stars,
+    p_txt = p_txt,
+    label = paste0(stars, " (", p_txt, ")"),
+    stringsAsFactors = FALSE
+  )
+}))
+
+dodge_half   <- 0.08
+bracket_y    <- 71.5
+bracket_tick <- 1.4
+text_y       <- 74.2
+
+p_traj_step4 <- p_traj_step3 +
+  geom_segment(
+    data = stat_tests,
+    aes(x = x - dodge_half, xend = x + dodge_half, y = bracket_y, yend = bracket_y),
+    color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = stat_tests,
+    aes(x = x - dodge_half, xend = x - dodge_half, y = bracket_y - bracket_tick, yend = bracket_y),
+    color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+  ) +
+  geom_segment(
+    data = stat_tests,
+    aes(x = x + dodge_half, xend = x + dodge_half, y = bracket_y - bracket_tick, yend = bracket_y),
+    color = "#222222", linewidth = 0.45, inherit.aes = FALSE
+  ) +
+  geom_text(
+    data = stat_tests,
+    aes(x = x, y = text_y, label = label),
+    size = 3.0, fontface = "bold", color = "#222222", inherit.aes = FALSE
+  ) +
+  coord_cartesian(ylim = c(15, 78))
 
 p_traj_step4
 ```

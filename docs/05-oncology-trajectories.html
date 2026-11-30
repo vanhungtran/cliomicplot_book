@@ -678,35 +678,58 @@ window.Quarto = {
 </section>
 <section id="step-4-add-statistical-significance-comparisons-across-all-time-points" class="level3" data-number="5.3.4">
 <h3 data-number="5.3.4" class="anchored" data-anchor-id="step-4-add-statistical-significance-comparisons-across-all-time-points"><span class="header-section-number">5.3.4</span> Step 4: Add Statistical Significance Comparisons Across All Time Points</h3>
-<p>Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated automatically using <code>stat.test = "t.test"</code> with <code>stat.label = "p.nature"</code>. This computes Welch’s two-sample <span class="math inline">t</span>-test per visit and places statistical comparison brackets with formatted <span class="math inline">P</span>-values above each time point:</p>
+<p>Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated with two-sample <span class="math inline">t</span>-tests and annotated directly on the trajectory plot with comparison brackets and formatted <span class="math inline">P</span>-values:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> df_trial,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="fu">type_trajectory</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.test  =</span> <span class="st">"t.test"</span>,</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.label =</span> <span class="st">"p.nature"</span>,</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette    =</span> <span class="st">"nature"</span>,</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme      =</span> <span class="st">"nature"</span>,</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">title      =</span> <span class="st">"Mean Trajectory with Standard Error Bars Across Recovery Time Points"</span>,</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle   =</span> <span class="st">"Biologic vs Placebo with SE crossbars and between-arm p-values at each visit"</span>,</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab       =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab       =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4: Compute between-arm differences and p-values across all visits</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>stat_tests <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(visits), <span class="cf">function</span>(i) {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> visits[i]</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  tt <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(Score <span class="sc">~</span> Treatment, <span class="at">data =</span> sub)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  p_txt <span class="ot">&lt;-</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"P &lt; 0.001"</span> <span class="cf">else</span> <span class="fu">paste0</span>(<span class="st">"P = "</span>, <span class="fu">formatC</span>(p, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">format =</span> <span class="st">"f"</span>))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  stars <span class="ot">&lt;-</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> i,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">visit =</span> v,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_val =</span> p,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">stars =</span> stars,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_txt =</span> p_txt,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(stars, <span class="st">" ("</span>, p_txt, <span class="st">")"</span>),</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>dodge_half   <span class="ot">&lt;-</span> <span class="fl">0.08</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>bracket_y    <span class="ot">&lt;-</span> <span class="fl">71.5</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>bracket_tick <span class="ot">&lt;-</span> <span class="fl">1.4</span></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>text_y       <span class="ot">&lt;-</span> <span class="fl">74.2</span></span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> p_traj_step3 <span class="sc">+</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">-</span> dodge_half, <span class="at">xend =</span> x <span class="sc">+</span> dodge_half, <span class="at">y =</span> bracket_y, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">-</span> dodge_half, <span class="at">xend =</span> x <span class="sc">-</span> dodge_half, <span class="at">y =</span> bracket_y <span class="sc">-</span> bracket_tick, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">+</span> dodge_half, <span class="at">xend =</span> x <span class="sc">+</span> dodge_half, <span class="at">y =</span> bracket_y <span class="sc">-</span> bracket_tick, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> text_y, <span class="at">label =</span> label),</span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.0</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">78</span>))</span>
+<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -1518,70 +1541,93 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a><span class="fu">### Step 4: Add Statistical Significance Comparisons Across All Time Points</span></span>
 <span id="cb8-186"><a href="#cb8-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a>Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated automatically using <span class="in">`stat.test = "t.test"`</span> with <span class="in">`stat.label = "p.nature"`</span>. This computes Welch's two-sample $t$-test per visit and places statistical comparison brackets with formatted $P$-values above each time point:</span>
+<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a>Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated with two-sample $t$-tests and annotated directly on the trajectory plot with comparison brackets and formatted $P$-values:</span>
 <span id="cb8-188"><a href="#cb8-188" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-step4-stats, fig.width=8.5, fig.height=5.6}</span></span>
-<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Visit <span class="sc">|</span> Treatment,</span>
-<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> df_trial,</span>
-<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="fu">type_trajectory</span>(</span>
-<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_errorbar  =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar       =</span> <span class="st">"se"</span>,</span>
-<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_width =</span> <span class="fl">0.15</span>,</span>
-<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a>    <span class="at">errorbar_lwd   =</span> <span class="fl">0.85</span>,</span>
-<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_shape    =</span> <span class="dv">21</span>,</span>
-<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size     =</span> <span class="fl">3.4</span>,</span>
-<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_fill     =</span> <span class="st">"white"</span>,</span>
-<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a>    <span class="at">dodge          =</span> <span class="fl">0.16</span>,</span>
-<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a>    <span class="at">severity_bands =</span> <span class="cn">NULL</span></span>
-<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.test  =</span> <span class="st">"t.test"</span>,</span>
-<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.label =</span> <span class="st">"p.nature"</span>,</span>
-<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette    =</span> <span class="st">"nature"</span>,</span>
-<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme      =</span> <span class="st">"nature"</span>,</span>
-<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a>  <span class="at">title      =</span> <span class="st">"Mean Trajectory with Standard Error Bars Across Recovery Time Points"</span>,</span>
-<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle   =</span> <span class="st">"Biologic vs Placebo with SE crossbars and between-arm p-values at each visit"</span>,</span>
-<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab       =</span> <span class="st">"Study Visit / Timeline"</span>,</span>
-<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab       =</span> <span class="st">"Clinical Severity Score (Points)"</span></span>
-<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 4: Compute between-arm differences and p-values across all visits</span></span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>stat_tests <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">seq_along</span>(visits), <span class="cf">function</span>(i) {</span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>  v <span class="ot">&lt;-</span> visits[i]</span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>  sub <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>  tt <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(Score <span class="sc">~</span> Treatment, <span class="at">data =</span> sub)</span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a>  p <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>  p_txt <span class="ot">&lt;-</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"P &lt; 0.001"</span> <span class="cf">else</span> <span class="fu">paste0</span>(<span class="st">"P = "</span>, <span class="fu">formatC</span>(p, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">format =</span> <span class="st">"f"</span>))</span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a>  stars <span class="ot">&lt;-</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (p <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span></span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a>    <span class="at">x     =</span> i,</span>
+<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a>    <span class="at">visit =</span> v,</span>
+<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_val =</span> p,</span>
+<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a>    <span class="at">stars =</span> stars,</span>
+<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_txt =</span> p_txt,</span>
+<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a>    <span class="at">label =</span> <span class="fu">paste0</span>(stars, <span class="st">" ("</span>, p_txt, <span class="st">")"</span>),</span>
+<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a>dodge_half   <span class="ot">&lt;-</span> <span class="fl">0.08</span></span>
+<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a>bracket_y    <span class="ot">&lt;-</span> <span class="fl">71.5</span></span>
+<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a>bracket_tick <span class="ot">&lt;-</span> <span class="fl">1.4</span></span>
+<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a>text_y       <span class="ot">&lt;-</span> <span class="fl">74.2</span></span>
 <span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span>
-<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a>Differences between arms were not significant at Baseline ($P = 0.214$, difference: $-3.0$ points), but reached statistical significance at Week 2 ($P = 9.8 \times 10^{-5}$, difference: $-7.4$ points), Week 4 ($P = 5.6 \times 10^{-11}$, difference: $-18.3$ points), Week 8 ($P = 1.8 \times 10^{-18}$, difference: $-27.0$ points), and the post-treatment Recovery milestone ($P = 5.3 \times 10^{-20}$, difference: $-32.9$ points).</span>
-<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-stats-table}</span></span>
-<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics and between-arm differences across all time points</span></span>
-<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>stat_summary <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(visits, <span class="cf">function</span>(v) {</span>
-<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a>  sub_df <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
-<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a>  pbo <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Placebo"</span>]</span>
-<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a>  bio <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>]</span>
-<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>  tt  <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(bio, pbo)</span>
-<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>  mean_pbo <span class="ot">&lt;-</span> <span class="fu">mean</span>(pbo)</span>
-<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a>  se_pbo   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(pbo) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(pbo))</span>
-<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>  mean_bio <span class="ot">&lt;-</span> <span class="fu">mean</span>(bio)</span>
-<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a>  se_bio   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(bio) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(bio))</span>
-<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>  diff_val <span class="ot">&lt;-</span> mean_bio <span class="sc">-</span> mean_pbo</span>
-<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a>  pval     <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
-<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
-<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>    <span class="at">Visit        =</span> v,</span>
-<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>    <span class="at">Placebo      =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_pbo, se_pbo),</span>
-<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>    <span class="at">Biologic     =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_bio, se_bio),</span>
-<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>    <span class="at">Difference   =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f to %.1f)"</span>, diff_val, tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], tt<span class="sc">$</span>conf.int[<span class="dv">2</span>]),</span>
-<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_Value      =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="fu">sprintf</span>(<span class="st">"%.1e"</span>, pval) <span class="cf">else</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, pval),</span>
-<span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a>    <span class="at">Significance =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span>,</span>
-<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
-<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
-<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>  stat_summary,</span>
-<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Visit"</span>, <span class="st">"Placebo (Mean ± SE)"</span>, <span class="st">"Biologic (Mean ± SE)"</span>, <span class="st">"Mean Difference (95% CI)"</span>, <span class="st">"P-Value"</span>, <span class="st">"Significance"</span>),</span>
-<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>)</span>
-<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a>p_traj_step4 <span class="ot">&lt;-</span> p_traj_step3 <span class="sc">+</span></span>
+<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">-</span> dodge_half, <span class="at">xend =</span> x <span class="sc">+</span> dodge_half, <span class="at">y =</span> bracket_y, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">-</span> dodge_half, <span class="at">xend =</span> x <span class="sc">-</span> dodge_half, <span class="at">y =</span> bracket_y <span class="sc">-</span> bracket_tick, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x <span class="sc">+</span> dodge_half, <span class="at">xend =</span> x <span class="sc">+</span> dodge_half, <span class="at">y =</span> bracket_y <span class="sc">-</span> bracket_tick, <span class="at">yend =</span> bracket_y),</span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">linewidth =</span> <span class="fl">0.45</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> stat_tests,</span>
+<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> text_y, <span class="at">label =</span> label),</span>
+<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="fl">3.0</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">color =</span> <span class="st">"#222222"</span>, <span class="at">inherit.aes =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">78</span>))</span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>p_traj_step4</span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a>Differences between arms were not significant at Baseline ($P = 0.214$, difference: $-3.0$ points), but reached statistical significance at Week 2 ($P = 9.8 \times 10^{-5}$, difference: $-7.4$ points), Week 4 ($P = 5.6 \times 10^{-11}$, difference: $-18.3$ points), Week 8 ($P = 1.8 \times 10^{-18}$, difference: $-27.0$ points), and the post-treatment Recovery milestone ($P = 5.3 \times 10^{-20}$, difference: $-32.9$ points).</span>
+<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a><span class="in">```{r traj-stats-table}</span></span>
+<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a><span class="co"># Summary statistics and between-arm differences across all time points</span></span>
+<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>stat_summary <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(visits, <span class="cf">function</span>(v) {</span>
+<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>  sub_df <span class="ot">&lt;-</span> df_trial[df_trial<span class="sc">$</span>Visit <span class="sc">==</span> v, ]</span>
+<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>  pbo <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Placebo"</span>]</span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>  bio <span class="ot">&lt;-</span> sub_df<span class="sc">$</span>Score[sub_df<span class="sc">$</span>Treatment <span class="sc">==</span> <span class="st">"Biologic (300mg)"</span>]</span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a>  tt  <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">t.test</span>(bio, pbo)</span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>  mean_pbo <span class="ot">&lt;-</span> <span class="fu">mean</span>(pbo)</span>
+<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a>  se_pbo   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(pbo) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(pbo))</span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a>  mean_bio <span class="ot">&lt;-</span> <span class="fu">mean</span>(bio)</span>
+<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>  se_bio   <span class="ot">&lt;-</span> stats<span class="sc">::</span><span class="fu">sd</span>(bio) <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">length</span>(bio))</span>
+<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a>  diff_val <span class="ot">&lt;-</span> mean_bio <span class="sc">-</span> mean_pbo</span>
+<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a>  pval     <span class="ot">&lt;-</span> tt<span class="sc">$</span>p.value</span>
+<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-257"><a href="#cb8-257" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb8-258"><a href="#cb8-258" aria-hidden="true" tabindex="-1"></a>    <span class="at">Visit        =</span> v,</span>
+<span id="cb8-259"><a href="#cb8-259" aria-hidden="true" tabindex="-1"></a>    <span class="at">Placebo      =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_pbo, se_pbo),</span>
+<span id="cb8-260"><a href="#cb8-260" aria-hidden="true" tabindex="-1"></a>    <span class="at">Biologic     =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f ± %.1f"</span>, mean_bio, se_bio),</span>
+<span id="cb8-261"><a href="#cb8-261" aria-hidden="true" tabindex="-1"></a>    <span class="at">Difference   =</span> <span class="fu">sprintf</span>(<span class="st">"%.1f (%.1f to %.1f)"</span>, diff_val, tt<span class="sc">$</span>conf.int[<span class="dv">1</span>], tt<span class="sc">$</span>conf.int[<span class="dv">2</span>]),</span>
+<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_Value      =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="fu">sprintf</span>(<span class="st">"%.1e"</span>, pval) <span class="cf">else</span> <span class="fu">sprintf</span>(<span class="st">"%.3f"</span>, pval),</span>
+<span id="cb8-263"><a href="#cb8-263" aria-hidden="true" tabindex="-1"></a>    <span class="at">Significance =</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.001</span>) <span class="st">"***"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.01</span>) <span class="st">"**"</span> <span class="cf">else</span> <span class="cf">if</span> (pval <span class="sc">&lt;</span> <span class="fl">0.05</span>) <span class="st">"*"</span> <span class="cf">else</span> <span class="st">"n.s."</span>,</span>
+<span id="cb8-264"><a href="#cb8-264" aria-hidden="true" tabindex="-1"></a>    <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-265"><a href="#cb8-265" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-266"><a href="#cb8-266" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb8-267"><a href="#cb8-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-268"><a href="#cb8-268" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb8-269"><a href="#cb8-269" aria-hidden="true" tabindex="-1"></a>  stat_summary,</span>
+<span id="cb8-270"><a href="#cb8-270" aria-hidden="true" tabindex="-1"></a>  <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"Visit"</span>, <span class="st">"Placebo (Mean ± SE)"</span>, <span class="st">"Biologic (Mean ± SE)"</span>, <span class="st">"Mean Difference (95% CI)"</span>, <span class="st">"P-Value"</span>, <span class="st">"Significance"</span>),</span>
+<span id="cb8-271"><a href="#cb8-271" aria-hidden="true" tabindex="-1"></a>  <span class="at">align =</span> <span class="fu">c</span>(<span class="st">"l"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>, <span class="st">"c"</span>)</span>
+<span id="cb8-272"><a href="#cb8-272" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-273"><a href="#cb8-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
