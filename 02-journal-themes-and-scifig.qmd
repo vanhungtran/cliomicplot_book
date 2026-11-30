@@ -19,9 +19,18 @@ Scientific journals impose strict typographic, dimensional, and contrast guideli
 
 ## Side-by-Side Journal Theme Comparison on Proteomics Data
 
-Using the bundled cortex proteomics dataset (`ADPD_cortex_Maxquant.RData`), we compare biomarker abundances across four journal presets:
+Each journal preset applies a distinct aesthetic architecture adhering to publisher submission requirements:
 
-```{r journal-themes-comparison, fig.width=8.5, fig.height=7.0}
+| Preset | Framing & Axes | Grid Lines | Palette Colors | Typography |
+|:---|:---|:---|:---|:---|
+| **Nature** | Open L-frame (0.5 pt black) | Zero grid lines | Coral red (`#E64B35`) & Teal (`#4DBBD5`) | Left-aligned clean sans-serif |
+| **Science** | 4-sided closed neatline box (0.55 pt) | Zero grid lines | Ruby red (`#EE0000`) & Jewel navy (`#3B4992`) | High-contrast bold titles |
+| **Cell** | Authoritative heavy L-axes (0.85 pt) | Zero grid lines | Vivid fuchsia (`#D81B60`) & Electric cyan (`#00B4D8`) | Heavy uppercase/bold headers |
+| **The Lancet** | Thin editorial axes (0.35 pt) | Horizontal rules (`#E2E6EA`), no vertical grid | Scarlet (`#ED0000`) & Classic navy (`#00468B`) | Clean editorial styling |
+
+Using the bundled cortex proteomics dataset (`ADPD_cortex_Maxquant.RData`), we compare the Alzheimer's vs Control differential abundance contrast across the four presets:
+
+```{r journal-themes-comparison, fig.width=9.5, fig.height=7.2}
 library(cliomicplot)
 library(ggplot2)
 library(patchwork)
@@ -36,27 +45,52 @@ adpd_res <- e_adpd$results_long
 sub_res <- as.data.frame(adpd_res[adpd_res$test == "ADvsCTL" & !is.na(adpd_res$P.Value), ])
 sub_res$pValue <- sub_res$P.Value
 
-# 1. Nature style (open axes, slate blue / crimson palette)
+# 1. Nature style (open L-frame, no grid, Nature coral/teal palette)
 p_nat <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
                  type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "nature", title = "Nature Style")
+                 preset = "nature", title = "Nature Style (Open L-Frame)")
 
-# 2. Science style (jewel tones, high contrast)
+# 2. Science style (4-sided closed neatline box frame, Science jewel ruby/navy palette)
 p_sci <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
                  type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "science", title = "Science Style")
+                 preset = "science", title = "Science Style (Neatline Box)")
 
-# 3. Cell style (structured frame, vivid accents)
+# 3. Cell style (heavy 0.85pt L-axes, Cell vivid fuchsia/cyan palette)
 p_cel <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
                  type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "cell", title = "Cell Style")
+                 preset = "cell", title = "Cell Style (Heavy 0.85pt Axes)")
 
-# 4. Lancet style (minimalist editorial grey, thin strokes)
+# 4. Lancet style (subtle horizontal reference grid, Lancet scarlet/navy palette)
 p_lan <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
                  type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "lancet", title = "Lancet Style")
+                 preset = "lancet", title = "Lancet Style (Horizontal Rules)")
 
 (p_nat | p_sci) / (p_cel | p_lan)
+```
+
+### Multi-Group Categorical Comparison Across Journal Presets
+
+The differences in fill palettes, borders, and grid structures are equally apparent across multi-group clinical distributions:
+
+```{r journal-boxplot-comparison, fig.width=9.5, fig.height=6.8}
+# Multi-cohort biomarker comparison across presets
+set.seed(42)
+df_cohort <- data.frame(
+  Abundance = c(rnorm(35, 4.8, 0.9), rnorm(35, 6.2, 1.1), rnorm(35, 7.8, 1.2)),
+  Cohort    = rep(c("Healthy Control", "Mild Cognitive Impairment", "Alzheimer Disease"), each = 35)
+)
+df_cohort$Cohort <- factor(df_cohort$Cohort, levels = c("Healthy Control", "Mild Cognitive Impairment", "Alzheimer Disease"))
+
+b_nat <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset = "nature",
+                 title = "Nature: Open Frame & Nature Palette")
+b_sci <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset = "science",
+                 title = "Science: Neatline Box & Jewel Palette")
+b_cel <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset = "cell",
+                 title = "Cell: Heavy Black L-Axes & Vivid Palette")
+b_lan <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset = "lancet",
+                 title = "The Lancet: Horizontal Rules & Lancet Palette")
+
+(b_nat | b_sci) / (b_cel | b_lan)
 ```
 
 ## Journal Dimension Specifications: `cli_journal_size()`

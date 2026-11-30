@@ -426,7 +426,10 @@ window.Quarto = {
    
   <ul>
   <li><a href="#journal-themes-overview" id="toc-journal-themes-overview" class="nav-link active" data-scroll-target="#journal-themes-overview"><span class="header-section-number">2.1</span> Journal Themes Overview</a></li>
-  <li><a href="#side-by-side-journal-theme-comparison-on-proteomics-data" id="toc-side-by-side-journal-theme-comparison-on-proteomics-data" class="nav-link" data-scroll-target="#side-by-side-journal-theme-comparison-on-proteomics-data"><span class="header-section-number">2.2</span> Side-by-Side Journal Theme Comparison on Proteomics Data</a></li>
+  <li><a href="#side-by-side-journal-theme-comparison-on-proteomics-data" id="toc-side-by-side-journal-theme-comparison-on-proteomics-data" class="nav-link" data-scroll-target="#side-by-side-journal-theme-comparison-on-proteomics-data"><span class="header-section-number">2.2</span> Side-by-Side Journal Theme Comparison on Proteomics Data</a>
+  <ul class="collapse">
+  <li><a href="#multi-group-categorical-comparison-across-journal-presets" id="toc-multi-group-categorical-comparison-across-journal-presets" class="nav-link" data-scroll-target="#multi-group-categorical-comparison-across-journal-presets"><span class="header-section-number">2.2.1</span> Multi-Group Categorical Comparison Across Journal Presets</a></li>
+  </ul></li>
   <li><a href="#journal-dimension-specifications-cli_journal_size" id="toc-journal-dimension-specifications-cli_journal_size" class="nav-link" data-scroll-target="#journal-dimension-specifications-cli_journal_size"><span class="header-section-number">2.3</span> Journal Dimension Specifications: <code>cli_journal_size()</code></a></li>
   <li><a href="#the-ai4scifig-quality-assurance-gate-cli_scifig_qa" id="toc-the-ai4scifig-quality-assurance-gate-cli_scifig_qa" class="nav-link" data-scroll-target="#the-ai4scifig-quality-assurance-gate-cli_scifig_qa"><span class="header-section-number">2.4</span> The AI4SciFig Quality Assurance Gate: <code>cli_scifig_qa()</code></a></li>
   </ul>
@@ -527,7 +530,56 @@ window.Quarto = {
 </section>
 <section id="side-by-side-journal-theme-comparison-on-proteomics-data" class="level2" data-number="2.2">
 <h2 data-number="2.2" class="anchored" data-anchor-id="side-by-side-journal-theme-comparison-on-proteomics-data"><span class="header-section-number">2.2</span> Side-by-Side Journal Theme Comparison on Proteomics Data</h2>
-<p>Using the bundled cortex proteomics dataset (<code>ADPD_cortex_Maxquant.RData</code>), we compare biomarker abundances across four journal presets:</p>
+<p>Each journal preset applies a distinct aesthetic architecture adhering to publisher submission requirements:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Preset</th>
+<th style="text-align: left;">Framing &amp; Axes</th>
+<th style="text-align: left;">Grid Lines</th>
+<th style="text-align: left;">Palette Colors</th>
+<th style="text-align: left;">Typography</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Nature</strong></td>
+<td style="text-align: left;">Open L-frame (0.5 pt black)</td>
+<td style="text-align: left;">Zero grid lines</td>
+<td style="text-align: left;">Coral red (<code>#E64B35</code>) &amp; Teal (<code>#4DBBD5</code>)</td>
+<td style="text-align: left;">Left-aligned clean sans-serif</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Science</strong></td>
+<td style="text-align: left;">4-sided closed neatline box (0.55 pt)</td>
+<td style="text-align: left;">Zero grid lines</td>
+<td style="text-align: left;">Ruby red (<code>#EE0000</code>) &amp; Jewel navy (<code>#3B4992</code>)</td>
+<td style="text-align: left;">High-contrast bold titles</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cell</strong></td>
+<td style="text-align: left;">Authoritative heavy L-axes (0.85 pt)</td>
+<td style="text-align: left;">Zero grid lines</td>
+<td style="text-align: left;">Vivid fuchsia (<code>#D81B60</code>) &amp; Electric cyan (<code>#00B4D8</code>)</td>
+<td style="text-align: left;">Heavy uppercase/bold headers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>The Lancet</strong></td>
+<td style="text-align: left;">Thin editorial axes (0.35 pt)</td>
+<td style="text-align: left;">Horizontal rules (<code>#E2E6EA</code>), no vertical grid</td>
+<td style="text-align: left;">Scarlet (<code>#ED0000</code>) &amp; Classic navy (<code>#00468B</code>)</td>
+<td style="text-align: left;">Clean editorial styling</td>
+</tr>
+</tbody>
+</table>
+<p>Using the bundled cortex proteomics dataset (<code>ADPD_cortex_Maxquant.RData</code>), we compare the Alzheimer’s vs Control differential abundance contrast across the four presets:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
@@ -545,36 +597,70 @@ window.Quarto = {
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sub_res <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(adpd_res[adpd_res<span class="sc">$</span>test <span class="sc">==</span> <span class="st">"ADvsCTL"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(adpd_res<span class="sc">$</span>P.Value), ])</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>sub_res<span class="sc">$</span>pValue <span class="ot">&lt;-</span> sub_res<span class="sc">$</span>P.Value</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Nature style (open axes, slate blue / crimson palette)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Nature style (open L-frame, no grid, Nature coral/teal palette)</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>p_nat <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Nature Style"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Nature Style (Open L-Frame)"</span>)</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Science style (jewel tones, high contrast)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Science style (4-sided closed neatline box frame, Science jewel ruby/navy palette)</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>p_sci <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"science"</span>, <span class="at">title =</span> <span class="st">"Science Style"</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"science"</span>, <span class="at">title =</span> <span class="st">"Science Style (Neatline Box)"</span>)</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cell style (structured frame, vivid accents)</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cell style (heavy 0.85pt L-axes, Cell vivid fuchsia/cyan palette)</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>p_cel <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"cell"</span>, <span class="at">title =</span> <span class="st">"Cell Style"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"cell"</span>, <span class="at">title =</span> <span class="st">"Cell Style (Heavy 0.85pt Axes)"</span>)</span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Lancet style (minimalist editorial grey, thin strokes)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Lancet style (subtle horizontal reference grid, Lancet scarlet/navy palette)</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>p_lan <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"lancet"</span>, <span class="at">title =</span> <span class="st">"Lancet Style"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"lancet"</span>, <span class="at">title =</span> <span class="st">"Lancet Style (Horizontal Rules)"</span>)</span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>(p_nat <span class="sc">|</span> p_sci) <span class="sc">/</span> (p_cel <span class="sc">|</span> p_lan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><a href="02-journal-themes-and-scifig_files/figure-html/journal-themes-comparison-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="02-journal-themes-and-scifig_files/figure-html/journal-themes-comparison-1.png" class="img-fluid figure-img" width="2550"></a></p>
+<p><a href="02-journal-themes-and-scifig_files/figure-html/journal-themes-comparison-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="02-journal-themes-and-scifig_files/figure-html/journal-themes-comparison-1.png" class="img-fluid figure-img" width="2850"></a></p>
 </figure>
 </div>
 </div>
 </div>
+<section id="multi-group-categorical-comparison-across-journal-presets" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="multi-group-categorical-comparison-across-journal-presets"><span class="header-section-number">2.2.1</span> Multi-Group Categorical Comparison Across Journal Presets</h3>
+<p>The differences in fill palettes, borders, and grid structures are equally apparent across multi-group clinical distributions:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-cohort biomarker comparison across presets</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df_cohort <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abundance =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">4.8</span>, <span class="fl">0.9</span>), <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">6.2</span>, <span class="fl">1.1</span>), <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">7.8</span>, <span class="fl">1.2</span>)),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cohort    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"Mild Cognitive Impairment"</span>, <span class="st">"Alzheimer Disease"</span>), <span class="at">each =</span> <span class="dv">35</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>df_cohort<span class="sc">$</span>Cohort <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_cohort<span class="sc">$</span>Cohort, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"Mild Cognitive Impairment"</span>, <span class="st">"Alzheimer Disease"</span>))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>b_nat <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"nature"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Nature: Open Frame &amp; Nature Palette"</span>)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>b_sci <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"science"</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Science: Neatline Box &amp; Jewel Palette"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>b_cel <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"cell"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Cell: Heavy Black L-Axes &amp; Vivid Palette"</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>b_lan <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"lancet"</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"The Lancet: Horizontal Rules &amp; Lancet Palette"</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>(b_nat <span class="sc">|</span> b_sci) <span class="sc">/</span> (b_cel <span class="sc">|</span> b_lan)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="02-journal-themes-and-scifig_files/figure-html/journal-boxplot-comparison-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="02-journal-themes-and-scifig_files/figure-html/journal-boxplot-comparison-1.png" class="img-fluid figure-img" width="2850"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="journal-dimension-specifications-cli_journal_size" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="journal-dimension-specifications-cli_journal_size"><span class="header-section-number">2.3</span> Journal Dimension Specifications: <code>cli_journal_size()</code></h2>
@@ -582,9 +668,9 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Nature double-column</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>size_nature_double <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>size_nature_double</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Nature double-column</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>size_nature_double <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>size_nature_double</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>$journal
@@ -610,9 +696,9 @@ $max_height_mm
 </div>
 <details class="code-fold">
 <summary>Show R code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Science single-column</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>size_science_single <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"science"</span>, <span class="at">column =</span> <span class="st">"single"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>size_science_single</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Science single-column</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>size_science_single <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"science"</span>, <span class="at">column =</span> <span class="st">"single"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>size_science_single</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>$journal
@@ -638,9 +724,9 @@ $max_height_mm
 </div>
 <details class="code-fold">
 <summary>Show R code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Cell 1.5-column</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"cell"</span>, <span class="at">column =</span> <span class="st">"one_half"</span>)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Cell 1.5-column</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"cell"</span>, <span class="at">column =</span> <span class="st">"one_half"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>$journal
@@ -678,9 +764,9 @@ $max_height_mm
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run QA verification on Nature plot</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>qa_report <span class="ot">&lt;-</span> <span class="fu">cli_scifig_qa</span>(p_nat, <span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>qa_report</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run QA verification on Nature plot</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>qa_report <span class="ot">&lt;-</span> <span class="fu">cli_scifig_qa</span>(p_nat, <span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>qa_report</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -1219,101 +1305,135 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Journal Themes and Publication Quality Gates</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Scientific journals impose strict typographic, dimensional, and contrast guidelines on submitted figures. <span class="in">`cliomicplot`</span> provides journal theme presets and an automated verification gate (<span class="in">`cli_scifig_qa`</span>) enforcing submission rules.</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Journal Themes Overview</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="in">`clitheme()`</span> implements aesthetic profiles matched to target journals:</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preset <span class="pp">|</span> Journal / Style <span class="pp">|</span> Primary Palette <span class="pp">|</span> Key Typography &amp; Grid <span class="pp">|</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nature`</span> <span class="pp">|</span> *Nature*, *Nature Medicine* <span class="pp">|</span> Slate Blue, Orange, Cyan <span class="pp">|</span> Helvetica/Arial, crisp border, no major grid <span class="pp">|</span></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nature_aging`</span> <span class="pp">|</span> *Nature Aging*, *SciFig* <span class="pp">|</span> Deep Blue, Rust Orange <span class="pp">|</span> Zero baseline, bold black median, trajectory lines <span class="pp">|</span></span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`science`</span> <span class="pp">|</span> *Science*, *Sci Transl Med* <span class="pp">|</span> Jewel Navy, Crimson, Emerald <span class="pp">|</span> High-contrast jewel tones, clean serif/sans <span class="pp">|</span></span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cell`</span> <span class="pp">|</span> *Cell*, *Immunity*, *Neuron* <span class="pp">|</span> Obsidian Dark, Neon, Magenta <span class="pp">|</span> Vivid palettes, dark and light variants <span class="pp">|</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lancet`</span> <span class="pp">|</span> *The Lancet* <span class="pp">|</span> Editorial Cyan, Navy, Grey <span class="pp">|</span> Thin strokes, minimal framing, serif title <span class="pp">|</span></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nejm`</span> <span class="pp">|</span> *N Engl J Med* <span class="pp">|</span> Classic Crimson, Navy, Amber <span class="pp">|</span> Classic editorial layout, clean axes <span class="pp">|</span></span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ecology`</span> <span class="pp">|</span> *Ecology*, Demographic Viability <span class="pp">|</span> Forest Green, Periwinkle, Terracotta <span class="pp">|</span> 4-sided boxed frame, outward ticks, no grid <span class="pp">|</span></span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scifig`</span> <span class="pp">|</span> Universal Fig4papers <span class="pp">|</span> Colorblind-safe palettes <span class="pp">|</span> Strict font floor $\ge 5.0$ pt, no stroke overlap <span class="pp">|</span></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Side-by-Side Journal Theme Comparison on Proteomics Data</span></span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>Using the bundled cortex proteomics dataset (<span class="in">`ADPD_cortex_Maxquant.RData`</span>), we compare biomarker abundances across four journal presets:</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r journal-themes-comparison, fig.width=8.5, fig.height=7.0}</span></span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="co"># Load bundled AD/PD cortex proteomics data</span></span>
-<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a>data_path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"ADPD_cortex_Maxquant.RData"</span>, <span class="at">package =</span> <span class="st">"cliomicplot"</span>)</span>
-<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a>e_adpd <span class="ot">&lt;-</span> <span class="fu">new.env</span>()</span>
-<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(data_path, <span class="at">envir =</span> e_adpd)</span>
-<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a>adpd_res <span class="ot">&lt;-</span> e_adpd<span class="sc">$</span>results_long</span>
-<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter Alzheimer's vs Control contrast</span></span>
-<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>sub_res <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(adpd_res[adpd_res<span class="sc">$</span>test <span class="sc">==</span> <span class="st">"ADvsCTL"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(adpd_res<span class="sc">$</span>P.Value), ])</span>
-<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>sub_res<span class="sc">$</span>pValue <span class="ot">&lt;-</span> sub_res<span class="sc">$</span>P.Value</span>
-<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Nature style (open axes, slate blue / crimson palette)</span></span>
-<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>p_nat <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
-<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Nature Style"</span>)</span>
-<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Science style (jewel tones, high contrast)</span></span>
-<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>p_sci <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
-<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"science"</span>, <span class="at">title =</span> <span class="st">"Science Style"</span>)</span>
-<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cell style (structured frame, vivid accents)</span></span>
-<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>p_cel <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
-<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"cell"</span>, <span class="at">title =</span> <span class="st">"Cell Style"</span>)</span>
-<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Lancet style (minimalist editorial grey, thin strokes)</span></span>
-<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>p_lan <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
-<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
-<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"lancet"</span>, <span class="at">title =</span> <span class="st">"Lancet Style"</span>)</span>
-<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a>(p_nat <span class="sc">|</span> p_sci) <span class="sc">/</span> (p_cel <span class="sc">|</span> p_lan)</span>
-<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a><span class="fu">## Journal Dimension Specifications: `cli_journal_size()`</span></span>
-<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a><span class="in">`cli_journal_size()`</span> calculates exact figure dimensions in millimeters and inches:</span>
-<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a><span class="in">```{r journal-sizes}</span></span>
-<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Nature double-column</span></span>
-<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a>size_nature_double <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
-<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>size_nature_double</span>
-<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Science single-column</span></span>
-<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>size_science_single <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"science"</span>, <span class="at">column =</span> <span class="st">"single"</span>)</span>
-<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>size_science_single</span>
-<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Cell 1.5-column</span></span>
-<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"cell"</span>, <span class="at">column =</span> <span class="st">"one_half"</span>)</span>
-<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf</span>
-<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## The AI4SciFig Quality Assurance Gate: `cli_scifig_qa()`</span></span>
-<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a><span class="in">`cli_scifig_qa()`</span> inspects a plot object and flags publication non-compliances:</span>
-<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Text elements below the font floor ($\le 5.0$ pt).</span>
-<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Missing axis labels or clipped tick marks.</span>
-<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Low-contrast color pairings.</span>
-<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Element clipping beyond the plot border.</span>
-<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scifig-qa-demo}</span></span>
-<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a><span class="co"># Run QA verification on Nature plot</span></span>
-<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a>qa_report <span class="ot">&lt;-</span> <span class="fu">cli_scifig_qa</span>(p_nat, <span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
-<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a>qa_report</span>
-<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a>Plots configured with <span class="in">`scifig = TRUE`</span> apply these constraints automatically.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Journal Themes and Publication Quality Gates</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Scientific journals impose strict typographic, dimensional, and contrast guidelines on submitted figures. <span class="in">`cliomicplot`</span> provides journal theme presets and an automated verification gate (<span class="in">`cli_scifig_qa`</span>) enforcing submission rules.</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Journal Themes Overview</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="in">`clitheme()`</span> implements aesthetic profiles matched to target journals:</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preset <span class="pp">|</span> Journal / Style <span class="pp">|</span> Primary Palette <span class="pp">|</span> Key Typography &amp; Grid <span class="pp">|</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nature`</span> <span class="pp">|</span> *Nature*, *Nature Medicine* <span class="pp">|</span> Slate Blue, Orange, Cyan <span class="pp">|</span> Helvetica/Arial, crisp border, no major grid <span class="pp">|</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nature_aging`</span> <span class="pp">|</span> *Nature Aging*, *SciFig* <span class="pp">|</span> Deep Blue, Rust Orange <span class="pp">|</span> Zero baseline, bold black median, trajectory lines <span class="pp">|</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`science`</span> <span class="pp">|</span> *Science*, *Sci Transl Med* <span class="pp">|</span> Jewel Navy, Crimson, Emerald <span class="pp">|</span> High-contrast jewel tones, clean serif/sans <span class="pp">|</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cell`</span> <span class="pp">|</span> *Cell*, *Immunity*, *Neuron* <span class="pp">|</span> Obsidian Dark, Neon, Magenta <span class="pp">|</span> Vivid palettes, dark and light variants <span class="pp">|</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lancet`</span> <span class="pp">|</span> *The Lancet* <span class="pp">|</span> Editorial Cyan, Navy, Grey <span class="pp">|</span> Thin strokes, minimal framing, serif title <span class="pp">|</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`nejm`</span> <span class="pp">|</span> *N Engl J Med* <span class="pp">|</span> Classic Crimson, Navy, Amber <span class="pp">|</span> Classic editorial layout, clean axes <span class="pp">|</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ecology`</span> <span class="pp">|</span> *Ecology*, Demographic Viability <span class="pp">|</span> Forest Green, Periwinkle, Terracotta <span class="pp">|</span> 4-sided boxed frame, outward ticks, no grid <span class="pp">|</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`scifig`</span> <span class="pp">|</span> Universal Fig4papers <span class="pp">|</span> Colorblind-safe palettes <span class="pp">|</span> Strict font floor $\ge 5.0$ pt, no stroke overlap <span class="pp">|</span></span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a><span class="fu">## Side-by-Side Journal Theme Comparison on Proteomics Data</span></span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>Each journal preset applies a distinct aesthetic architecture adhering to publisher submission requirements:</span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preset <span class="pp">|</span> Framing &amp; Axes <span class="pp">|</span> Grid Lines <span class="pp">|</span> Palette Colors <span class="pp">|</span> Typography <span class="pp">|</span></span>
+<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|:---|</span></span>
+<span id="cb11-26"><a href="#cb11-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Nature** <span class="pp">|</span> Open L-frame (0.5 pt black) <span class="pp">|</span> Zero grid lines <span class="pp">|</span> Coral red (<span class="in">`#E64B35`</span>) &amp; Teal (<span class="in">`#4DBBD5`</span>) <span class="pp">|</span> Left-aligned clean sans-serif <span class="pp">|</span></span>
+<span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Science** <span class="pp">|</span> 4-sided closed neatline box (0.55 pt) <span class="pp">|</span> Zero grid lines <span class="pp">|</span> Ruby red (<span class="in">`#EE0000`</span>) &amp; Jewel navy (<span class="in">`#3B4992`</span>) <span class="pp">|</span> High-contrast bold titles <span class="pp">|</span></span>
+<span id="cb11-28"><a href="#cb11-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Cell** <span class="pp">|</span> Authoritative heavy L-axes (0.85 pt) <span class="pp">|</span> Zero grid lines <span class="pp">|</span> Vivid fuchsia (<span class="in">`#D81B60`</span>) &amp; Electric cyan (<span class="in">`#00B4D8`</span>) <span class="pp">|</span> Heavy uppercase/bold headers <span class="pp">|</span></span>
+<span id="cb11-29"><a href="#cb11-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **The Lancet** <span class="pp">|</span> Thin editorial axes (0.35 pt) <span class="pp">|</span> Horizontal rules (<span class="in">`#E2E6EA`</span>), no vertical grid <span class="pp">|</span> Scarlet (<span class="in">`#ED0000`</span>) &amp; Classic navy (<span class="in">`#00468B`</span>) <span class="pp">|</span> Clean editorial styling <span class="pp">|</span></span>
+<span id="cb11-30"><a href="#cb11-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-31"><a href="#cb11-31" aria-hidden="true" tabindex="-1"></a>Using the bundled cortex proteomics dataset (<span class="in">`ADPD_cortex_Maxquant.RData`</span>), we compare the Alzheimer's vs Control differential abundance contrast across the four presets:</span>
+<span id="cb11-32"><a href="#cb11-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-33"><a href="#cb11-33" aria-hidden="true" tabindex="-1"></a><span class="in">```{r journal-themes-comparison, fig.width=9.5, fig.height=7.2}</span></span>
+<span id="cb11-34"><a href="#cb11-34" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb11-35"><a href="#cb11-35" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb11-36"><a href="#cb11-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb11-37"><a href="#cb11-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-38"><a href="#cb11-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Load bundled AD/PD cortex proteomics data</span></span>
+<span id="cb11-39"><a href="#cb11-39" aria-hidden="true" tabindex="-1"></a>data_path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"ADPD_cortex_Maxquant.RData"</span>, <span class="at">package =</span> <span class="st">"cliomicplot"</span>)</span>
+<span id="cb11-40"><a href="#cb11-40" aria-hidden="true" tabindex="-1"></a>e_adpd <span class="ot">&lt;-</span> <span class="fu">new.env</span>()</span>
+<span id="cb11-41"><a href="#cb11-41" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(data_path, <span class="at">envir =</span> e_adpd)</span>
+<span id="cb11-42"><a href="#cb11-42" aria-hidden="true" tabindex="-1"></a>adpd_res <span class="ot">&lt;-</span> e_adpd<span class="sc">$</span>results_long</span>
+<span id="cb11-43"><a href="#cb11-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-44"><a href="#cb11-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Filter Alzheimer's vs Control contrast</span></span>
+<span id="cb11-45"><a href="#cb11-45" aria-hidden="true" tabindex="-1"></a>sub_res <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(adpd_res[adpd_res<span class="sc">$</span>test <span class="sc">==</span> <span class="st">"ADvsCTL"</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(adpd_res<span class="sc">$</span>P.Value), ])</span>
+<span id="cb11-46"><a href="#cb11-46" aria-hidden="true" tabindex="-1"></a>sub_res<span class="sc">$</span>pValue <span class="ot">&lt;-</span> sub_res<span class="sc">$</span>P.Value</span>
+<span id="cb11-47"><a href="#cb11-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-48"><a href="#cb11-48" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Nature style (open L-frame, no grid, Nature coral/teal palette)</span></span>
+<span id="cb11-49"><a href="#cb11-49" aria-hidden="true" tabindex="-1"></a>p_nat <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
+<span id="cb11-50"><a href="#cb11-50" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
+<span id="cb11-51"><a href="#cb11-51" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Nature Style (Open L-Frame)"</span>)</span>
+<span id="cb11-52"><a href="#cb11-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-53"><a href="#cb11-53" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Science style (4-sided closed neatline box frame, Science jewel ruby/navy palette)</span></span>
+<span id="cb11-54"><a href="#cb11-54" aria-hidden="true" tabindex="-1"></a>p_sci <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
+<span id="cb11-55"><a href="#cb11-55" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
+<span id="cb11-56"><a href="#cb11-56" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"science"</span>, <span class="at">title =</span> <span class="st">"Science Style (Neatline Box)"</span>)</span>
+<span id="cb11-57"><a href="#cb11-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-58"><a href="#cb11-58" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Cell style (heavy 0.85pt L-axes, Cell vivid fuchsia/cyan palette)</span></span>
+<span id="cb11-59"><a href="#cb11-59" aria-hidden="true" tabindex="-1"></a>p_cel <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
+<span id="cb11-60"><a href="#cb11-60" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
+<span id="cb11-61"><a href="#cb11-61" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"cell"</span>, <span class="at">title =</span> <span class="st">"Cell Style (Heavy 0.85pt Axes)"</span>)</span>
+<span id="cb11-62"><a href="#cb11-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-63"><a href="#cb11-63" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Lancet style (subtle horizontal reference grid, Lancet scarlet/navy palette)</span></span>
+<span id="cb11-64"><a href="#cb11-64" aria-hidden="true" tabindex="-1"></a>p_lan <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(pValue) <span class="sc">~</span> logFC, <span class="at">data =</span> sub_res,</span>
+<span id="cb11-65"><a href="#cb11-65" aria-hidden="true" tabindex="-1"></a>                 <span class="at">type   =</span> <span class="fu">type_volcano</span>(<span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">pval_cutoff =</span> <span class="fl">0.05</span>),</span>
+<span id="cb11-66"><a href="#cb11-66" aria-hidden="true" tabindex="-1"></a>                 <span class="at">preset =</span> <span class="st">"lancet"</span>, <span class="at">title =</span> <span class="st">"Lancet Style (Horizontal Rules)"</span>)</span>
+<span id="cb11-67"><a href="#cb11-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-68"><a href="#cb11-68" aria-hidden="true" tabindex="-1"></a>(p_nat <span class="sc">|</span> p_sci) <span class="sc">/</span> (p_cel <span class="sc">|</span> p_lan)</span>
+<span id="cb11-69"><a href="#cb11-69" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-70"><a href="#cb11-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-71"><a href="#cb11-71" aria-hidden="true" tabindex="-1"></a><span class="fu">### Multi-Group Categorical Comparison Across Journal Presets</span></span>
+<span id="cb11-72"><a href="#cb11-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-73"><a href="#cb11-73" aria-hidden="true" tabindex="-1"></a>The differences in fill palettes, borders, and grid structures are equally apparent across multi-group clinical distributions:</span>
+<span id="cb11-74"><a href="#cb11-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-75"><a href="#cb11-75" aria-hidden="true" tabindex="-1"></a><span class="in">```{r journal-boxplot-comparison, fig.width=9.5, fig.height=6.8}</span></span>
+<span id="cb11-76"><a href="#cb11-76" aria-hidden="true" tabindex="-1"></a><span class="co"># Multi-cohort biomarker comparison across presets</span></span>
+<span id="cb11-77"><a href="#cb11-77" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb11-78"><a href="#cb11-78" aria-hidden="true" tabindex="-1"></a>df_cohort <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb11-79"><a href="#cb11-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abundance =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">4.8</span>, <span class="fl">0.9</span>), <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">6.2</span>, <span class="fl">1.1</span>), <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="fl">7.8</span>, <span class="fl">1.2</span>)),</span>
+<span id="cb11-80"><a href="#cb11-80" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cohort    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"Mild Cognitive Impairment"</span>, <span class="st">"Alzheimer Disease"</span>), <span class="at">each =</span> <span class="dv">35</span>)</span>
+<span id="cb11-81"><a href="#cb11-81" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-82"><a href="#cb11-82" aria-hidden="true" tabindex="-1"></a>df_cohort<span class="sc">$</span>Cohort <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_cohort<span class="sc">$</span>Cohort, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"Mild Cognitive Impairment"</span>, <span class="st">"Alzheimer Disease"</span>))</span>
+<span id="cb11-83"><a href="#cb11-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-84"><a href="#cb11-84" aria-hidden="true" tabindex="-1"></a>b_nat <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"nature"</span>,</span>
+<span id="cb11-85"><a href="#cb11-85" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Nature: Open Frame &amp; Nature Palette"</span>)</span>
+<span id="cb11-86"><a href="#cb11-86" aria-hidden="true" tabindex="-1"></a>b_sci <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"science"</span>,</span>
+<span id="cb11-87"><a href="#cb11-87" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Science: Neatline Box &amp; Jewel Palette"</span>)</span>
+<span id="cb11-88"><a href="#cb11-88" aria-hidden="true" tabindex="-1"></a>b_cel <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"cell"</span>,</span>
+<span id="cb11-89"><a href="#cb11-89" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"Cell: Heavy Black L-Axes &amp; Vivid Palette"</span>)</span>
+<span id="cb11-90"><a href="#cb11-90" aria-hidden="true" tabindex="-1"></a>b_lan <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Abundance <span class="sc">~</span> Cohort, <span class="at">data =</span> df_cohort, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">preset =</span> <span class="st">"lancet"</span>,</span>
+<span id="cb11-91"><a href="#cb11-91" aria-hidden="true" tabindex="-1"></a>                 <span class="at">title =</span> <span class="st">"The Lancet: Horizontal Rules &amp; Lancet Palette"</span>)</span>
+<span id="cb11-92"><a href="#cb11-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-93"><a href="#cb11-93" aria-hidden="true" tabindex="-1"></a>(b_nat <span class="sc">|</span> b_sci) <span class="sc">/</span> (b_cel <span class="sc">|</span> b_lan)</span>
+<span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-96"><a href="#cb11-96" aria-hidden="true" tabindex="-1"></a><span class="fu">## Journal Dimension Specifications: `cli_journal_size()`</span></span>
+<span id="cb11-97"><a href="#cb11-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-98"><a href="#cb11-98" aria-hidden="true" tabindex="-1"></a><span class="in">`cli_journal_size()`</span> calculates exact figure dimensions in millimeters and inches:</span>
+<span id="cb11-99"><a href="#cb11-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-100"><a href="#cb11-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r journal-sizes}</span></span>
+<span id="cb11-101"><a href="#cb11-101" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Nature double-column</span></span>
+<span id="cb11-102"><a href="#cb11-102" aria-hidden="true" tabindex="-1"></a>size_nature_double <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
+<span id="cb11-103"><a href="#cb11-103" aria-hidden="true" tabindex="-1"></a>size_nature_double</span>
+<span id="cb11-104"><a href="#cb11-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-105"><a href="#cb11-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Science single-column</span></span>
+<span id="cb11-106"><a href="#cb11-106" aria-hidden="true" tabindex="-1"></a>size_science_single <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"science"</span>, <span class="at">column =</span> <span class="st">"single"</span>)</span>
+<span id="cb11-107"><a href="#cb11-107" aria-hidden="true" tabindex="-1"></a>size_science_single</span>
+<span id="cb11-108"><a href="#cb11-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-109"><a href="#cb11-109" aria-hidden="true" tabindex="-1"></a><span class="co"># Dimensions for Cell 1.5-column</span></span>
+<span id="cb11-110"><a href="#cb11-110" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf <span class="ot">&lt;-</span> <span class="fu">cli_journal_size</span>(<span class="at">journal =</span> <span class="st">"cell"</span>, <span class="at">column =</span> <span class="st">"one_half"</span>)</span>
+<span id="cb11-111"><a href="#cb11-111" aria-hidden="true" tabindex="-1"></a>size_cell_onehalf</span>
+<span id="cb11-112"><a href="#cb11-112" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-113"><a href="#cb11-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-114"><a href="#cb11-114" aria-hidden="true" tabindex="-1"></a><span class="fu">## The AI4SciFig Quality Assurance Gate: `cli_scifig_qa()`</span></span>
+<span id="cb11-115"><a href="#cb11-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-116"><a href="#cb11-116" aria-hidden="true" tabindex="-1"></a><span class="in">`cli_scifig_qa()`</span> inspects a plot object and flags publication non-compliances:</span>
+<span id="cb11-117"><a href="#cb11-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-118"><a href="#cb11-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Text elements below the font floor ($\le 5.0$ pt).</span>
+<span id="cb11-119"><a href="#cb11-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Missing axis labels or clipped tick marks.</span>
+<span id="cb11-120"><a href="#cb11-120" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Low-contrast color pairings.</span>
+<span id="cb11-121"><a href="#cb11-121" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Element clipping beyond the plot border.</span>
+<span id="cb11-122"><a href="#cb11-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-123"><a href="#cb11-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r scifig-qa-demo}</span></span>
+<span id="cb11-124"><a href="#cb11-124" aria-hidden="true" tabindex="-1"></a><span class="co"># Run QA verification on Nature plot</span></span>
+<span id="cb11-125"><a href="#cb11-125" aria-hidden="true" tabindex="-1"></a>qa_report <span class="ot">&lt;-</span> <span class="fu">cli_scifig_qa</span>(p_nat, <span class="at">journal =</span> <span class="st">"nature"</span>, <span class="at">column =</span> <span class="st">"double"</span>)</span>
+<span id="cb11-126"><a href="#cb11-126" aria-hidden="true" tabindex="-1"></a>qa_report</span>
+<span id="cb11-127"><a href="#cb11-127" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-128"><a href="#cb11-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-129"><a href="#cb11-129" aria-hidden="true" tabindex="-1"></a>Plots configured with <span class="in">`scifig = TRUE`</span> apply these constraints automatically.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/02-journal-themes-and-scifig.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
