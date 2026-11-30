@@ -182,18 +182,70 @@ p_traj_step3 <- cliplot(
 p_traj_step3
 ```
 
-### Step 4: Add Statistical Significance Comparison at Recovery Milestone
+### Step 4: Add Statistical Significance Comparisons Across All Time Points
 
-At the primary endpoint (Week 8) and post-treatment recovery milestone, between-arm differences can be tested and annotated with comparison bracket bars:
+Between-arm differences across all study visits (Baseline, Week 2, Week 4, Week 8, and Recovery) can be evaluated automatically using `stat.test = "t.test"` with `stat.label = "p.nature"`. This computes Welch's two-sample $t$-test per visit and places statistical comparison brackets with formatted $P$-values above each time point:
 
-```{r traj-step4-stats, fig.width=8.0, fig.height=5.4}
-p_traj_step4 <- p_traj_step3 +
-  annotate("segment", x = 4.92, xend = 5.08, y = 60, yend = 60, linewidth = 0.5, color = "#222222") +
-  annotate("segment", x = 4.92, xend = 4.92, y = 58.5, yend = 60, linewidth = 0.5, color = "#222222") +
-  annotate("segment", x = 5.08, xend = 5.08, y = 58.5, yend = 60, linewidth = 0.5, color = "#222222") +
-  annotate("text", x = 5.0, y = 62.2, label = "*** (P < 0.001)", size = 3.2, fontface = "bold", color = "#222222") +
-  coord_cartesian(ylim = c(15, 68))
+```{r traj-step4-stats, fig.width=8.5, fig.height=5.6}
+p_traj_step4 <- cliplot(
+  Score ~ Visit | Treatment,
+  data      = df_trial,
+  type      = type_trajectory(
+    show_errorbar  = TRUE,
+    errorbar       = "se",
+    errorbar_width = 0.15,
+    errorbar_lwd   = 0.85,
+    point_shape    = 21,
+    point_size     = 3.4,
+    point_fill     = "white",
+    dodge          = 0.16,
+    severity_bands = NULL
+  ),
+  stat.test  = "t.test",
+  stat.label = "p.nature",
+  palette    = "nature",
+  theme      = "nature",
+  title      = "Mean Trajectory with Standard Error Bars Across Recovery Time Points",
+  subtitle   = "Biologic vs Placebo with SE crossbars and between-arm p-values at each visit",
+  xlab       = "Study Visit / Timeline",
+  ylab       = "Clinical Severity Score (Points)"
+)
 
 p_traj_step4
+```
+
+Differences between arms were not significant at Baseline ($P = 0.214$, difference: $-3.0$ points), but reached statistical significance at Week 2 ($P = 9.8 \times 10^{-5}$, difference: $-7.4$ points), Week 4 ($P = 5.6 \times 10^{-11}$, difference: $-18.3$ points), Week 8 ($P = 1.8 \times 10^{-18}$, difference: $-27.0$ points), and the post-treatment Recovery milestone ($P = 5.3 \times 10^{-20}$, difference: $-32.9$ points).
+
+```{r traj-stats-table}
+# Summary statistics and between-arm differences across all time points
+stat_summary <- do.call(rbind, lapply(visits, function(v) {
+  sub_df <- df_trial[df_trial$Visit == v, ]
+  pbo <- sub_df$Score[sub_df$Treatment == "Placebo"]
+  bio <- sub_df$Score[sub_df$Treatment == "Biologic (300mg)"]
+  tt  <- stats::t.test(bio, pbo)
+
+  mean_pbo <- mean(pbo)
+  se_pbo   <- stats::sd(pbo) / sqrt(length(pbo))
+  mean_bio <- mean(bio)
+  se_bio   <- stats::sd(bio) / sqrt(length(bio))
+  diff_val <- mean_bio - mean_pbo
+  pval     <- tt$p.value
+
+  data.frame(
+    Visit        = v,
+    Placebo      = sprintf("%.1f ± %.1f", mean_pbo, se_pbo),
+    Biologic     = sprintf("%.1f ± %.1f", mean_bio, se_bio),
+    Difference   = sprintf("%.1f (%.1f to %.1f)", diff_val, tt$conf.int[1], tt$conf.int[2]),
+    P_Value      = if (pval < 0.001) sprintf("%.1e", pval) else sprintf("%.3f", pval),
+    Significance = if (pval < 0.001) "***" else if (pval < 0.01) "**" else if (pval < 0.05) "*" else "n.s.",
+    stringsAsFactors = FALSE
+  )
+}))
+
+knitr::kable(
+  stat_summary,
+  col.names = c("Visit", "Placebo (Mean ± SE)", "Biologic (Mean ± SE)", "Mean Difference (95% CI)", "P-Value", "Significance"),
+  align = c("l", "c", "c", "c", "c", "c")
+)
 ```
 
