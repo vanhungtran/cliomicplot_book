@@ -19,18 +19,20 @@ Scientific journals impose strict typographic, dimensional, and contrast guideli
 
 ## Side-by-Side Journal Theme Comparison on Proteomics Data
 
-Each journal preset applies a distinct aesthetic architecture adhering to publisher submission requirements:
+Each journal preset in `cliomicplot` applies a distinct aesthetic architecture adhering to publisher submission requirements:
 
-| Preset | Framing & Axes | Grid Lines | Palette Colors | Typography |
+| Preset | Framing & Axes | Grid Architecture | Palette Colors | Typography |
 |:---|:---|:---|:---|:---|
-| **Nature** | Open L-frame (0.5 pt black) | Zero grid lines | Coral red (`#E64B35`) & Teal (`#4DBBD5`) | Left-aligned clean sans-serif |
-| **Science** | 4-sided closed neatline box (0.55 pt) | Zero grid lines | Ruby red (`#EE0000`) & Jewel navy (`#3B4992`) | High-contrast bold titles |
+| **Nature** | Open L-frame (0.5 pt black) | Zero grid lines (pure white) | Coral red (`#E64B35`) & Teal (`#4DBBD5`) | Left-aligned clean sans-serif |
+| **Science** | 4-sided closed neatline box (0.55 pt) | Zero grid lines (clean interior) | Ruby red (`#EE0000`) & Jewel navy (`#3B4992`) | High-contrast bold titles |
 | **Cell** | Authoritative heavy L-axes (0.85 pt) | Zero grid lines | Vivid fuchsia (`#D81B60`) & Electric cyan (`#00B4D8`) | Heavy uppercase/bold headers |
 | **The Lancet** | Thin editorial axes (0.35 pt) | Horizontal rules (`#E2E6EA`), no vertical grid | Scarlet (`#ED0000`) & Classic navy (`#00468B`) | Clean editorial styling |
 
+### 1. Differential Abundance Volcano Plots Across Journal Styles
+
 Using the bundled cortex proteomics dataset (`ADPD_cortex_Maxquant.RData`), we compare the Alzheimer's vs Control differential abundance contrast across the four presets:
 
-```{r journal-themes-comparison, fig.width=9.5, fig.height=7.2}
+```{r journal-presets-volcano-v3, fig.width=9.8, fig.height=7.4}
 library(cliomicplot)
 library(ggplot2)
 library(patchwork)
@@ -47,32 +49,38 @@ sub_res$pValue <- sub_res$P.Value
 
 # 1. Nature style (open L-frame, no grid, Nature coral/teal palette)
 p_nat <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
-                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "nature", title = "Nature Style (Open L-Frame)")
+                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05, point_size = 2.4, point_alpha = 0.82),
+                 preset = "nature", title = "Nature Style (Open L-Frame, Zero Grid)")
 
 # 2. Science style (4-sided closed neatline box frame, Science jewel ruby/navy palette)
 p_sci <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
-                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "science", title = "Science Style (Neatline Box)")
+                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05, point_size = 2.4, point_alpha = 0.82),
+                 preset = "science", title = "Science Style (4-Sided Neatline Box)")
 
 # 3. Cell style (heavy 0.85pt L-axes, Cell vivid fuchsia/cyan palette)
 p_cel <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
-                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "cell", title = "Cell Style (Heavy 0.85pt Axes)")
+                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05, point_size = 2.4, point_alpha = 0.82),
+                 preset = "cell", title = "Cell Style (Heavy 0.85pt Black Axes)")
 
 # 4. Lancet style (subtle horizontal reference grid, Lancet scarlet/navy palette)
 p_lan <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
-                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05),
-                 preset = "lancet", title = "Lancet Style (Horizontal Rules)")
+                 type   = type_volcano(fc_cutoff = 0.5, pval_cutoff = 0.05, point_size = 2.4, point_alpha = 0.82),
+                 preset = "lancet", title = "The Lancet Style (Horizontal Rules)")
 
 (p_nat | p_sci) / (p_cel | p_lan)
 ```
 
-### Multi-Group Categorical Comparison Across Journal Presets
+> **Key structural differences to observe**:
+> - **Science** places a complete 4-sided rectangular box frame around the plot; **Nature**, **Cell**, and **Lancet** use open L-shaped axes.
+> - **The Lancet** renders horizontal reference rules across the plotting canvas (`#E2E6EA`); the other three use a pure white background with zero grid lines.
+> - **Cell** uses thicker, heavier black axis spines and ticks (0.85 pt) compared to **Lancet** (0.35 pt) and **Nature** (0.5 pt).
+> - **Palettes**: Nature uses coral/teal; Science uses jewel ruby/navy; Cell uses vivid fuchsia/cyan; Lancet uses classic scarlet/navy.
 
-The differences in fill palettes, borders, and grid structures are equally apparent across multi-group clinical distributions:
+### 2. Multi-Group Proteomics Abundance Across Journal Presets
 
-```{r journal-boxplot-comparison, fig.width=9.5, fig.height=6.8}
+On categorical and multi-group clinical distributions, the differences in fill palettes, panel backgrounds, and grid structures are immediately visible across the entire canvas:
+
+```{r journal-boxplot-comparison-v3, fig.width=9.8, fig.height=7.0}
 # Multi-cohort biomarker comparison across presets
 set.seed(42)
 df_cohort <- data.frame(
@@ -91,6 +99,31 @@ b_lan <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset 
                  title = "The Lancet: Horizontal Rules & Lancet Palette")
 
 (b_nat | b_sci) / (b_cel | b_lan)
+```
+
+### 3. High-Contrast Publication Archetypes: Canvas & Grid Architecture
+
+Beyond traditional journals, `cliomicplot` provides four structurally distinct publication archetypes spanning white, cream, full-box, and dark keynote layouts:
+
+```{r archetypes-comparison-v1, fig.width=9.8, fig.height=7.2}
+# 4 Structurally distinct publishing archetypes
+a_nat <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot",
+                 preset = "nature", title = "Nature (Open L-Frame, Zero Grid)",
+                 subtitle = "Pure white canvas, 0.5pt axes, inward ticks")
+
+a_sci <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot",
+                 preset = "scifig", title = "SciFig / IEEE (4-Sided Full Box, Dashed Grid)",
+                 subtitle = "Solid black frame, dashed reference grid (#E0E0E0), outward ticks")
+
+a_bro <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot",
+                 preset = "broadsheet", title = "Broadsheet Print (Off-White Paper Background)",
+                 subtitle = "Warm cream canvas (#FAFAFA), horizontal ruled lines (#E0E0E0)")
+
+a_drk <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot",
+                 preset = "dark", title = "Dark Keynote (Charcoal Canvas, Neon Accents)",
+                 subtitle = "Dark slate canvas (#1E1E1E), white high-contrast text and axes")
+
+(a_nat | a_sci) / (a_bro | a_drk)
 ```
 
 ## Journal Dimension Specifications: `cli_journal_size()`
