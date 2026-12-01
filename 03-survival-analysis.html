@@ -442,6 +442,11 @@ window.Quarto = {
   <li><a href="#overall-survival-with-landmark-milestones-nejm-style" id="toc-overall-survival-with-landmark-milestones-nejm-style" class="nav-link" data-scroll-target="#overall-survival-with-landmark-milestones-nejm-style"><span class="header-section-number">4.1.1</span> Overall Survival with Landmark Milestones (NEJM Style)</a></li>
   </ul></li>
   <li><a href="#competing-risks-cumulative-incidence-type-ci" id="toc-competing-risks-cumulative-incidence-type-ci" class="nav-link" data-scroll-target="#competing-risks-cumulative-incidence-type-ci"><span class="header-section-number">4.2</span> Competing Risks Cumulative Incidence: <code>type = "ci"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">4.3</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">4.3.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">4.3.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/03-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -551,10 +556,60 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">4.3</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">4.3.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot(Surv(time, status) ~ group, ...)</code></td>
+<td style="text-align: left;">Formula dispatch detecting <code>survival::Surv()</code> on the left-hand side and routing grouping strata automatically.</td>
+<td style="text-align: left;"><code>data</code>, <code>type = "km"</code> or <code>type_km(...)</code>, <code>palette</code>, <code>theme</code>, <code>title</code>, <code>subtitle</code>, <code>xlab</code>, <code>ylab</code></td>
+<td style="text-align: left;">Returns a <code>ggplot</code> or stacked <code>patchwork</code> object (curve panel + aligned numbers-at-risk table when <code>risk_table = TRUE</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_km()</code></td>
+<td style="text-align: left;">Kaplan-Meier survival or cumulative incidence estimator and plotter.</td>
+<td style="text-align: left;"><code>risk_table = TRUE</code>, <code>pval = TRUE</code>, <code>conf_int = FALSE</code>, <code>median_line = FALSE</code>, <code>cumulative_incidence = FALSE</code>, <code>milestones = NULL</code>, <code>censor = TRUE</code>, <code>censor_size = 1.8</code>, <code>linewidth = 0.8</code>, <code>engine = c("auto", "native", "survminer")</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws step functions, censoring ticks, 95% Greenwood CI ribbons, log-rank <em>P</em>-value annotation, milestone callouts, and optional at-risk table.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Sets clinical journal typography (e.g., <code>"nejm"</code>, <code>"lancet"</code>, <code>"nature"</code>).</td>
+<td style="text-align: left;"><code>theme = "nejm"</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme applied to survival curves and risk tables.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">4.3.2</span> Working with the Output</h3>
+<ul>
+<li>Toggle <code>cumulative_incidence = TRUE</code> to flip from survival <span class="math inline">S(t)</span> to event incidence <span class="math inline">1 - S(t)</span> (common in cardiology and safety endpoints) and pass <code>milestones = c(180, 365, 730)</code> to annotate exact landmark percentages.</li>
+<li>Set <code>engine = "native"</code> to guarantee zero <code>survminer</code> dependency and full <code>patchwork</code> composability inside multi-panel clinical figures.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1141,7 +1196,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend   =</span> <span class="st">"top"</span></span>
 <span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>p_ci</span>
-<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(Surv(time, status) ~ group, ...)`</span> <span class="pp">|</span> Formula dispatch detecting <span class="in">`survival::Surv()`</span> on the left-hand side and routing grouping strata automatically. <span class="pp">|</span> <span class="in">`data`</span>, <span class="in">`type = "km"`</span> or <span class="in">`type_km(...)`</span>, <span class="in">`palette`</span>, <span class="in">`theme`</span>, <span class="in">`title`</span>, <span class="in">`subtitle`</span>, <span class="in">`xlab`</span>, <span class="in">`ylab`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> or stacked <span class="in">`patchwork`</span> object (curve panel + aligned numbers-at-risk table when <span class="in">`risk_table = TRUE`</span>). <span class="pp">|</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_km()`</span> <span class="pp">|</span> Kaplan-Meier survival or cumulative incidence estimator and plotter. <span class="pp">|</span> <span class="in">`risk_table = TRUE`</span>, <span class="in">`pval = TRUE`</span>, <span class="in">`conf_int = FALSE`</span>, <span class="in">`median_line = FALSE`</span>, <span class="in">`cumulative_incidence = FALSE`</span>, <span class="in">`milestones = NULL`</span>, <span class="in">`censor = TRUE`</span>, <span class="in">`censor_size = 1.8`</span>, <span class="in">`linewidth = 0.8`</span>, <span class="in">`engine = c("auto", "native", "survminer")`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws step functions, censoring ticks, 95% Greenwood CI ribbons, log-rank *P*-value annotation, milestone callouts, and optional at-risk table. <span class="pp">|</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Sets clinical journal typography (e.g., <span class="in">`"nejm"`</span>, <span class="in">`"lancet"`</span>, <span class="in">`"nature"`</span>). <span class="pp">|</span> <span class="in">`theme = "nejm"`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme applied to survival curves and risk tables. <span class="pp">|</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Toggle <span class="in">`cumulative_incidence = TRUE`</span> to flip from survival $S(t)$ to event incidence $1 - S(t)$ (common in cardiology and safety endpoints) and pass <span class="in">`milestones = c(180, 365, 730)`</span> to annotate exact landmark percentages.</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Set <span class="in">`engine = "native"`</span> to guarantee zero <span class="in">`survminer`</span> dependency and full <span class="in">`patchwork`</span> composability inside multi-panel clinical figures.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/03-survival-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

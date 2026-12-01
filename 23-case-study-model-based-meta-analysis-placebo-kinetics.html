@@ -451,6 +451,11 @@ window.Quarto = {
   <li><a href="#reproducible-r-code-2" id="toc-reproducible-r-code-2" class="nav-link" data-scroll-target="#reproducible-r-code-2"><span class="header-section-number">24.4.1</span> Reproducible R Code</a></li>
   </ul></li>
   <li><a href="#summary-of-mbma-visualizations-and-clinical-implications" id="toc-summary-of-mbma-visualizations-and-clinical-implications" class="nav-link" data-scroll-target="#summary-of-mbma-visualizations-and-clinical-implications"><span class="header-section-number">24.5</span> 5. Summary of MBMA Visualizations and Clinical Implications</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">24.6</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">24.6.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">24.6.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/23-case-study-model-based-meta-analysis-placebo-kinetics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -984,10 +989,60 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="24.6">
+<h2 data-number="24.6" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">24.6</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="24.6.1">
+<h3 data-number="24.6.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">24.6.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_mbma_trajectory()</code></td>
+<td style="text-align: left;">Plots longitudinal Emax/exponential placebo response trajectories with trial-size-weighted points, credible ribbons, and plateau markers.</td>
+<td style="text-align: left;"><code>style = c("longitudinal", "continuous", "divergence")</code>, <code>show_points = TRUE</code>, <code>point_size_var = NULL</code>, <code>point_size_range = c(1.5, 6)</code>, <code>show_ribbon = TRUE</code>, <code>ribbon_alpha = 0.18</code>, <code>line_width = 1.1</code>, <code>plateau_week = NULL</code>, <code>plateau_text = "94% plateau"</code>, <code>colors = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders observed study arms (sized by <span class="math inline">N</span>), fitted kinetic trajectory curves, uncertainty ribbons, and kinetic plateau annotations.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_mbma_grid()</code></td>
+<td style="text-align: left;">Trial-design sensitivity heatmap showing predicted placebo response across combinations of study duration, background TCS, and inclusion criteria.</td>
+<td style="text-align: left;"><code>ci_margin = NULL</code>, <code>show_labels = TRUE</code>, <code>label_digits = 1</code>, <code>palette = c("blues", "teal", "viridis", "sunset")</code>, <code>tile_border = "#FFFFFF"</code>, <code>text_size = 3.4</code>, <code>ci_size = 2.4</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws a clean bordered parameter grid labeled with predicted percentages and <span class="math inline">\pm</span> CI margins.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_mbma_benchmark()</code></td>
+<td style="text-align: left;">Compares model-predicted placebo credible bands against empirical trial distributions across endpoints or subgroups.</td>
+<td style="text-align: left;"><code>model_mean = NULL</code>, <code>model_ci_low = NULL</code>, <code>model_ci_high = NULL</code>, <code>point_size_var = NULL</code>, <code>box_width = 0.45</code>, <code>jitter_width = 0.14</code>, <code>band_col = "#2C3E50"</code>, <code>band_fill = "#BDC3C7"</code>, <code>band_alpha = 0.35</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; overlays observed trial rates (jittered + boxplot) onto shaded MBMA posterior prediction bands.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="24.6.2">
+<h3 data-number="24.6.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">24.6.2</span> Working with the Output</h3>
+<ul>
+<li>Pass <code>point_size_var = "N"</code> to <code>type_mbma_trajectory()</code> and <code>type_mbma_benchmark()</code> so larger Phase III trials carry visually proportional weight.</li>
+<li>Use <code>plateau_week = 16</code> in <code>type_mbma_trajectory()</code> to mark kinetic stabilization directly on the time-course axis.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1909,6 +1964,23 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-414"><a href="#cb4-414" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 3A** <span class="pp">|</span> <span class="in">`serrano_fig3_trial_design_mbma.jpg`</span> <span class="pp">|</span> What are predicted placebo rates across study designs? <span class="pp">|</span> <span class="in">`type_mbma_grid()`</span> simulation matrix heatmap <span class="pp">|</span> Enables sample size calculations calibrated to specific baseline eligibility criteria. <span class="pp">|</span></span>
 <span id="cb4-415"><a href="#cb4-415" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 3B** <span class="pp">|</span> <span class="in">`serrano_fig3_trial_design_mbma.jpg`</span> <span class="pp">|</span> What is the impact of a 10-point baseline difference? <span class="pp">|</span> Paired divergence trajectory with CI ribbons <span class="pp">|</span> 10-point baseline difference (24 vs. 34) reduces response by factor of 0.665 at Week 12. <span class="pp">|</span></span>
 <span id="cb4-416"><a href="#cb4-416" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 3C** <span class="pp">|</span> <span class="in">`serrano_fig3_trial_design_mbma.jpg`</span> <span class="pp">|</span> Are placebo patterns consistent across Phases 2 and 3? <span class="pp">|</span> <span class="in">`type_mbma_benchmark()`</span> boxplots + model band <span class="pp">|</span> Concordance justifies virtual placebo borrowing, reducing required control group sizes. <span class="pp">|</span></span>
+<span id="cb4-417"><a href="#cb4-417" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-418"><a href="#cb4-418" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-419"><a href="#cb4-419" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-420"><a href="#cb4-420" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb4-421"><a href="#cb4-421" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-422"><a href="#cb4-422" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb4-423"><a href="#cb4-423" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-424"><a href="#cb4-424" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb4-425"><a href="#cb4-425" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb4-426"><a href="#cb4-426" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mbma_trajectory()`</span> <span class="pp">|</span> Plots longitudinal Emax/exponential placebo response trajectories with trial-size-weighted points, credible ribbons, and plateau markers. <span class="pp">|</span> <span class="in">`style = c("longitudinal", "continuous", "divergence")`</span>, <span class="in">`show_points = TRUE`</span>, <span class="in">`point_size_var = NULL`</span>, <span class="in">`point_size_range = c(1.5, 6)`</span>, <span class="in">`show_ribbon = TRUE`</span>, <span class="in">`ribbon_alpha = 0.18`</span>, <span class="in">`line_width = 1.1`</span>, <span class="in">`plateau_week = NULL`</span>, <span class="in">`plateau_text = "94% plateau"`</span>, <span class="in">`colors = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders observed study arms (sized by $N$), fitted kinetic trajectory curves, uncertainty ribbons, and kinetic plateau annotations. <span class="pp">|</span></span>
+<span id="cb4-427"><a href="#cb4-427" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mbma_grid()`</span> <span class="pp">|</span> Trial-design sensitivity heatmap showing predicted placebo response across combinations of study duration, background TCS, and inclusion criteria. <span class="pp">|</span> <span class="in">`ci_margin = NULL`</span>, <span class="in">`show_labels = TRUE`</span>, <span class="in">`label_digits = 1`</span>, <span class="in">`palette = c("blues", "teal", "viridis", "sunset")`</span>, <span class="in">`tile_border = "#FFFFFF"`</span>, <span class="in">`text_size = 3.4`</span>, <span class="in">`ci_size = 2.4`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws a clean bordered parameter grid labeled with predicted percentages and $\pm$ CI margins. <span class="pp">|</span></span>
+<span id="cb4-428"><a href="#cb4-428" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mbma_benchmark()`</span> <span class="pp">|</span> Compares model-predicted placebo credible bands against empirical trial distributions across endpoints or subgroups. <span class="pp">|</span> <span class="in">`model_mean = NULL`</span>, <span class="in">`model_ci_low = NULL`</span>, <span class="in">`model_ci_high = NULL`</span>, <span class="in">`point_size_var = NULL`</span>, <span class="in">`box_width = 0.45`</span>, <span class="in">`jitter_width = 0.14`</span>, <span class="in">`band_col = "#2C3E50"`</span>, <span class="in">`band_fill = "#BDC3C7"`</span>, <span class="in">`band_alpha = 0.35`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; overlays observed trial rates (jittered + boxplot) onto shaded MBMA posterior prediction bands. <span class="pp">|</span></span>
+<span id="cb4-429"><a href="#cb4-429" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-430"><a href="#cb4-430" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb4-431"><a href="#cb4-431" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-432"><a href="#cb4-432" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass <span class="in">`point_size_var = "N"`</span> to <span class="in">`type_mbma_trajectory()`</span> and <span class="in">`type_mbma_benchmark()`</span> so larger Phase III trials carry visually proportional weight.</span>
+<span id="cb4-433"><a href="#cb4-433" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`plateau_week = 16`</span> in <span class="in">`type_mbma_trajectory()`</span> to mark kinetic stabilization directly on the time-course axis.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

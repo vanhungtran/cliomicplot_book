@@ -460,6 +460,11 @@ window.Quarto = {
   <li><a href="#skin-atopic-dermatitis-focus" id="toc-skin-atopic-dermatitis-focus" class="nav-link" data-scroll-target="#skin-atopic-dermatitis-focus"><span class="header-section-number">20.7.1</span> Skin Atopic Dermatitis Focus</a></li>
   </ul></li>
   <li><a href="#summary-of-replicated-assets" id="toc-summary-of-replicated-assets" class="nav-link" data-scroll-target="#summary-of-replicated-assets"><span class="header-section-number">20.8</span> 8. Summary of Replicated Assets</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">20.9</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">20.9.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">20.9.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/19-case-study-nature-communications.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -853,10 +858,65 @@ window.Quarto = {
 <li><code>generate_figure8_figures.R</code>: Figure 8e (Skin AD &amp; 10-tissue chronic disease atlas).</li>
 <li><code>generate_supp_figures.R</code>: Supplementary Figures S2c, S3c, S12c.</li>
 </ul>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">20.9</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="20.9.1">
+<h3 data-number="20.9.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">20.9.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_boxplot()</code></td>
+<td style="text-align: left;">Tissue- and subset-stratified immune abundance and cytokine expression boxplots with statistical comparisons.</td>
+<td style="text-align: left;"><code>style = "default" \| "pathology"</code>, <code>add_jitter</code>, <code>notch</code>, <code>stat.test</code> (passed to <code>cliplot()</code>), <code>palette = "nature"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders group IQRs, raw cell/donor points, and rank-sum significance brackets.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_slope()</code></td>
+<td style="text-align: left;">Paired matched-tissue comparisons (e.g., paired lesional vs non-lesional or pre- vs post-biologic donor biopsies).</td>
+<td style="text-align: left;"><code>pair</code>, <code>color_by</code>, <code>linewidth = 0.65</code>, <code>point_size = 2.6</code>, <code>reference_line = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; connects within-donor paired measurements across conditions.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_trajectory()</code></td>
+<td style="text-align: left;">Longitudinal immune-cell or biomarker kinetics across treatment visits.</td>
+<td style="text-align: left;"><code>show_mean = TRUE</code>, <code>show_ci = TRUE</code>, <code>errorbar = "se" \| "ci"</code>, <code>stat.test</code>, <code>severity_bands = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; plots group trajectories with uncertainty ribbons and optional visit-wise hypothesis tests.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Enforces <em>Nature Communications</em> typography and open-frame axes across all panels.</td>
+<td style="text-align: left;"><code>theme = "nature"</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme object.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="20.9.2">
+<h3 data-number="20.9.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">20.9.2</span> Working with the Output</h3>
+<ul>
+<li>Use <code>cli_journal_size("natcomms", "double")</code> (<code>180 mm</code> width) and <code>cli_save(..., journal = "natcomms", column = "double", dpi = 300)</code> when exporting multi-panel immunology figures.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1703,6 +1763,23 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb7-345"><a href="#cb7-345" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`generate_figure6_figures.R`</span>: Figures 6c, 6d, 6g, 6h, 6i, 6j, 6m, 6n, 6o, and Figure 6 Complete Composite.</span>
 <span id="cb7-346"><a href="#cb7-346" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`generate_figure8_figures.R`</span>: Figure 8e (Skin AD &amp; 10-tissue chronic disease atlas).</span>
 <span id="cb7-347"><a href="#cb7-347" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`generate_supp_figures.R`</span>: Supplementary Figures S2c, S3c, S12c.</span>
+<span id="cb7-348"><a href="#cb7-348" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-349"><a href="#cb7-349" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-350"><a href="#cb7-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-351"><a href="#cb7-351" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb7-352"><a href="#cb7-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-353"><a href="#cb7-353" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb7-354"><a href="#cb7-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-355"><a href="#cb7-355" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb7-356"><a href="#cb7-356" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-357"><a href="#cb7-357" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_boxplot()`</span> <span class="pp">|</span> Tissue- and subset-stratified immune abundance and cytokine expression boxplots with statistical comparisons. <span class="pp">|</span> <span class="in">`style = "default" \| "pathology"`</span>, <span class="in">`add_jitter`</span>, <span class="in">`notch`</span>, <span class="in">`stat.test`</span> (passed to <span class="in">`cliplot()`</span>), <span class="in">`palette = "nature"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders group IQRs, raw cell/donor points, and rank-sum significance brackets. <span class="pp">|</span></span>
+<span id="cb7-358"><a href="#cb7-358" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_slope()`</span> <span class="pp">|</span> Paired matched-tissue comparisons (e.g., paired lesional vs non-lesional or pre- vs post-biologic donor biopsies). <span class="pp">|</span> <span class="in">`pair`</span>, <span class="in">`color_by`</span>, <span class="in">`linewidth = 0.65`</span>, <span class="in">`point_size = 2.6`</span>, <span class="in">`reference_line = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; connects within-donor paired measurements across conditions. <span class="pp">|</span></span>
+<span id="cb7-359"><a href="#cb7-359" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_trajectory()`</span> <span class="pp">|</span> Longitudinal immune-cell or biomarker kinetics across treatment visits. <span class="pp">|</span> <span class="in">`show_mean = TRUE`</span>, <span class="in">`show_ci = TRUE`</span>, <span class="in">`errorbar = "se" \| "ci"`</span>, <span class="in">`stat.test`</span>, <span class="in">`severity_bands = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots group trajectories with uncertainty ribbons and optional visit-wise hypothesis tests. <span class="pp">|</span></span>
+<span id="cb7-360"><a href="#cb7-360" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Enforces *Nature Communications* typography and open-frame axes across all panels. <span class="pp">|</span> <span class="in">`theme = "nature"`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb7-361"><a href="#cb7-361" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-362"><a href="#cb7-362" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb7-363"><a href="#cb7-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-364"><a href="#cb7-364" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`cli_journal_size("natcomms", "double")`</span> (<span class="in">`180 mm`</span> width) and <span class="in">`cli_save(..., journal = "natcomms", column = "double", dpi = 300)`</span> when exporting multi-panel immunology figures.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

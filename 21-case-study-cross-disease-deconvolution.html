@@ -450,6 +450,11 @@ window.Quarto = {
   <li><a href="#reproducible-r-code-2" id="toc-reproducible-r-code-2" class="nav-link" data-scroll-target="#reproducible-r-code-2"><span class="header-section-number">22.3.1</span> Reproducible R Code</a></li>
   </ul></li>
   <li><a href="#summary-of-deconvolution-visualizations" id="toc-summary-of-deconvolution-visualizations" class="nav-link" data-scroll-target="#summary-of-deconvolution-visualizations"><span class="header-section-number">22.4</span> 4. Summary of Deconvolution Visualizations</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">22.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">22.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">22.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/21-case-study-cross-disease-deconvolution.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -786,10 +791,54 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="22.5">
+<h2 data-number="22.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">22.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="22.5.1">
+<h3 data-number="22.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">22.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_identifiability()</code></td>
+<td style="text-align: left;">Dual-encoding diagnostic chart pairing signature marker counts (bars) with collinearity / VIF indicators and identifiability status flags across cell types.</td>
+<td style="text-align: left;"><code>collinearity = NULL</code>, <code>status = NULL</code>, <code>flag = NULL</code>, <code>max_marker_scale = NULL</code>, <code>bar_width = 0.62</code>, <code>point_size = 2.8</code>, <code>status_colors = c(predicted = "#2E8B57", zeroed = "#C0C0C0")</code>, <code>flag_colors = c(identifiable = "#2166AC", collinear = "#B2182B", "few markers" = "#F4A582", "few markers + collinear" = "#7B3294")</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders cell-type marker support bars alongside collinearity indicators so unidentifiable or zeroed populations are flagged prior to downstream DE/abundance claims.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Sets consistent journal typography (<code>"nature"</code>, <code>"scifig"</code>) across deconvolution audit panels.</td>
+<td style="text-align: left;"><code>theme</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme object.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="22.5.2">
+<h3 data-number="22.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">22.5.2</span> Working with the Output</h3>
+<ul>
+<li>Inspect which cell types fall under <code>status == "zeroed"</code> or <code>flag %in% c("collinear", "few markers + collinear")</code> before interpreting bulk deconvolution proportions across diseases.</li>
+<li>Export paired identifiability and concordance panels at <code>double</code> column width with <code>cli_save(..., journal = "nature", column = "double")</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1575,6 +1624,22 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-278"><a href="#cb4-278" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`deconv_blood_vs_skin.png`</span> <span class="pp">|</span> How compatible are skin references with blood? <span class="pp">|</span> Two stacked vertical panels with percentage labels (<span class="in">`prop &gt; 0.02`</span>) <span class="pp">|</span> Viridis cell types, red/green Unknown vs. Explained <span class="pp">|</span></span>
 <span id="cb4-279"><a href="#cb4-279" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`deconv_proportions_stack.png`</span> <span class="pp">|</span> How consistent are predictions across donors? <span class="pp">|</span> Sample-by-sample 100% stacked bars faceted by signature <span class="pp">|</span> 90° angled x-axis text, <span class="in">`clitheme("nature")`</span> <span class="pp">|</span></span>
 <span id="cb4-280"><a href="#cb4-280" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`deconv_unknown.png`</span> <span class="pp">|</span> What fraction of bulk blood is left unassigned? <span class="pp">|</span> Grey bar chart of sample-by-sample Unknown proportions <span class="pp">|</span> Grey <span class="in">`#999999`</span> fill, sample-level resolution <span class="pp">|</span></span>
+<span id="cb4-281"><a href="#cb4-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-282"><a href="#cb4-282" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-283"><a href="#cb4-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-284"><a href="#cb4-284" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb4-285"><a href="#cb4-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-286"><a href="#cb4-286" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb4-287"><a href="#cb4-287" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-288"><a href="#cb4-288" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb4-289"><a href="#cb4-289" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb4-290"><a href="#cb4-290" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_identifiability()`</span> <span class="pp">|</span> Dual-encoding diagnostic chart pairing signature marker counts (bars) with collinearity / VIF indicators and identifiability status flags across cell types. <span class="pp">|</span> <span class="in">`collinearity = NULL`</span>, <span class="in">`status = NULL`</span>, <span class="in">`flag = NULL`</span>, <span class="in">`max_marker_scale = NULL`</span>, <span class="in">`bar_width = 0.62`</span>, <span class="in">`point_size = 2.8`</span>, <span class="in">`status_colors = c(predicted = "#2E8B57", zeroed = "#C0C0C0")`</span>, <span class="in">`flag_colors = c(identifiable = "#2166AC", collinear = "#B2182B", "few markers" = "#F4A582", "few markers + collinear" = "#7B3294")`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders cell-type marker support bars alongside collinearity indicators so unidentifiable or zeroed populations are flagged prior to downstream DE/abundance claims. <span class="pp">|</span></span>
+<span id="cb4-291"><a href="#cb4-291" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Sets consistent journal typography (<span class="in">`"nature"`</span>, <span class="in">`"scifig"`</span>) across deconvolution audit panels. <span class="pp">|</span> <span class="in">`theme`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb4-292"><a href="#cb4-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-293"><a href="#cb4-293" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb4-294"><a href="#cb4-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-295"><a href="#cb4-295" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Inspect which cell types fall under <span class="in">`status == "zeroed"`</span> or <span class="in">`flag %in% c("collinear", "few markers + collinear")`</span> before interpreting bulk deconvolution proportions across diseases.</span>
+<span id="cb4-296"><a href="#cb4-296" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Export paired identifiability and concordance panels at <span class="in">`double`</span> column width with <span class="in">`cli_save(..., journal = "nature", column = "double")`</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

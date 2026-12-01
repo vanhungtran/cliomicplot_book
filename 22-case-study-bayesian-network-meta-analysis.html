@@ -492,6 +492,11 @@ window.Quarto = {
   <li><a href="#reproducible-r-code-11" id="toc-reproducible-r-code-11" class="nav-link" data-scroll-target="#reproducible-r-code-11"><span class="header-section-number">25.9.1</span> Reproducible R Code</a></li>
   </ul></li>
   <li><a href="#meta-analysis-visualization-taxonomy" id="toc-meta-analysis-visualization-taxonomy" class="nav-link" data-scroll-target="#meta-analysis-visualization-taxonomy"><span class="header-section-number">25.10</span> 14. Meta-Analysis Visualization Taxonomy</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">25.11</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">25.11.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">25.11.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/22-case-study-bayesian-network-meta-analysis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -1454,10 +1459,72 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="25.11">
+<h2 data-number="25.11" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">25.11</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="25.11.1">
+<h3 data-number="25.11.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">25.11.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Applies uniform journal styling (<code>"nature"</code>, <code>"lancet"</code>, <code>"nejm"</code>) across all 12 NMA evidence-synthesis figures.</td>
+<td style="text-align: left;"><code>theme = "nature"</code>, <code>base_size</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme object.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ggplot2::geom_segment()</code> + <code>geom_point()</code> (Evidence Network &amp; Polar Star Diagrams)</td>
+<td style="text-align: left;">Encodes trial counts by edge linewidth and total randomized patients by node size across treatment classes.</td>
+<td style="text-align: left;"><code>linewidth = trials</code>, <code>size = n_patients</code>, <code>color = drug_class</code>, <code>coord_fixed()</code></td>
+<td style="text-align: left;"><code>ggplot</code> evidence network topology map showing direct trial comparisons and NCT study identifiers.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ggplot2::geom_errorbarh()</code> + <code>geom_point()</code> (NMA Forest &amp; Bivariate Cross-Plots)</td>
+<td style="text-align: left;">Displays posterior median EASI-75 / EASI-90 rates, odds ratios vs Placebo, and 2D skin-vs-pruritus credible intervals.</td>
+<td style="text-align: left;"><code>xmin = lower</code>, <code>xmax = upper</code>, <code>ymin = itch_low</code>, <code>ymax = itch_high</code>, <code>scale_x_log10()</code> (for ORs)</td>
+<td style="text-align: left;"><code>ggplot</code> forest or 2D efficacy frontier plot with 95% credible intervals (CrIs).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ggplot2::geom_tile()</code> + <code>geom_text()</code> (Pairwise League Table &amp; P-Score Ranking Matrix)</td>
+<td style="text-align: left;">Summarizes all pairwise relative treatment effects (<span class="math inline">\log\text{OR}</span> with 95% CrI) and SUCRA / P-score rankings across endpoints.</td>
+<td style="text-align: left;"><code>scale_fill_gradient2(midpoint = 0)</code> (league table), <code>scale_fill_viridis_c()</code> (P-scores)</td>
+<td style="text-align: left;">Symmetric pairwise comparison matrix and ranked treatment heatmap.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Funnel Plot (<code>SE</code> vs <code>log OR</code>)</td>
+<td style="text-align: left;">Diagnoses small-study effects and publication bias across randomized trials.</td>
+<td style="text-align: left;"><code>scale_y_reverse()</code> (SE increasing downward), pseudo-95% CI funnel polygon (<code>±1.96 * SE</code>)</td>
+<td style="text-align: left;"><code>ggplot</code> funnel diagnostic chart centered on the pooled effect estimate.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="25.11.2">
+<h3 data-number="25.11.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">25.11.2</span> Working with the Output</h3>
+<ul>
+<li>Every figure in this chapter is constructed from transparent, structured NMA summary tables (posterior medians, 95% CrIs, P-scores, and pairwise <span class="math inline">\log\text{OR}</span> matrices), making it straightforward to substitute updated outputs from <code>gemtc</code>, <code>multinma</code>, or <code>netmeta</code>.</li>
+<li>Combine complementary panels (e.g., Network Topology + EASI-75 Forest + P-Score Heatmap) with <code>patchwork</code> and save via <code>cli_save(..., journal = "lancet", column = "double")</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 </section>
 
@@ -2810,6 +2877,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb13-862"><a href="#cb13-862" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 10** <span class="pp">|</span> <span class="in">`Fig7_expanded_nma.png`</span> <span class="pp">|</span> Network evidence expansion <span class="pp">|</span> Comparative forest plot highlighting newly integrated trial (BREEZE-AD5) <span class="pp">|</span></span>
 <span id="cb13-863"><a href="#cb13-863" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 11** <span class="pp">|</span> <span class="in">`FigS1_stratified_nma.png`</span> <span class="pp">|</span> Monotherapy vs. +TCS comparison <span class="pp">|</span> Stratified dodged forest plot testing relative effect consistency <span class="pp">|</span></span>
 <span id="cb13-864"><a href="#cb13-864" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig 12** <span class="pp">|</span> <span class="in">`FigS2_funnel.png`</span> <span class="pp">|</span> Publication bias &amp; small-study effects <span class="pp">|</span> Inverted SE funnel plot with pseudo 95% confidence interval boundaries <span class="pp">|</span></span>
+<span id="cb13-865"><a href="#cb13-865" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-866"><a href="#cb13-866" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb13-867"><a href="#cb13-867" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-868"><a href="#cb13-868" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb13-869"><a href="#cb13-869" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-870"><a href="#cb13-870" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb13-871"><a href="#cb13-871" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-872"><a href="#cb13-872" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb13-873"><a href="#cb13-873" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb13-874"><a href="#cb13-874" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Applies uniform journal styling (<span class="in">`"nature"`</span>, <span class="in">`"lancet"`</span>, <span class="in">`"nejm"`</span>) across all 12 NMA evidence-synthesis figures. <span class="pp">|</span> <span class="in">`theme = "nature"`</span>, <span class="in">`base_size`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb13-875"><a href="#cb13-875" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_segment()`</span> + <span class="in">`geom_point()`</span> (Evidence Network &amp; Polar Star Diagrams) <span class="pp">|</span> Encodes trial counts by edge linewidth and total randomized patients by node size across treatment classes. <span class="pp">|</span> <span class="in">`linewidth = trials`</span>, <span class="in">`size = n_patients`</span>, <span class="in">`color = drug_class`</span>, <span class="in">`coord_fixed()`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> evidence network topology map showing direct trial comparisons and NCT study identifiers. <span class="pp">|</span></span>
+<span id="cb13-876"><a href="#cb13-876" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_errorbarh()`</span> + <span class="in">`geom_point()`</span> (NMA Forest &amp; Bivariate Cross-Plots) <span class="pp">|</span> Displays posterior median EASI-75 / EASI-90 rates, odds ratios vs Placebo, and 2D skin-vs-pruritus credible intervals. <span class="pp">|</span> <span class="in">`xmin = lower`</span>, <span class="in">`xmax = upper`</span>, <span class="in">`ymin = itch_low`</span>, <span class="in">`ymax = itch_high`</span>, <span class="in">`scale_x_log10()`</span> (for ORs) <span class="pp">|</span> <span class="in">`ggplot`</span> forest or 2D efficacy frontier plot with 95% credible intervals (CrIs). <span class="pp">|</span></span>
+<span id="cb13-877"><a href="#cb13-877" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_tile()`</span> + <span class="in">`geom_text()`</span> (Pairwise League Table &amp; P-Score Ranking Matrix) <span class="pp">|</span> Summarizes all pairwise relative treatment effects ($\log\text{OR}$ with 95% CrI) and SUCRA / P-score rankings across endpoints. <span class="pp">|</span> <span class="in">`scale_fill_gradient2(midpoint = 0)`</span> (league table), <span class="in">`scale_fill_viridis_c()`</span> (P-scores) <span class="pp">|</span> Symmetric pairwise comparison matrix and ranked treatment heatmap. <span class="pp">|</span></span>
+<span id="cb13-878"><a href="#cb13-878" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Funnel Plot (<span class="in">`SE`</span> vs <span class="in">`log OR`</span>) <span class="pp">|</span> Diagnoses small-study effects and publication bias across randomized trials. <span class="pp">|</span> <span class="in">`scale_y_reverse()`</span> (SE increasing downward), pseudo-95% CI funnel polygon (<span class="in">`±1.96 * SE`</span>) <span class="pp">|</span> <span class="in">`ggplot`</span> funnel diagnostic chart centered on the pooled effect estimate. <span class="pp">|</span></span>
+<span id="cb13-879"><a href="#cb13-879" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-880"><a href="#cb13-880" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb13-881"><a href="#cb13-881" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-882"><a href="#cb13-882" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every figure in this chapter is constructed from transparent, structured NMA summary tables (posterior medians, 95% CrIs, P-scores, and pairwise $\log\text{OR}$ matrices), making it straightforward to substitute updated outputs from <span class="in">`gemtc`</span>, <span class="in">`multinma`</span>, or <span class="in">`netmeta`</span>.</span>
+<span id="cb13-883"><a href="#cb13-883" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Combine complementary panels (e.g., Network Topology + EASI-75 Forest + P-Score Heatmap) with <span class="in">`patchwork`</span> and save via <span class="in">`cli_save(..., journal = "lancet", column = "double")`</span>.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

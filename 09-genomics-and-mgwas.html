@@ -442,6 +442,11 @@ window.Quarto = {
   <li><a href="#cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc" id="toc-cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc" class="nav-link" data-scroll-target="#cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc"><span class="header-section-number">10.3</span> Cis-pQTL Mendelian Randomization and Colocalization: <code>type_mr_coloc()</code></a></li>
   <li><a href="#single-cell-immune-lineage-composition-type_composition" id="toc-single-cell-immune-lineage-composition-type_composition" class="nav-link" data-scroll-target="#single-cell-immune-lineage-composition-type_composition"><span class="header-section-number">10.4</span> Single-Cell Immune Lineage Composition: <code>type_composition()</code></a></li>
   <li><a href="#paired-pre-vs-post-intervention-trajectories-type_slope" id="toc-paired-pre-vs-post-intervention-trajectories-type_slope" class="nav-link" data-scroll-target="#paired-pre-vs-post-intervention-trajectories-type_slope"><span class="header-section-number">10.5</span> Paired Pre-vs-Post Intervention Trajectories: <code>type_slope()</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">10.6</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">10.6.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">10.6.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/09-genomics-and-mgwas.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -699,10 +704,66 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">10.6</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">10.6.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_manhattan()</code></td>
+<td style="text-align: left;">Genome-wide association (GWAS / mGWAS) Manhattan plot across chromosomes with lead-locus labeling.</td>
+<td style="text-align: left;"><code>threshold = 0.05</code>, <code>is_already_log10 = FALSE</code>, <code>point_size = 1.2</code>, <code>chr_colors = c("#2B5C8F", "#82B0D2")</code>, <code>highlight_color = "#E64B35"</code>, <code>label_hits = TRUE</code>, <code>label_col = NULL</code>, <code>max_overlaps = 25</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders alternating chromosome blocks, significance threshold line, highlighted lead variants, and repelled locus labels.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_mr_coloc()</code></td>
+<td style="text-align: left;">Proteome-wide Mendelian randomization and colocalization (PP.H4 / PP.H3) evidence grid.</td>
+<td style="text-align: left;"><code>beta_col</code>, <code>se_col</code>, <code>z_col</code>, <code>p_col</code>, <code>pp4_col</code>, <code>pp3_col</code>, <code>fdr_col</code>, <code>p_threshold = 0.05</code>, <code>bonferroni = TRUE</code>, <code>coloc_threshold = 0.8</code>, <code>discordant_threshold = 0.8</code>, <code>colors = c("#2166AC", "white", "#B2182B")</code>, <code>limits = c(-6, 6)</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws a diverging Wald-ratio <span class="math inline">z</span>-score matrix overlaid with triangle glyphs marking strong colocalization (<span class="math inline">\text{PP.H4} \ge 0.8</span>) and discordance flags.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_composition()</code></td>
+<td style="text-align: left;">Stacked relative-abundance / cell-lineage composition bars with an aligned clinical cohort track.</td>
+<td style="text-align: left;"><code>sample_col</code>, <code>lineage_col</code>, <code>share_col</code>, <code>track_col</code>, <code>facet_col</code>, <code>track_y = -0.05</code>, <code>palette = "nature"</code>, <code>show_percentages = TRUE</code>, <code>reorder_by_track = TRUE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders 100% stacked sample bars ordered by clinical phenotype track with a bottom phenotype ribbon.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_slope()</code></td>
+<td style="text-align: left;">Paired immune-ageing or pre/post trajectory comparisons across matched donors.</td>
+<td style="text-align: left;"><code>pair</code>, <code>color_by</code>, <code>linewidth = 0.65</code>, <code>point_size = 2.6</code>, <code>reference_line = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders paired slopes connecting matched observations.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="10.6.2">
+<h3 data-number="10.6.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">10.6.2</span> Working with the Output</h3>
+<ul>
+<li>In <code>type_manhattan()</code>, set <code>threshold = 5e-8</code> for standard human GWAS or <code>1e-5</code> for suggestive mGWAS loci; set <code>is_already_log10 = TRUE</code> if the y-column is already <span class="math inline">-\log_{10}(P)</span>.</li>
+<li>In <code>type_mr_coloc()</code>, columns for <code>z_col</code>, <code>p_col</code>, <code>pp4_col</code>, and <code>pp3_col</code> can be auto-detected from standard summary tables or named explicitly for full reproducibility.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1413,7 +1474,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb6-197"><a href="#cb6-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(log[<span class="dv">2</span>]<span class="sc">~</span><span class="st">"(GZMK+ / GZMB+ Ratio)"</span>)</span>
 <span id="cb6-198"><a href="#cb6-198" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-199"><a href="#cb6-199" aria-hidden="true" tabindex="-1"></a>p_slope</span>
-<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb6-200"><a href="#cb6-200" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-201"><a href="#cb6-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_manhattan()`</span> <span class="pp">|</span> Genome-wide association (GWAS / mGWAS) Manhattan plot across chromosomes with lead-locus labeling. <span class="pp">|</span> <span class="in">`threshold = 0.05`</span>, <span class="in">`is_already_log10 = FALSE`</span>, <span class="in">`point_size = 1.2`</span>, <span class="in">`chr_colors = c("#2B5C8F", "#82B0D2")`</span>, <span class="in">`highlight_color = "#E64B35"`</span>, <span class="in">`label_hits = TRUE`</span>, <span class="in">`label_col = NULL`</span>, <span class="in">`max_overlaps = 25`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders alternating chromosome blocks, significance threshold line, highlighted lead variants, and repelled locus labels. <span class="pp">|</span></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mr_coloc()`</span> <span class="pp">|</span> Proteome-wide Mendelian randomization and colocalization (PP.H4 / PP.H3) evidence grid. <span class="pp">|</span> <span class="in">`beta_col`</span>, <span class="in">`se_col`</span>, <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, <span class="in">`pp3_col`</span>, <span class="in">`fdr_col`</span>, <span class="in">`p_threshold = 0.05`</span>, <span class="in">`bonferroni = TRUE`</span>, <span class="in">`coloc_threshold = 0.8`</span>, <span class="in">`discordant_threshold = 0.8`</span>, <span class="in">`colors = c("#2166AC", "white", "#B2182B")`</span>, <span class="in">`limits = c(-6, 6)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws a diverging Wald-ratio $z$-score matrix overlaid with triangle glyphs marking strong colocalization ($\text{PP.H4} \ge 0.8$) and discordance flags. <span class="pp">|</span></span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_composition()`</span> <span class="pp">|</span> Stacked relative-abundance / cell-lineage composition bars with an aligned clinical cohort track. <span class="pp">|</span> <span class="in">`sample_col`</span>, <span class="in">`lineage_col`</span>, <span class="in">`share_col`</span>, <span class="in">`track_col`</span>, <span class="in">`facet_col`</span>, <span class="in">`track_y = -0.05`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`show_percentages = TRUE`</span>, <span class="in">`reorder_by_track = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders 100% stacked sample bars ordered by clinical phenotype track with a bottom phenotype ribbon. <span class="pp">|</span></span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_slope()`</span> <span class="pp">|</span> Paired immune-ageing or pre/post trajectory comparisons across matched donors. <span class="pp">|</span> <span class="in">`pair`</span>, <span class="in">`color_by`</span>, <span class="in">`linewidth = 0.65`</span>, <span class="in">`point_size = 2.6`</span>, <span class="in">`reference_line = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders paired slopes connecting matched observations. <span class="pp">|</span></span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_manhattan()`</span>, set <span class="in">`threshold = 5e-8`</span> for standard human GWAS or <span class="in">`1e-5`</span> for suggestive mGWAS loci; set <span class="in">`is_already_log10 = TRUE`</span> if the y-column is already $-\log_{10}(P)$.</span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_mr_coloc()`</span>, columns for <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, and <span class="in">`pp3_col`</span> can be auto-detected from standard summary tables or named explicitly for full reproducibility.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/09-genomics-and-mgwas.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

@@ -440,6 +440,11 @@ window.Quarto = {
   <li><a href="#automated-empirical-linkage-cli_calc_env_links" id="toc-automated-empirical-linkage-cli_calc_env_links" class="nav-link active" data-scroll-target="#automated-empirical-linkage-cli_calc_env_links"><span class="header-section-number">16.1</span> Automated Empirical Linkage: <code>cli_calc_env_links()</code></a></li>
   <li><a href="#permutation-hypothesis-testing-for-cross-network-differences-cli_network_permutation" id="toc-permutation-hypothesis-testing-for-cross-network-differences-cli_network_permutation" class="nav-link" data-scroll-target="#permutation-hypothesis-testing-for-cross-network-differences-cli_network_permutation"><span class="header-section-number">16.2</span> Permutation Hypothesis Testing for Cross-Network Differences: <code>cli_network_permutation()</code></a></li>
   <li><a href="#mantel-and-partial-mantel-tests-cli_mantel" id="toc-mantel-and-partial-mantel-tests-cli_mantel" class="nav-link" data-scroll-target="#mantel-and-partial-mantel-tests-cli_mantel"><span class="header-section-number">16.3</span> Mantel and Partial Mantel Tests: <code>cli_mantel()</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">16.4</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">16.4.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">16.4.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/15-empirical-linkage-and-permutations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -622,10 +627,66 @@ window.Quarto = {
 </table>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">16.4</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="16.4.1">
+<h3 data-number="16.4.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">16.4.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_calc_env_links()</code></td>
+<td style="text-align: left;">Computes empirical module-eigengene (or mean) correlations against environmental/clinical matrices with BH-FDR filtering.</td>
+<td style="text-align: left;"><code>comm_data</code>, <code>env_data</code>, <code>modules = NULL</code>, <code>method = c("spearman", "pearson")</code>, <code>fdr_cutoff = 0.05</code>, <code>top_n = 5</code>, <code>min_abs_r = 0.2</code>, <code>module_summary = c("eigengene", "mean")</code></td>
+<td style="text-align: left;">Data frame of significant module-to-variable edges (<code>module</code>, <code>env</code>, <code>r</code>, <code>p_val</code>, <code>fdr</code>, <code>sign</code>) directly compatible with <code>cliplot_env_network(links = ...)</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_mantel()</code></td>
+<td style="text-align: left;">Permutation-based Mantel (and partial Mantel) dissimilarity correlation test between community and environmental matrices.</td>
+<td style="text-align: left;"><code>comm_data</code>, <code>env_data</code>, <code>dist_comm = c("bray", "jaccard", "euclidean", "manhattan")</code>, <code>dist_env = c("euclidean", "manhattan")</code>, <code>method = c("pearson", "spearman")</code>, <code>n_perm = 999</code>, <code>partial_data = NULL</code>, <code>by_variable = TRUE</code>, <code>seed = 42</code></td>
+<td style="text-align: left;">Data frame (when <code>by_variable = TRUE</code>) or list reporting Mantel <span class="math inline">r</span>, permutation <em>P</em>-value, and FDR-adjusted <em>q</em>-value per environmental factor.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_network_permutation()</code></td>
+<td style="text-align: left;">Label-shuffling permutation test assessing whether global network rewiring (edge count, density, modularity, positive-edge ratio) differs between two groups.</td>
+<td style="text-align: left;"><code>comm_data</code>, <code>group</code>, <code>ref_group = NULL</code>, <code>test_group = NULL</code>, <code>cor_method = c("spearman", "pearson")</code>, <code>cor_cutoff = 0.35</code>, <code>p_cutoff = 0.05</code>, <code>n_perm = 199</code>, <code>seed = NULL</code></td>
+<td style="text-align: left;">S3 <code>cli_network_permutation</code> object containing observed metrics, null permutation distributions, and two-sided empirical <em>P</em>-values.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot_env_network()</code></td>
+<td style="text-align: left;">Renders the empirically filtered linkage table from <code>cli_calc_env_links()</code> onto the 4-corner environmental network layout.</td>
+<td style="text-align: left;"><code>comm_data</code>, <code>env_cors</code>, <code>links</code>, <code>preset</code>, <code>label_type</code></td>
+<td style="text-align: left;"><code>ggplot</code> object displaying only FDR-verified inter-domain connections.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="16.4.2">
+<h3 data-number="16.4.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">16.4.2</span> Working with the Output</h3>
+<ul>
+<li>Increase <code>n_perm = 999</code> (or <code>9999</code>) for final publication tables so minimum empirical permutation <em>P</em>-values reach <span class="math inline">1 / (B + 1) \le 0.001</span>.</li>
+<li>Pass <code>partial_data</code> to <code>cli_mantel()</code> to control for confounders (e.g., age, BMI, or sequencing batch) when testing community–environment coupling.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1212,7 +1273,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">by_variable =</span> <span class="cn">TRUE</span></span>
 <span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(mantel_out, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">caption =</span> <span class="st">"Mantel Matrix Correlations"</span>)</span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_calc_env_links()`</span> <span class="pp">|</span> Computes empirical module-eigengene (or mean) correlations against environmental/clinical matrices with BH-FDR filtering. <span class="pp">|</span> <span class="in">`comm_data`</span>, <span class="in">`env_data`</span>, <span class="in">`modules = NULL`</span>, <span class="in">`method = c("spearman", "pearson")`</span>, <span class="in">`fdr_cutoff = 0.05`</span>, <span class="in">`top_n = 5`</span>, <span class="in">`min_abs_r = 0.2`</span>, <span class="in">`module_summary = c("eigengene", "mean")`</span> <span class="pp">|</span> Data frame of significant module-to-variable edges (<span class="in">`module`</span>, <span class="in">`env`</span>, <span class="in">`r`</span>, <span class="in">`p_val`</span>, <span class="in">`fdr`</span>, <span class="in">`sign`</span>) directly compatible with <span class="in">`cliplot_env_network(links = ...)`</span>. <span class="pp">|</span></span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_mantel()`</span> <span class="pp">|</span> Permutation-based Mantel (and partial Mantel) dissimilarity correlation test between community and environmental matrices. <span class="pp">|</span> <span class="in">`comm_data`</span>, <span class="in">`env_data`</span>, <span class="in">`dist_comm = c("bray", "jaccard", "euclidean", "manhattan")`</span>, <span class="in">`dist_env = c("euclidean", "manhattan")`</span>, <span class="in">`method = c("pearson", "spearman")`</span>, <span class="in">`n_perm = 999`</span>, <span class="in">`partial_data = NULL`</span>, <span class="in">`by_variable = TRUE`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> Data frame (when <span class="in">`by_variable = TRUE`</span>) or list reporting Mantel $r$, permutation *P*-value, and FDR-adjusted *q*-value per environmental factor. <span class="pp">|</span></span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_network_permutation()`</span> <span class="pp">|</span> Label-shuffling permutation test assessing whether global network rewiring (edge count, density, modularity, positive-edge ratio) differs between two groups. <span class="pp">|</span> <span class="in">`comm_data`</span>, <span class="in">`group`</span>, <span class="in">`ref_group = NULL`</span>, <span class="in">`test_group = NULL`</span>, <span class="in">`cor_method = c("spearman", "pearson")`</span>, <span class="in">`cor_cutoff = 0.35`</span>, <span class="in">`p_cutoff = 0.05`</span>, <span class="in">`n_perm = 199`</span>, <span class="in">`seed = NULL`</span> <span class="pp">|</span> S3 <span class="in">`cli_network_permutation`</span> object containing observed metrics, null permutation distributions, and two-sided empirical *P*-values. <span class="pp">|</span></span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_env_network()`</span> <span class="pp">|</span> Renders the empirically filtered linkage table from <span class="in">`cli_calc_env_links()`</span> onto the 4-corner environmental network layout. <span class="pp">|</span> <span class="in">`comm_data`</span>, <span class="in">`env_cors`</span>, <span class="in">`links`</span>, <span class="in">`preset`</span>, <span class="in">`label_type`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object displaying only FDR-verified inter-domain connections. <span class="pp">|</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Increase <span class="in">`n_perm = 999`</span> (or <span class="in">`9999`</span>) for final publication tables so minimum empirical permutation *P*-values reach $1 / (B + 1) \le 0.001$.</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass <span class="in">`partial_data`</span> to <span class="in">`cli_mantel()`</span> to control for confounders (e.g., age, BMI, or sequencing batch) when testing community–environment coupling.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/15-empirical-linkage-and-permutations.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

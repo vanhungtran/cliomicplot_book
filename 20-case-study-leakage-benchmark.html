@@ -456,6 +456,11 @@ window.Quarto = {
   <li><a href="#pan-disease-generalizability-figure-6" id="toc-pan-disease-generalizability-figure-6" class="nav-link" data-scroll-target="#pan-disease-generalizability-figure-6"><span class="header-section-number">21.5.2</span> Pan-Disease Generalizability (Figure 6)</a></li>
   </ul></li>
   <li><a href="#summary-of-figures-and-reproducibility" id="toc-summary-of-figures-and-reproducibility" class="nav-link" data-scroll-target="#summary-of-figures-and-reproducibility"><span class="header-section-number">21.6</span> 6. Summary of Figures and Reproducibility</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">21.7</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">21.7.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">21.7.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/20-case-study-leakage-benchmark.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -867,10 +872,66 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="21.7">
+<h2 data-number="21.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">21.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="21.7.1">
+<h3 data-number="21.7.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">21.7.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_benchmark_bars()</code></td>
+<td style="text-align: left;">Leakage-controlled vs naive model performance bar chart with null-band shading, error bars, and value labels.</td>
+<td style="text-align: left;"><code>null_band = NULL</code>, <code>value_labels = TRUE</code>, <code>error_low = NULL</code>, <code>error_high = NULL</code>, <code>bar_width = 0.75</code>, <code>cap_size = 0.25</code>, <code>label_format = "%.2f"</code>, <code>group_sep_lines = NULL</code>, <code>log_scale = FALSE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws bordered benchmark bars, 95% CI caps, numeric metric labels, and shaded chance/null zones.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_attribution()</code> (<code>type_shapley</code>, <code>type_stepwise</code>)</td>
+<td style="text-align: left;">Decomposes performance inflation into Shapley or stepwise leakage-source attributions across learners (<code>HGB</code>, <code>LR</code>, <code>RF</code>).</td>
+<td style="text-align: left;"><code>style = c("shapley", "stepwise", "contrast")</code>, <code>reference_line = NULL</code>, <code>annotate = TRUE</code>, <code>label_format = "%.3f"</code>, <code>error_low</code>, <code>error_high</code>, <code>color_pos = "#B64342"</code>, <code>color_neg = "#0F4D92"</code>, <code>learner_colors</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders directional attribution bars/points showing how much AUC or accuracy each leakage step adds.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_jitter()</code></td>
+<td style="text-align: left;">Displays fold-level or seed-level cross-validation scores without hiding variance across splits.</td>
+<td style="text-align: left;"><code>width = 0.2</code>, <code>height = 0</code>, <code>alpha</code>, <code>size</code>, <code>stroke = 0.35</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; plots individual CV replicate metrics per learner or leakage condition.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>theme_cli_benchmark()</code></td>
+<td style="text-align: left;">High-legibility tabular-friendly benchmark theme with horizontal reference rules and crisp facet strips.</td>
+<td style="text-align: left;"><code>base_size = 10</code>, <code>base_family = ""</code></td>
+<td style="text-align: left;"><code>ggplot2</code> theme object tailored for machine-learning benchmark panels.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="21.7.2">
+<h3 data-number="21.7.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">21.7.2</span> Working with the Output</h3>
+<ul>
+<li>Supply <code>null_band = c(0.45, 0.55)</code> on AUROC benchmark panels to anchor visual inspection against random guessing (<span class="math inline">0.50</span>).</li>
+<li>Pair <code>type_benchmark_bars()</code> with <code>type_attribution(style = "shapley")</code> via <code>patchwork</code> to show both headline inflation and exact per-mechanism decomposition.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1695,6 +1756,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-319"><a href="#cb5-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 4** <span class="pp">|</span> Research Attention &amp; Matched Controls <span class="pp">|</span> Custom pointrange + <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Quintile strata, matched control offsets <span class="pp">|</span></span>
 <span id="cb5-320"><a href="#cb5-320" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 5** <span class="pp">|</span> Partially Retrospective Time-Split <span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Historical cutoffs, post-cut drug validation <span class="pp">|</span></span>
 <span id="cb5-321"><a href="#cb5-321" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 6** <span class="pp">|</span> Pan-Disease Cross-Fitting Benchmark <span class="pp">|</span> <span class="in">`cliplot()`</span> + faceting across diseases <span class="pp">|</span> Cross-disease model generalization <span class="pp">|</span></span>
+<span id="cb5-322"><a href="#cb5-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-323"><a href="#cb5-323" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-324"><a href="#cb5-324" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-325"><a href="#cb5-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb5-326"><a href="#cb5-326" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-327"><a href="#cb5-327" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb5-328"><a href="#cb5-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-329"><a href="#cb5-329" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb5-330"><a href="#cb5-330" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb5-331"><a href="#cb5-331" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Leakage-controlled vs naive model performance bar chart with null-band shading, error bars, and value labels. <span class="pp">|</span> <span class="in">`null_band = NULL`</span>, <span class="in">`value_labels = TRUE`</span>, <span class="in">`error_low = NULL`</span>, <span class="in">`error_high = NULL`</span>, <span class="in">`bar_width = 0.75`</span>, <span class="in">`cap_size = 0.25`</span>, <span class="in">`label_format = "%.2f"`</span>, <span class="in">`group_sep_lines = NULL`</span>, <span class="in">`log_scale = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws bordered benchmark bars, 95% CI caps, numeric metric labels, and shaded chance/null zones. <span class="pp">|</span></span>
+<span id="cb5-332"><a href="#cb5-332" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_attribution()`</span> (<span class="in">`type_shapley`</span>, <span class="in">`type_stepwise`</span>) <span class="pp">|</span> Decomposes performance inflation into Shapley or stepwise leakage-source attributions across learners (<span class="in">`HGB`</span>, <span class="in">`LR`</span>, <span class="in">`RF`</span>). <span class="pp">|</span> <span class="in">`style = c("shapley", "stepwise", "contrast")`</span>, <span class="in">`reference_line = NULL`</span>, <span class="in">`annotate = TRUE`</span>, <span class="in">`label_format = "%.3f"`</span>, <span class="in">`error_low`</span>, <span class="in">`error_high`</span>, <span class="in">`color_pos = "#B64342"`</span>, <span class="in">`color_neg = "#0F4D92"`</span>, <span class="in">`learner_colors`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders directional attribution bars/points showing how much AUC or accuracy each leakage step adds. <span class="pp">|</span></span>
+<span id="cb5-333"><a href="#cb5-333" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_jitter()`</span> <span class="pp">|</span> Displays fold-level or seed-level cross-validation scores without hiding variance across splits. <span class="pp">|</span> <span class="in">`width = 0.2`</span>, <span class="in">`height = 0`</span>, <span class="in">`alpha`</span>, <span class="in">`size`</span>, <span class="in">`stroke = 0.35`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots individual CV replicate metrics per learner or leakage condition. <span class="pp">|</span></span>
+<span id="cb5-334"><a href="#cb5-334" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theme_cli_benchmark()`</span> <span class="pp">|</span> High-legibility tabular-friendly benchmark theme with horizontal reference rules and crisp facet strips. <span class="pp">|</span> <span class="in">`base_size = 10`</span>, <span class="in">`base_family = ""`</span> <span class="pp">|</span> <span class="in">`ggplot2`</span> theme object tailored for machine-learning benchmark panels. <span class="pp">|</span></span>
+<span id="cb5-335"><a href="#cb5-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-336"><a href="#cb5-336" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb5-337"><a href="#cb5-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-338"><a href="#cb5-338" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Supply <span class="in">`null_band = c(0.45, 0.55)`</span> on AUROC benchmark panels to anchor visual inspection against random guessing ($0.50$).</span>
+<span id="cb5-339"><a href="#cb5-339" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_benchmark_bars()`</span> with <span class="in">`type_attribution(style = "shapley")`</span> via <span class="in">`patchwork`</span> to show both headline inflation and exact per-mechanism decomposition.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

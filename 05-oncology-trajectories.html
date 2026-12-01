@@ -453,6 +453,11 @@ window.Quarto = {
   <li><a href="#step-3-time-faceted-bivariate-regressions" id="toc-step-3-time-faceted-bivariate-regressions" class="nav-link" data-scroll-target="#step-3-time-faceted-bivariate-regressions"><span class="header-section-number">6.4.3</span> Step 3: Time-Faceted Bivariate Regressions</a></li>
   <li><a href="#step-4-multi-omics-delta-correlation-matrices-delta-r" id="toc-step-4-multi-omics-delta-correlation-matrices-delta-r" class="nav-link" data-scroll-target="#step-4-multi-omics-delta-correlation-matrices-delta-r"><span class="header-section-number">6.4.4</span> Step 4: Multi-Omics Delta Correlation Matrices (<span class="math inline">\Delta r</span>)</a></li>
   </ul></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">6.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">6.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">6.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -1060,6 +1065,74 @@ P-value (2-sided) : 3.310e-06
 </div>
 </div>
 </div>
+<hr>
+</section>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">6.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="6.5.1">
+<h3 data-number="6.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">6.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_waterfall()</code></td>
+<td style="text-align: left;">RECIST 1.1 best percentage tumor shrinkage bar chart sorted by magnitude.</td>
+<td style="text-align: left;"><code>bar_fill = "#0073C2"</code>, <code>bar_width = 0.7</code>, <code>bar_alpha = 0.9</code>, <code>response_thresholds = c(PD = 20, PR = -30, CR = -100)</code>, <code>show_labels = FALSE</code>, <code>show_threshold_labels = TRUE</code>, <code>n_skip_label = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders sorted vertical response bars with dashed RECIST reference lines and threshold callouts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_swimmer()</code></td>
+<td style="text-align: left;">Patient-level treatment duration lanes with clinical event markers and ongoing arrows.</td>
+<td style="text-align: left;"><code>id = NULL</code>, <code>time_start = NULL</code>, <code>time_end = NULL</code>, <code>bar_fill = NULL</code>, <code>event_times = NULL</code>, <code>ongoing = NULL</code>, <code>show_duration = FALSE</code>, <code>sort_by = "time_end"</code>, <code>bar_linewidth = 7.5</code>, <code>bar_palette = "jama"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws horizontal patient bars sorted by duration with shaped event glyphs and right-hand arrowheads for ongoing responders.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_trajectory()</code></td>
+<td style="text-align: left;">Longitudinal patient spaghetti paths and multi-arm group mean trajectories with native hypothesis tests and 95% CIs.</td>
+<td style="text-align: left;"><code>severity_bands</code>, <code>spaghetti_alpha = 0.18</code>, <code>show_mean = TRUE</code>, <code>show_ci = FALSE</code>, <code>show_errorbar = TRUE</code>, <code>errorbar = c("se", "ci", "sd", "none")</code>, <code>dodge = 0.15</code>, <code>show_n = TRUE</code>, <code>stat.test = c("none", "t.test", "wilcox.test", "anova", "kruskal.test")</code>, <code>stat.label = c("p.nature", "p.format", "p.signif")</code>, <code>stat.ci = FALSE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders multi-arm mean trajectories, errorbars/ribbons, and either visit-wise pairwise brackets (with optional 95% difference CIs) or a single omnibus repeated-measures ANOVA bracket.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_cor_trajectory()</code></td>
+<td style="text-align: left;">Tracks bivariate correlation (Pearson <span class="math inline">r</span> or Spearman <span class="math inline">\rho</span>) across longitudinal visits with Fisher <span class="math inline">z</span> 95% CIs.</td>
+<td style="text-align: left;"><code>method = c("pearson", "spearman")</code>, <code>conf_level = 0.95</code>, <code>show_ci = TRUE</code>, <code>ci_type = c("errorbar", "ribbon", "both")</code>, <code>dodge = 0.15</code>, <code>show_p = TRUE</code>, <code>show_r = TRUE</code>, <code>ref_line = 0</code>, <code>y_limits = c(-1, 1)</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; computes per-visit correlations directly from raw longitudinal data (or precomputed tables) and draws CI bars/ribbons with <span class="math inline">r</span> and <span class="math inline">P</span>-value annotations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_cor_diff_test()</code></td>
+<td style="text-align: left;">Formal Fisher <span class="math inline">z</span> test comparing two correlation coefficients across visits or arms.</td>
+<td style="text-align: left;"><code>r1</code>, <code>r2</code>, <code>n1</code>, <code>n2 = n1</code></td>
+<td style="text-align: left;">S3 <code>cli_cor_test</code> list containing <code>$delta_r</code>, <code>$z</code>, <code>$p_value</code>, <code>$conf_int</code> (95% CI on <span class="math inline">\Delta r</span>), <code>$n1</code>, <code>$n2</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_correlation()</code></td>
+<td style="text-align: left;">Matrix heatmap used here for <span class="math inline">\Delta r = r_{\text{Week 8}} - r_{\text{Baseline}}</span> multi-omics differential correlations.</td>
+<td style="text-align: left;"><code>method = "pearson"</code>, <code>type = c("full", "upper", "lower")</code>, <code>add_coef = TRUE</code>, <code>color_low = "#4575B4"</code>, <code>color_mid = "white"</code>, <code>color_high = "#D73027"</code>, <code>cluster = FALSE</code>, <code>show_diag = FALSE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a diverging correlation tile matrix with numeric cell coefficients.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="6.5.2">
+<h3 data-number="6.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">6.5.2</span> Working with the Output</h3>
+<ul>
+<li>In <code>type_trajectory()</code>, choose <code>stat.test = "t.test"</code> (or <code>"wilcox.test"</code>) with <code>stat.ci = TRUE</code> for per-visit arm comparisons, or <code>stat.test = "anova"</code> for one repeated-measures Treatment <span class="math inline">\times</span> Visit interaction test spanning the entire timeline.</li>
+<li>Inspect <code>res &lt;- cli_cor_diff_test(r_bl, r_rc, n1, n2)</code> programmatically via <code>res$delta_r</code>, <code>res$p_value</code>, and <code>res$conf_int</code> for manuscript prose reporting.</li>
+</ul>
 
 
 <!-- -->
@@ -2019,7 +2092,26 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb14-441"><a href="#cb14-441" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Blue denotes lost co-expression; red denotes newly established co-regulation"</span></span>
 <span id="cb14-442"><a href="#cb14-442" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-443"><a href="#cb14-443" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-444"><a href="#cb14-444" aria-hidden="true" tabindex="-1"></a></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb14-444"><a href="#cb14-444" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-445"><a href="#cb14-445" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb14-446"><a href="#cb14-446" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-447"><a href="#cb14-447" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb14-448"><a href="#cb14-448" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-449"><a href="#cb14-449" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb14-450"><a href="#cb14-450" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-451"><a href="#cb14-451" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb14-452"><a href="#cb14-452" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb14-453"><a href="#cb14-453" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_waterfall()`</span> <span class="pp">|</span> RECIST 1.1 best percentage tumor shrinkage bar chart sorted by magnitude. <span class="pp">|</span> <span class="in">`bar_fill = "#0073C2"`</span>, <span class="in">`bar_width = 0.7`</span>, <span class="in">`bar_alpha = 0.9`</span>, <span class="in">`response_thresholds = c(PD = 20, PR = -30, CR = -100)`</span>, <span class="in">`show_labels = FALSE`</span>, <span class="in">`show_threshold_labels = TRUE`</span>, <span class="in">`n_skip_label = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders sorted vertical response bars with dashed RECIST reference lines and threshold callouts. <span class="pp">|</span></span>
+<span id="cb14-454"><a href="#cb14-454" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_swimmer()`</span> <span class="pp">|</span> Patient-level treatment duration lanes with clinical event markers and ongoing arrows. <span class="pp">|</span> <span class="in">`id = NULL`</span>, <span class="in">`time_start = NULL`</span>, <span class="in">`time_end = NULL`</span>, <span class="in">`bar_fill = NULL`</span>, <span class="in">`event_times = NULL`</span>, <span class="in">`ongoing = NULL`</span>, <span class="in">`show_duration = FALSE`</span>, <span class="in">`sort_by = "time_end"`</span>, <span class="in">`bar_linewidth = 7.5`</span>, <span class="in">`bar_palette = "jama"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws horizontal patient bars sorted by duration with shaped event glyphs and right-hand arrowheads for ongoing responders. <span class="pp">|</span></span>
+<span id="cb14-455"><a href="#cb14-455" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_trajectory()`</span> <span class="pp">|</span> Longitudinal patient spaghetti paths and multi-arm group mean trajectories with native hypothesis tests and 95% CIs. <span class="pp">|</span> <span class="in">`severity_bands`</span>, <span class="in">`spaghetti_alpha = 0.18`</span>, <span class="in">`show_mean = TRUE`</span>, <span class="in">`show_ci = FALSE`</span>, <span class="in">`show_errorbar = TRUE`</span>, <span class="in">`errorbar = c("se", "ci", "sd", "none")`</span>, <span class="in">`dodge = 0.15`</span>, <span class="in">`show_n = TRUE`</span>, <span class="in">`stat.test = c("none", "t.test", "wilcox.test", "anova", "kruskal.test")`</span>, <span class="in">`stat.label = c("p.nature", "p.format", "p.signif")`</span>, <span class="in">`stat.ci = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders multi-arm mean trajectories, errorbars/ribbons, and either visit-wise pairwise brackets (with optional 95% difference CIs) or a single omnibus repeated-measures ANOVA bracket. <span class="pp">|</span></span>
+<span id="cb14-456"><a href="#cb14-456" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_cor_trajectory()`</span> <span class="pp">|</span> Tracks bivariate correlation (Pearson $r$ or Spearman $\rho$) across longitudinal visits with Fisher $z$ 95% CIs. <span class="pp">|</span> <span class="in">`method = c("pearson", "spearman")`</span>, <span class="in">`conf_level = 0.95`</span>, <span class="in">`show_ci = TRUE`</span>, <span class="in">`ci_type = c("errorbar", "ribbon", "both")`</span>, <span class="in">`dodge = 0.15`</span>, <span class="in">`show_p = TRUE`</span>, <span class="in">`show_r = TRUE`</span>, <span class="in">`ref_line = 0`</span>, <span class="in">`y_limits = c(-1, 1)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; computes per-visit correlations directly from raw longitudinal data (or precomputed tables) and draws CI bars/ribbons with $r$ and $P$-value annotations. <span class="pp">|</span></span>
+<span id="cb14-457"><a href="#cb14-457" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_cor_diff_test()`</span> <span class="pp">|</span> Formal Fisher $z$ test comparing two correlation coefficients across visits or arms. <span class="pp">|</span> <span class="in">`r1`</span>, <span class="in">`r2`</span>, <span class="in">`n1`</span>, <span class="in">`n2 = n1`</span> <span class="pp">|</span> S3 <span class="in">`cli_cor_test`</span> list containing <span class="in">`$delta_r`</span>, <span class="in">`$z`</span>, <span class="in">`$p_value`</span>, <span class="in">`$conf_int`</span> (95% CI on $\Delta r$), <span class="in">`$n1`</span>, <span class="in">`$n2`</span>. <span class="pp">|</span></span>
+<span id="cb14-458"><a href="#cb14-458" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_correlation()`</span> <span class="pp">|</span> Matrix heatmap used here for $\Delta r = r_{\text{Week 8}} - r_{\text{Baseline}}$ multi-omics differential correlations. <span class="pp">|</span> <span class="in">`method = "pearson"`</span>, <span class="in">`type = c("full", "upper", "lower")`</span>, <span class="in">`add_coef = TRUE`</span>, <span class="in">`color_low = "#4575B4"`</span>, <span class="in">`color_mid = "white"`</span>, <span class="in">`color_high = "#D73027"`</span>, <span class="in">`cluster = FALSE`</span>, <span class="in">`show_diag = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a diverging correlation tile matrix with numeric cell coefficients. <span class="pp">|</span></span>
+<span id="cb14-459"><a href="#cb14-459" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-460"><a href="#cb14-460" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb14-461"><a href="#cb14-461" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-462"><a href="#cb14-462" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_trajectory()`</span>, choose <span class="in">`stat.test = "t.test"`</span> (or <span class="in">`"wilcox.test"`</span>) with <span class="in">`stat.ci = TRUE`</span> for per-visit arm comparisons, or <span class="in">`stat.test = "anova"`</span> for one repeated-measures Treatment $\times$ Visit interaction test spanning the entire timeline.</span>
+<span id="cb14-463"><a href="#cb14-463" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Inspect <span class="in">`res &lt;- cli_cor_diff_test(r_bl, r_rc, n1, n2)`</span> programmatically via <span class="in">`res$delta_r`</span>, <span class="in">`res$p_value`</span>, and <span class="in">`res$conf_int`</span> for manuscript prose reporting.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/05-oncology-trajectories.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

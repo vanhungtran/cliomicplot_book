@@ -459,6 +459,11 @@ window.Quarto = {
   <li><a href="#reproducible-r-code-3" id="toc-reproducible-r-code-3" class="nav-link" data-scroll-target="#reproducible-r-code-3"><span class="header-section-number">25.9.1</span> Reproducible R Code</a></li>
   </ul></li>
   <li><a href="#multi-omics-reproduction-audit-taxonomy" id="toc-multi-omics-reproduction-audit-taxonomy" class="nav-link" data-scroll-target="#multi-omics-reproduction-audit-taxonomy"><span class="header-section-number">25.10</span> 10. Multi-Omics Reproduction &amp; Audit Taxonomy</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">25.11</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">25.11.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">25.11.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/24-case-study-nature-metabolism-microplastics-reproducibility.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -929,10 +934,66 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="25.11">
+<h2 data-number="25.11" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">25.11</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="25.11.1">
+<h3 data-number="25.11.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">25.11.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_heatmap()</code></td>
+<td style="text-align: left;">Clustered multi-omics expression/abundance heatmap with Z-score scaling and row/column annotations.</td>
+<td style="text-align: left;"><code>scale = "row"</code>, <code>cluster_rows = TRUE</code>, <code>cluster_cols = TRUE</code>, <code>color_low = "#2166AC"</code>, <code>color_mid = "#F7F7F7"</code>, <code>color_high = "#B2182B"</code>, <code>annotation_col = NULL</code>, <code>annotation_row = NULL</code>, <code>legend_title = "Z-score"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a clustered diverging heatmap with optional sample/feature annotation tracks.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_binned_shift()</code></td>
+<td style="text-align: left;">Compares continuous size or intensity distributions across bins (<code>mode = "distribution"</code>) or as exact difference curves relative to Control (<code>mode = "difference"</code>).</td>
+<td style="text-align: left;"><code>mode = c("distribution", "difference")</code>, <code>ref_group = "Ctrl"</code>, <code>line_width = 0.9</code>, <code>point_size = 2.6</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; displays binned frequency curves or zero-anchored shift profiles (used for sizing 703,735 gWAT adipocytes across 28 mice).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Applies <em>Nature</em> / <em>Nature Metabolism</em> typography and colorblind-safe contrast rules across all reproduction figures.</td>
+<td style="text-align: left;"><code>theme = "nature"</code>, <code>base_size = 10</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme object.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>ggplot2::geom_tile()</code> / <code>geom_point()</code> / <code>geom_boxplot()</code> + <code>patchwork</code></td>
+<td style="text-align: left;">Multi-modal panels for lipidomics class/DBI matrices, snRNA-seq UMAP &amp; canonical marker dotplots, and claim-audit lollipops.</td>
+<td style="text-align: left;"><code>facet_grid(band ~ ., scales = "free_y")</code>, <code>scale_fill_gradient2(midpoint = 0)</code>, <code>plot_layout()</code></td>
+<td style="text-align: left;">Multi-panel <code>patchwork</code> audit composites (Figures R1–R10) directly juxtaposing published statements against raw-data re-analysis.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="25.11.2">
+<h3 data-number="25.11.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">25.11.2</span> Working with the Output</h3>
+<ul>
+<li>Pair <code>type_binned_shift(mode = "distribution")</code> with <code>type_binned_shift(mode = "difference", ref_group = "Ctrl")</code> side-by-side to distinguish genuine distribution shifts from scaling artifacts.</li>
+<li>Every code chunk mirrors the audited raw-data workflow (ST003776 lipidomics, GSE291616 snRNA-seq, PXD072158 proteomics, Bonn Dataverse histology).</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1785,6 +1846,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-347"><a href="#cb5-347" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R8** <span class="pp">|</span> CellChat signaling <span class="pp">|</span> VCAM, OCLN, AGT, SEMA4 confirmed raised <span class="pp">|</span> CellChat 2.2 information flow <span class="pp">|</span> Fully reproduced <span class="pp">|</span></span>
 <span id="cb5-348"><a href="#cb5-348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R9** <span class="pp">|</span> Pancreas &amp; liver IHC <span class="pp">|</span> Insulin area unchanged; Iba1 threshold-dependent <span class="pp">|</span> Whole-slide optical density <span class="pp">|</span> Insulin reproduced; Iba1 ambiguous <span class="pp">|</span></span>
 <span id="cb5-349"><a href="#cb5-349" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R10** <span class="pp">|</span> Adipose tissue (gWAT) <span class="pp">|</span> 703,735 adipocytes; NP left-shift ($r = 0.97$) <span class="pp">|</span> <span class="in">`type_binned_shift()`</span> AdipoQ <span class="pp">|</span> NP reproduced; MP partly reproduced <span class="pp">|</span></span>
+<span id="cb5-350"><a href="#cb5-350" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-351"><a href="#cb5-351" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-352"><a href="#cb5-352" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-353"><a href="#cb5-353" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb5-354"><a href="#cb5-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-355"><a href="#cb5-355" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb5-356"><a href="#cb5-356" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-357"><a href="#cb5-357" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb5-358"><a href="#cb5-358" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb5-359"><a href="#cb5-359" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_heatmap()`</span> <span class="pp">|</span> Clustered multi-omics expression/abundance heatmap with Z-score scaling and row/column annotations. <span class="pp">|</span> <span class="in">`scale = "row"`</span>, <span class="in">`cluster_rows = TRUE`</span>, <span class="in">`cluster_cols = TRUE`</span>, <span class="in">`color_low = "#2166AC"`</span>, <span class="in">`color_mid = "#F7F7F7"`</span>, <span class="in">`color_high = "#B2182B"`</span>, <span class="in">`annotation_col = NULL`</span>, <span class="in">`annotation_row = NULL`</span>, <span class="in">`legend_title = "Z-score"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clustered diverging heatmap with optional sample/feature annotation tracks. <span class="pp">|</span></span>
+<span id="cb5-360"><a href="#cb5-360" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_binned_shift()`</span> <span class="pp">|</span> Compares continuous size or intensity distributions across bins (<span class="in">`mode = "distribution"`</span>) or as exact difference curves relative to Control (<span class="in">`mode = "difference"`</span>). <span class="pp">|</span> <span class="in">`mode = c("distribution", "difference")`</span>, <span class="in">`ref_group = "Ctrl"`</span>, <span class="in">`line_width = 0.9`</span>, <span class="in">`point_size = 2.6`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; displays binned frequency curves or zero-anchored shift profiles (used for sizing 703,735 gWAT adipocytes across 28 mice). <span class="pp">|</span></span>
+<span id="cb5-361"><a href="#cb5-361" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Applies *Nature* / *Nature Metabolism* typography and colorblind-safe contrast rules across all reproduction figures. <span class="pp">|</span> <span class="in">`theme = "nature"`</span>, <span class="in">`base_size = 10`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb5-362"><a href="#cb5-362" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_tile()`</span> / <span class="in">`geom_point()`</span> / <span class="in">`geom_boxplot()`</span> + <span class="in">`patchwork`</span> <span class="pp">|</span> Multi-modal panels for lipidomics class/DBI matrices, snRNA-seq UMAP &amp; canonical marker dotplots, and claim-audit lollipops. <span class="pp">|</span> <span class="in">`facet_grid(band ~ ., scales = "free_y")`</span>, <span class="in">`scale_fill_gradient2(midpoint = 0)`</span>, <span class="in">`plot_layout()`</span> <span class="pp">|</span> Multi-panel <span class="in">`patchwork`</span> audit composites (Figures R1–R10) directly juxtaposing published statements against raw-data re-analysis. <span class="pp">|</span></span>
+<span id="cb5-363"><a href="#cb5-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-364"><a href="#cb5-364" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb5-365"><a href="#cb5-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-366"><a href="#cb5-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_binned_shift(mode = "distribution")`</span> with <span class="in">`type_binned_shift(mode = "difference", ref_group = "Ctrl")`</span> side-by-side to distinguish genuine distribution shifts from scaling artifacts.</span>
+<span id="cb5-367"><a href="#cb5-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every code chunk mirrors the audited raw-data workflow (ST003776 lipidomics, GSE291616 snRNA-seq, PXD072158 proteomics, Bonn Dataverse histology).</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

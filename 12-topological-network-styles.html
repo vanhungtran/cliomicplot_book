@@ -446,6 +446,11 @@ window.Quarto = {
   <li><a href="#style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network" id="toc-style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network" class="nav-link" data-scroll-target="#style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network"><span class="header-section-number">13.2.4</span> Style 9: Modular Polygon Ring Layout (<code>PolygonRrClusterG</code>, <code>type_polygon_network()</code>)</a></li>
   <li><a href="#style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite" id="toc-style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite" class="nav-link" data-scroll-target="#style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite"><span class="header-section-number">13.2.5</span> Style 10: Transkingdom &amp; Multi-Omics Bipartite Networks (<code>type_bipartite()</code>)</a></li>
   </ul></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">13.3</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">13.3.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">13.3.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/12-topological-network-styles.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -688,6 +693,62 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">13.3</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="13.3.1">
+<h3 data-number="13.3.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">13.3.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>generate_demo_cross_network()</code></td>
+<td style="text-align: left;">Generates a reproducible multi-condition microbial co-occurrence network fixture (<code>KO</code>, <code>WT</code>, <code>OE</code>) with module assignments and cross-links.</td>
+<td style="text-align: left;">None (deterministic demo generator)</td>
+<td style="text-align: left;">Named list containing <code>$nodes</code>, <code>$edges</code>, and <code>$cross_edges</code> data frames ready for <code>cliplot_cross_network_graph()</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot_cross_network_graph()</code></td>
+<td style="text-align: left;">Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets.</td>
+<td style="text-align: left;"><code>nodes</code>, <code>edges</code>, <code>cross_edges</code>, <code>level = c("node", "module")</code>, <code>layout = c("triangle", "horizontal", "vertical", "grid", "concentric")</code>, <code>preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")</code>, <code>show_hulls = TRUE</code>, <code>hull_alpha = 0.18</code>, <code>node_size_range = c(1.2, 4.2)</code>, <code>scifig = FALSE</code></td>
+<td style="text-align: left;">Returns a <code>ggplot</code> network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_polygon_network()</code></td>
+<td style="text-align: left;">Polygon-ring modular topology (<code>PolygonRr</code>) arranging each module’s taxa in a regular ring around a central hub badge.</td>
+<td style="text-align: left;"><code>adaptive_radius = TRUE</code>, <code>macro_radius = 3.8</code>, <code>base_ring_radius = 1.15</code>, <code>show_module_hulls = TRUE</code>, <code>show_module_badges = TRUE</code>, <code>inter_edge_curved = TRUE</code>, <code>label_top = 2</code>, <code>nodes = NULL</code>, <code>edges = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws circular module rings with curved inter-module edges and top-degree taxon labels.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_bipartite()</code></td>
+<td style="text-align: left;">Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe).</td>
+<td style="text-align: left;"><code>domain_a = "Bacteria"</code>, <code>domain_b = "Fungi"</code>, <code>layout = c("bipolar", "concentric", "parallel")</code>, <code>edge_color_pos = "#4DBBD5"</code>, <code>edge_color_neg = "#E64B35"</code>, <code>cor_cutoff = 0.35</code>, <code>p_cutoff = 0.05</code>, <code>label_top = 5</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders two-domain node sets connected by sign-colored positive/negative interaction edges.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="13.3.2">
+<h3 data-number="13.3.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">13.3.2</span> Working with the Output</h3>
+<ul>
+<li>Switch <code>level = "module"</code> in <code>cliplot_cross_network_graph()</code> to collapse hundreds of taxa into clean summary meta-nodes scaled by module membership count.</li>
+<li>All network functions return standard <code>ggplot</code> objects that compose directly with <code>patchwork</code> and export via <code>cli_save()</code>.</li>
+</ul>
 
 
 <!-- -->
@@ -1311,7 +1372,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Transkingdom Cross-Domain Network (Microbiota vs Metabolites)"</span></span>
 <span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>p_bip_net</span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`generate_demo_cross_network()`</span> <span class="pp">|</span> Generates a reproducible multi-condition microbial co-occurrence network fixture (<span class="in">`KO`</span>, <span class="in">`WT`</span>, <span class="in">`OE`</span>) with module assignments and cross-links. <span class="pp">|</span> None (deterministic demo generator) <span class="pp">|</span> Named list containing <span class="in">`$nodes`</span>, <span class="in">`$edges`</span>, and <span class="in">`$cross_edges`</span> data frames ready for <span class="in">`cliplot_cross_network_graph()`</span>. <span class="pp">|</span></span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_cross_network_graph()`</span> <span class="pp">|</span> Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets. <span class="pp">|</span> <span class="in">`nodes`</span>, <span class="in">`edges`</span>, <span class="in">`cross_edges`</span>, <span class="in">`level = c("node", "module")`</span>, <span class="in">`layout = c("triangle", "horizontal", "vertical", "grid", "concentric")`</span>, <span class="in">`preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")`</span>, <span class="in">`show_hulls = TRUE`</span>, <span class="in">`hull_alpha = 0.18`</span>, <span class="in">`node_size_range = c(1.2, 4.2)`</span>, <span class="in">`scifig = FALSE`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links. <span class="pp">|</span></span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_polygon_network()`</span> <span class="pp">|</span> Polygon-ring modular topology (<span class="in">`PolygonRr`</span>) arranging each module's taxa in a regular ring around a central hub badge. <span class="pp">|</span> <span class="in">`adaptive_radius = TRUE`</span>, <span class="in">`macro_radius = 3.8`</span>, <span class="in">`base_ring_radius = 1.15`</span>, <span class="in">`show_module_hulls = TRUE`</span>, <span class="in">`show_module_badges = TRUE`</span>, <span class="in">`inter_edge_curved = TRUE`</span>, <span class="in">`label_top = 2`</span>, <span class="in">`nodes = NULL`</span>, <span class="in">`edges = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws circular module rings with curved inter-module edges and top-degree taxon labels. <span class="pp">|</span></span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bipartite()`</span> <span class="pp">|</span> Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). <span class="pp">|</span> <span class="in">`domain_a = "Bacteria"`</span>, <span class="in">`domain_b = "Fungi"`</span>, <span class="in">`layout = c("bipolar", "concentric", "parallel")`</span>, <span class="in">`edge_color_pos = "#4DBBD5"`</span>, <span class="in">`edge_color_neg = "#E64B35"`</span>, <span class="in">`cor_cutoff = 0.35`</span>, <span class="in">`p_cutoff = 0.05`</span>, <span class="in">`label_top = 5`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. <span class="pp">|</span></span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Switch <span class="in">`level = "module"`</span> in <span class="in">`cliplot_cross_network_graph()`</span> to collapse hundreds of taxa into clean summary meta-nodes scaled by module membership count.</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All network functions return standard <span class="in">`ggplot`</span> objects that compose directly with <span class="in">`patchwork`</span> and export via <span class="in">`cli_save()`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/12-topological-network-styles.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
