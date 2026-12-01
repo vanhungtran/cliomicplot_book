@@ -56,6 +56,7 @@ book:
         - 22-case-study-bayesian-network-meta-analysis.qmd
         - 23-case-study-model-based-meta-analysis-placebo-kinetics.qmd
         - 24-case-study-nature-metabolism-microplastics-reproducibility.qmd
+        - 25-case-study-microbiome-alpha-diversity.qmd
 
     - references.qmd
 
