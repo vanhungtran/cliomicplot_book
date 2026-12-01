@@ -446,6 +446,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#journal-dimension-specifications-cli_journal_size" id="toc-journal-dimension-specifications-cli_journal_size" class="nav-link" data-scroll-target="#journal-dimension-specifications-cli_journal_size"><span class="header-section-number">2.3</span> Journal Dimension Specifications: <code>cli_journal_size()</code></a></li>
   <li><a href="#the-ai4scifig-quality-assurance-gate-cli_scifig_qa" id="toc-the-ai4scifig-quality-assurance-gate-cli_scifig_qa" class="nav-link" data-scroll-target="#the-ai4scifig-quality-assurance-gate-cli_scifig_qa"><span class="header-section-number">2.4</span> The AI4SciFig Quality Assurance Gate: <code>cli_scifig_qa()</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">2.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">2.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">2.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/02-journal-themes-and-scifig.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -844,10 +849,72 @@ Verdict: PASSED - All gates comply with publisher standards.</code></pre>
 </div>
 </div>
 <p>Plots configured with <code>scifig = TRUE</code> apply these constraints automatically.</p>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">2.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="2.5.1">
+<h3 data-number="2.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">2.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Sets a persistent global theme (or resets when called with no arguments).</td>
+<td style="text-align: left;"><code>theme = NULL</code> (<code>"nature"</code>, <code>"science"</code>, <code>"cell"</code>, <code>"lancet"</code>, <code>"nejm"</code>, <code>"scifig"</code>, <code>"broadsheet"</code>, <code>"dark"</code>, <code>"ecology"</code>, <code>"pathology"</code>, <code>"showcase"</code>), <code>...</code> (theme overrides), <code>register = NULL</code></td>
+<td style="text-align: left;">Sets the active <code>ggplot2</code> theme and returns the resolved <code>theme</code> object invisibly.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot(..., preset = ...)</code></td>
+<td style="text-align: left;">Applies matching journal theme framing and journal color palette in one call.</td>
+<td style="text-align: left;"><code>preset = "nature" \| "science" \| "cell" \| "lancet" \| "nejm" \| "scifig" \| "broadsheet" \| "dark"</code>, <code>theme</code>, <code>palette</code></td>
+<td style="text-align: left;"><code>ggplot</code> object styled with the journal’s spine frame, grid rules, typography, and colorway.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_volcano()</code></td>
+<td style="text-align: left;">Palette-aware differential abundance volcano plot.</td>
+<td style="text-align: left;"><code>pval_cutoff = 0.05</code>, <code>fc_cutoff = 1</code>, <code>point_size = 2.2</code>, <code>point_alpha = 0.72</code>, <code>up_color = NULL</code>, <code>down_color = NULL</code>, <code>ns_color = "#A8B0BA"</code>, <code>label_genes = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; inherits Up/Down colors from <code>preset</code>/<code>palette</code> unless overridden.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_journal_size()</code></td>
+<td style="text-align: left;">Returns exact publisher figure dimensions in millimeters and inches.</td>
+<td style="text-align: left;"><code>journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")</code>, <code>column = c("single", "one_half", "double", "full")</code></td>
+<td style="text-align: left;">Named list containing <code>$journal</code>, <code>$column</code>, <code>$width_mm</code>, <code>$height_mm</code>, <code>$width_in</code>, <code>$height_in</code>, and <code>$max_height_mm</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_scifig_qa()</code></td>
+<td style="text-align: left;">Runs automated publication compliance checks against journal submission rules.</td>
+<td style="text-align: left;"><code>plot = ggplot2::last_plot()</code>, <code>journal = ...</code>, <code>column = c("double", "single", "one_half")</code>, <code>width_mm = NULL</code>, <code>height_mm = NULL</code></td>
+<td style="text-align: left;">Printed compliance report and structured QA list checking physical width/height, font floor (<span class="math inline">\ge 5.0</span> pt), hairline floor, zero-sign suppression, and color accessibility.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="2.5.2">
+<h3 data-number="2.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">2.5.2</span> Working with the Output</h3>
+<ul>
+<li>Pass <code>size &lt;- cli_journal_size("nature", "double")</code> directly into <code>cli_save(p, "fig1.pdf", width = size$width_in, height = size$height_in)</code> or <code>ggsave()</code> to match publisher trim widths exactly.</li>
+<li>Inspect <code>cli_scifig_qa(p, journal = "nature")</code> prior to manuscript export to catch undersized text or oversized heights before layout assembly.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1520,7 +1587,26 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb12-159"><a href="#cb12-159" aria-hidden="true" tabindex="-1"></a>qa_report</span>
 <span id="cb12-160"><a href="#cb12-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb12-161"><a href="#cb12-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-162"><a href="#cb12-162" aria-hidden="true" tabindex="-1"></a>Plots configured with <span class="in">`scifig = TRUE`</span> apply these constraints automatically.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb12-162"><a href="#cb12-162" aria-hidden="true" tabindex="-1"></a>Plots configured with <span class="in">`scifig = TRUE`</span> apply these constraints automatically.</span>
+<span id="cb12-163"><a href="#cb12-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-164"><a href="#cb12-164" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb12-165"><a href="#cb12-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-166"><a href="#cb12-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb12-167"><a href="#cb12-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-168"><a href="#cb12-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb12-169"><a href="#cb12-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-170"><a href="#cb12-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb12-171"><a href="#cb12-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb12-172"><a href="#cb12-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Sets a persistent global theme (or resets when called with no arguments). <span class="pp">|</span> <span class="in">`theme = NULL`</span> (<span class="in">`"nature"`</span>, <span class="in">`"science"`</span>, <span class="in">`"cell"`</span>, <span class="in">`"lancet"`</span>, <span class="in">`"nejm"`</span>, <span class="in">`"scifig"`</span>, <span class="in">`"broadsheet"`</span>, <span class="in">`"dark"`</span>, <span class="in">`"ecology"`</span>, <span class="in">`"pathology"`</span>, <span class="in">`"showcase"`</span>), <span class="in">`...`</span> (theme overrides), <span class="in">`register = NULL`</span> <span class="pp">|</span> Sets the active <span class="in">`ggplot2`</span> theme and returns the resolved <span class="in">`theme`</span> object invisibly. <span class="pp">|</span></span>
+<span id="cb12-173"><a href="#cb12-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(..., preset = ...)`</span> <span class="pp">|</span> Applies matching journal theme framing and journal color palette in one call. <span class="pp">|</span> <span class="in">`preset = "nature" \| "science" \| "cell" \| "lancet" \| "nejm" \| "scifig" \| "broadsheet" \| "dark"`</span>, <span class="in">`theme`</span>, <span class="in">`palette`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object styled with the journal's spine frame, grid rules, typography, and colorway. <span class="pp">|</span></span>
+<span id="cb12-174"><a href="#cb12-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano()`</span> <span class="pp">|</span> Palette-aware differential abundance volcano plot. <span class="pp">|</span> <span class="in">`pval_cutoff = 0.05`</span>, <span class="in">`fc_cutoff = 1`</span>, <span class="in">`point_size = 2.2`</span>, <span class="in">`point_alpha = 0.72`</span>, <span class="in">`up_color = NULL`</span>, <span class="in">`down_color = NULL`</span>, <span class="in">`ns_color = "#A8B0BA"`</span>, <span class="in">`label_genes = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; inherits Up/Down colors from <span class="in">`preset`</span>/<span class="in">`palette`</span> unless overridden. <span class="pp">|</span></span>
+<span id="cb12-175"><a href="#cb12-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_journal_size()`</span> <span class="pp">|</span> Returns exact publisher figure dimensions in millimeters and inches. <span class="pp">|</span> <span class="in">`journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")`</span>, <span class="in">`column = c("single", "one_half", "double", "full")`</span> <span class="pp">|</span> Named list containing <span class="in">`$journal`</span>, <span class="in">`$column`</span>, <span class="in">`$width_mm`</span>, <span class="in">`$height_mm`</span>, <span class="in">`$width_in`</span>, <span class="in">`$height_in`</span>, and <span class="in">`$max_height_mm`</span>. <span class="pp">|</span></span>
+<span id="cb12-176"><a href="#cb12-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_scifig_qa()`</span> <span class="pp">|</span> Runs automated publication compliance checks against journal submission rules. <span class="pp">|</span> <span class="in">`plot = ggplot2::last_plot()`</span>, <span class="in">`journal = ...`</span>, <span class="in">`column = c("double", "single", "one_half")`</span>, <span class="in">`width_mm = NULL`</span>, <span class="in">`height_mm = NULL`</span> <span class="pp">|</span> Printed compliance report and structured QA list checking physical width/height, font floor ($\ge 5.0$ pt), hairline floor, zero-sign suppression, and color accessibility. <span class="pp">|</span></span>
+<span id="cb12-177"><a href="#cb12-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-178"><a href="#cb12-178" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb12-179"><a href="#cb12-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-180"><a href="#cb12-180" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass <span class="in">`size &lt;- cli_journal_size("nature", "double")`</span> directly into <span class="in">`cli_save(p, "fig1.pdf", width = size$width_in, height = size$height_in)`</span> or <span class="in">`ggsave()`</span> to match publisher trim widths exactly.</span>
+<span id="cb12-181"><a href="#cb12-181" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Inspect <span class="in">`cli_scifig_qa(p, journal = "nature")`</span> prior to manuscript export to catch undersized text or oversized heights before layout assembly.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/02-journal-themes-and-scifig.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

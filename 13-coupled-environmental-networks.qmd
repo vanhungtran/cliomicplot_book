@@ -165,3 +165,21 @@ p_mantel <- cliplot(
 )
 p_mantel
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cliplot_env_network()` | High-level constructor linking a central circular modular network to 1–4 peripheral triangular environmental/clinical correlation matrices. | `nodes`, `edges`, `env_cors`, `links`, `comm_data`, `preset = c("default", "nature", "clinical", "seasonal", "cell", "dark", "lancet", "minimal", ...)`, `label_type = c("auto", "stars", "coef", "coef_stars", "none")`, `show_asterisks = TRUE`, `show_values = FALSE`, `module_label_pos = c("radial", "centroid")`, `link_width_range = c(0.4, 1.4)`, `curvature = 0.14`, `scifig = FALSE` | Returns a complete `ggplot` coupled environmental network diagram with corner heatmaps, curved inter-domain links, and unified legends. |
+| `cli_env_network_data()` | Precomputes spatial coordinates for the central network, dashed boundary ring, 4 corner triangular heatmaps, and curved links for grammar-level composition. | Same styling and geometry arguments as `cliplot_env_network()` (`circle_radius = 2.8`, `compact = TRUE`, `preset = "default"`) | S3 `cli_env_network_data` object holding structured coordinate tables consumed by `geom_env_*()` layers. |
+| `geom_env_boundary()`, `geom_env_central_network()`, `geom_env_corner_heatmaps()`, `geom_env_links()` | Modular `ggplot2` grammar layers allowing custom stacking, styling, or annotation between components. | Layer-specific visual parameters (`circle_radius`, `hull_alpha`, `diag_point_size`, `link_alpha`, `link_colors`, `module_colors`) | Individual `ggplot2` layer lists composable with `ggplot() + ... + coord_env_network() + theme_env_network()`. |
+| `coord_env_network()` / `theme_env_network()` | Fixed aspect-ratio coordinate system and clean canvas theme for coupled environmental networks. | `xlim = c(-7.4, 7.4)`, `ylim = c(-7.4, 7.4)`; `preset = "default"`, `legend_position = "top"`, `show_module_legend = TRUE` | `ggplot2` coordinate and theme objects preventing circular distortion. |
+| `type_mantel_triangle()` | Lower-triangular environmental correlation heatmap with curved Mantel links from community matrices. | `env_cor`, `env_data`, `comm_data`, `mantel_res`, `cor_method = c("spearman", "pearson", "kendall")`, `dist_comm = "bray"`, `p_cutoff = 0.05`, `r_cutoff = 0`, `tile_palette = "RdBu"`, `curve_curvature = 0.25` | `cliplot_type` object; draws a triangular correlation heatmap coupled with Mantel $r$ width-scaled curved links. |
+
+### Working with the Output
+
+- Use `cliplot_env_network()` for one-line generation, or switch to `cli_env_network_data()` + `geom_env_*()` whenever you need custom annotations or extra `ggplot2` layers sandwiched between the central ring and corner heatmaps.

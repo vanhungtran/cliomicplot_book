@@ -333,3 +333,20 @@ All 37 figure files and underlying R scripts are available in the `cliomicplot` 
 - `generate_figure6_figures.R`: Figures 6c, 6d, 6g, 6h, 6i, 6j, 6m, 6n, 6o, and Figure 6 Complete Composite.
 - `generate_figure8_figures.R`: Figure 8e (Skin AD & 10-tissue chronic disease atlas).
 - `generate_supp_figures.R`: Supplementary Figures S2c, S3c, S12c.
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_boxplot()` | Tissue- and subset-stratified immune abundance and cytokine expression boxplots with statistical comparisons. | `style = "default" \| "pathology"`, `add_jitter`, `notch`, `stat.test` (passed to `cliplot()`), `palette = "nature"` | `cliplot_type` object; renders group IQRs, raw cell/donor points, and rank-sum significance brackets. |
+| `type_slope()` | Paired matched-tissue comparisons (e.g., paired lesional vs non-lesional or pre- vs post-biologic donor biopsies). | `pair`, `color_by`, `linewidth = 0.65`, `point_size = 2.6`, `reference_line = NULL` | `cliplot_type` object; connects within-donor paired measurements across conditions. |
+| `type_trajectory()` | Longitudinal immune-cell or biomarker kinetics across treatment visits. | `show_mean = TRUE`, `show_ci = TRUE`, `errorbar = "se" \| "ci"`, `stat.test`, `severity_bands = NULL` | `cliplot_type` object; plots group trajectories with uncertainty ribbons and optional visit-wise hypothesis tests. |
+| `clitheme()` | Enforces *Nature Communications* typography and open-frame axes across all panels. | `theme = "nature"` | Active `ggplot2` theme object. |
+
+### Working with the Output
+
+- Use `cli_journal_size("natcomms", "double")` (`180 mm` width) and `cli_save(..., journal = "natcomms", column = "double", dpi = 300)` when exporting multi-panel immunology figures.

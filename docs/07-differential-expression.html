@@ -442,6 +442,11 @@ window.Quarto = {
   <li><a href="#contrast-2-psoriasis-vs.-control-skin-gse121212" id="toc-contrast-2-psoriasis-vs.-control-skin-gse121212" class="nav-link" data-scroll-target="#contrast-2-psoriasis-vs.-control-skin-gse121212"><span class="header-section-number">8.3</span> Contrast 2: Psoriasis vs.&nbsp;Control Skin (GSE121212)</a></li>
   <li><a href="#contrast-3-head-to-head-divergence-ad-vs.-psoriasis" id="toc-contrast-3-head-to-head-divergence-ad-vs.-psoriasis" class="nav-link" data-scroll-target="#contrast-3-head-to-head-divergence-ad-vs.-psoriasis"><span class="header-section-number">8.4</span> Contrast 3: Head-to-Head Divergence (AD vs.&nbsp;Psoriasis)</a></li>
   <li><a href="#multi-contrast-4-panel-grid" id="toc-multi-contrast-4-panel-grid" class="nav-link" data-scroll-target="#multi-contrast-4-panel-grid"><span class="header-section-number">8.5</span> Multi-Contrast 4-Panel Grid</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.6</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">8.6.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">8.6.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/07-differential-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -648,10 +653,54 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.6</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">8.6.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot(-log10(padj) ~ log2FC, ...)</code></td>
+<td style="text-align: left;">Two-sided formula mapping statistical significance (<span class="math inline">-\log_{10} P</span>) on y against effect size (<span class="math inline">\log_2\text{FC}</span>) on x.</td>
+<td style="text-align: left;"><code>data</code>, <code>type = type_volcano(...)</code>, <code>preset</code> / <code>theme</code> / <code>palette</code>, <code>title</code>, <code>subtitle</code>, <code>xlab</code>, <code>ylab</code></td>
+<td style="text-align: left;">Returns a <code>ggplot</code> volcano plot object ready for <code>patchwork</code> multi-contrast grids.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_volcano()</code></td>
+<td style="text-align: left;">Differential expression volcano plot with shaded significance quadrants and repelled gene labels.</td>
+<td style="text-align: left;"><code>pval_cutoff = 0.05</code>, <code>fc_cutoff = 1</code>, <code>point_size = 2.2</code>, <code>point_alpha = 0.72</code>, <code>label_genes = NULL</code> (<code>"significant"</code> or character vector of gene names), <code>max_overlaps = 25</code>, <code>up_color = NULL</code>, <code>down_color = NULL</code>, <code>ns_color = "#A8B0BA"</code>, <code>cutoff_region_alpha = 0.045</code>, <code>show_threshold_labels = TRUE</code>, <code>force = 2</code>, <code>seed = 42</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; classifies features into <code>Up</code>, <code>Down</code>, and <code>NS</code>, draws dashed cutoffs and shaded upper corners, and places non-overlapping <code>ggrepel</code> labels.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">8.6.2</span> Working with the Output</h3>
+<ul>
+<li>Pass a curated character vector to <code>label_genes = c("CCL18", "LCE3A", "S100A7")</code> to highlight verified biomarkers without crowding the plot; row names of <code>data</code> must contain the matching gene symbols.</li>
+<li>Leave <code>up_color = NULL</code> and <code>down_color = NULL</code> to inherit the active journal palette automatically when switching <code>preset</code> (<code>"nature"</code>, <code>"science"</code>, <code>"cell"</code>, <code>"lancet"</code>).</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1313,7 +1362,23 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>((p_a <span class="sc">|</span> p_b) <span class="sc">/</span> (p_c <span class="sc">|</span> p_d)) <span class="sc">+</span></span>
 <span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>) <span class="sc">+</span></span>
 <span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>)</span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(-log10(padj) ~ log2FC, ...)`</span> <span class="pp">|</span> Two-sided formula mapping statistical significance ($-\log_{10} P$) on y against effect size ($\log_2\text{FC}$) on x. <span class="pp">|</span> <span class="in">`data`</span>, <span class="in">`type = type_volcano(...)`</span>, <span class="in">`preset`</span> / <span class="in">`theme`</span> / <span class="in">`palette`</span>, <span class="in">`title`</span>, <span class="in">`subtitle`</span>, <span class="in">`xlab`</span>, <span class="in">`ylab`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> volcano plot object ready for <span class="in">`patchwork`</span> multi-contrast grids. <span class="pp">|</span></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano()`</span> <span class="pp">|</span> Differential expression volcano plot with shaded significance quadrants and repelled gene labels. <span class="pp">|</span> <span class="in">`pval_cutoff = 0.05`</span>, <span class="in">`fc_cutoff = 1`</span>, <span class="in">`point_size = 2.2`</span>, <span class="in">`point_alpha = 0.72`</span>, <span class="in">`label_genes = NULL`</span> (<span class="in">`"significant"`</span> or character vector of gene names), <span class="in">`max_overlaps = 25`</span>, <span class="in">`up_color = NULL`</span>, <span class="in">`down_color = NULL`</span>, <span class="in">`ns_color = "#A8B0BA"`</span>, <span class="in">`cutoff_region_alpha = 0.045`</span>, <span class="in">`show_threshold_labels = TRUE`</span>, <span class="in">`force = 2`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; classifies features into <span class="in">`Up`</span>, <span class="in">`Down`</span>, and <span class="in">`NS`</span>, draws dashed cutoffs and shaded upper corners, and places non-overlapping <span class="in">`ggrepel`</span> labels. <span class="pp">|</span></span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass a curated character vector to <span class="in">`label_genes = c("CCL18", "LCE3A", "S100A7")`</span> to highlight verified biomarkers without crowding the plot; row names of <span class="in">`data`</span> must contain the matching gene symbols.</span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Leave <span class="in">`up_color = NULL`</span> and <span class="in">`down_color = NULL`</span> to inherit the active journal palette automatically when switching <span class="in">`preset`</span> (<span class="in">`"nature"`</span>, <span class="in">`"science"`</span>, <span class="in">`"cell"`</span>, <span class="in">`"lancet"`</span>).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/07-differential-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

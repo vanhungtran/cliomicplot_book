@@ -272,3 +272,19 @@ p_donor
 | `deconv_blood_vs_skin.png` | How compatible are skin references with blood? | Two stacked vertical panels with percentage labels (`prop > 0.02`) | Viridis cell types, red/green Unknown vs. Explained |
 | `deconv_proportions_stack.png` | How consistent are predictions across donors? | Sample-by-sample 100% stacked bars faceted by signature | 90° angled x-axis text, `clitheme("nature")` |
 | `deconv_unknown.png` | What fraction of bulk blood is left unassigned? | Grey bar chart of sample-by-sample Unknown proportions | Grey `#999999` fill, sample-level resolution |
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_identifiability()` | Dual-encoding diagnostic chart pairing signature marker counts (bars) with collinearity / VIF indicators and identifiability status flags across cell types. | `collinearity = NULL`, `status = NULL`, `flag = NULL`, `max_marker_scale = NULL`, `bar_width = 0.62`, `point_size = 2.8`, `status_colors = c(predicted = "#2E8B57", zeroed = "#C0C0C0")`, `flag_colors = c(identifiable = "#2166AC", collinear = "#B2182B", "few markers" = "#F4A582", "few markers + collinear" = "#7B3294")` | `cliplot_type` object; renders cell-type marker support bars alongside collinearity indicators so unidentifiable or zeroed populations are flagged prior to downstream DE/abundance claims. |
+| `clitheme()` | Sets consistent journal typography (`"nature"`, `"scifig"`) across deconvolution audit panels. | `theme` | Active `ggplot2` theme object. |
+
+### Working with the Output
+
+- Inspect which cell types fall under `status == "zeroed"` or `flag %in% c("collinear", "few markers + collinear")` before interpreting bulk deconvolution proportions across diseases.
+- Export paired identifiability and concordance panels at `double` column width with `cli_save(..., journal = "nature", column = "double")`.

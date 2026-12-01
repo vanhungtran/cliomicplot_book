@@ -183,3 +183,19 @@ p_pair_step4 <- p_pair_step3 +
 p_pair_step4
 ```
 
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_forest()` | Multivariable Cox hazard ratio, odds ratio, or meta-analysis subgroup forest plot. | `estimate = NULL`, `ci_low = NULL`, `ci_high = NULL`, `variable = NULL`, `ref_line = TRUE`, `ref_val = 1`, `log_scale = TRUE`, `sort = TRUE`, `stripe = TRUE`, `show_values = FALSE`, `diamond = FALSE`, `point_size = 3`, `sig_color = "#E64B35"`, `ns_color = "#3C5488"` | `cliplot_type` object; renders a `ggplot` with point estimates, horizontal 95% CI bars, null reference line, alternating row shading (`stripe = TRUE`), optional summary diamond, and aligned estimate text (`show_values = TRUE`). |
+| `type_slope()` | Paired pre- vs post-treatment trajectory slopegraph connecting matched subjects. | `pair = NULL`, `color_by = NULL`, `linewidth = 0.65`, `point_size = 2.6`, `line_alpha = 0.65`, `point_alpha = 0.9`, `reorder_x = TRUE`, `reference_line = NULL` | `cliplot_type` object; draws paired subject segments across two time points or conditions, colored by direction or subgroup. |
+| `clitheme()` | Applies clinical editorial themes (`"lancet"`, `"nejm"`, `"nature"`). | `theme` | Active `ggplot2` theme object. |
+
+### Working with the Output
+
+- For additive effect measures (mean differences, $eta$ coefficients), set `log_scale = FALSE` and `ref_val = 0`; for ratio measures (HR, OR, RR), keep the defaults `log_scale = TRUE` and `ref_val = 1`.
+- Set `show_values = TRUE` to print exact `Estimate (CI_low–CI_high)` strings in a right-aligned column alongside the forest plot.

@@ -449,6 +449,11 @@ window.Quarto = {
   <li><a href="#preset-examples" id="toc-preset-examples" class="nav-link" data-scroll-target="#preset-examples"><span class="header-section-number">14.4.1</span> Preset Examples</a></li>
   </ul></li>
   <li><a href="#triangular-correlation-heatmap-with-curved-mantel-links-type-mantel_triangle" id="toc-triangular-correlation-heatmap-with-curved-mantel-links-type-mantel_triangle" class="nav-link" data-scroll-target="#triangular-correlation-heatmap-with-curved-mantel-links-type-mantel_triangle"><span class="header-section-number">14.5</span> Triangular Correlation Heatmap with Curved Mantel Links: <code>type = "mantel_triangle"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">14.6</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">14.6.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">14.6.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/13-coupled-environmental-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -757,10 +762,71 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">14.6</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="14.6.1">
+<h3 data-number="14.6.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">14.6.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot_env_network()</code></td>
+<td style="text-align: left;">High-level constructor linking a central circular modular network to 1–4 peripheral triangular environmental/clinical correlation matrices.</td>
+<td style="text-align: left;"><code>nodes</code>, <code>edges</code>, <code>env_cors</code>, <code>links</code>, <code>comm_data</code>, <code>preset = c("default", "nature", "clinical", "seasonal", "cell", "dark", "lancet", "minimal", ...)</code>, <code>label_type = c("auto", "stars", "coef", "coef_stars", "none")</code>, <code>show_asterisks = TRUE</code>, <code>show_values = FALSE</code>, <code>module_label_pos = c("radial", "centroid")</code>, <code>link_width_range = c(0.4, 1.4)</code>, <code>curvature = 0.14</code>, <code>scifig = FALSE</code></td>
+<td style="text-align: left;">Returns a complete <code>ggplot</code> coupled environmental network diagram with corner heatmaps, curved inter-domain links, and unified legends.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_env_network_data()</code></td>
+<td style="text-align: left;">Precomputes spatial coordinates for the central network, dashed boundary ring, 4 corner triangular heatmaps, and curved links for grammar-level composition.</td>
+<td style="text-align: left;">Same styling and geometry arguments as <code>cliplot_env_network()</code> (<code>circle_radius = 2.8</code>, <code>compact = TRUE</code>, <code>preset = "default"</code>)</td>
+<td style="text-align: left;">S3 <code>cli_env_network_data</code> object holding structured coordinate tables consumed by <code>geom_env_*()</code> layers.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>geom_env_boundary()</code>, <code>geom_env_central_network()</code>, <code>geom_env_corner_heatmaps()</code>, <code>geom_env_links()</code></td>
+<td style="text-align: left;">Modular <code>ggplot2</code> grammar layers allowing custom stacking, styling, or annotation between components.</td>
+<td style="text-align: left;">Layer-specific visual parameters (<code>circle_radius</code>, <code>hull_alpha</code>, <code>diag_point_size</code>, <code>link_alpha</code>, <code>link_colors</code>, <code>module_colors</code>)</td>
+<td style="text-align: left;">Individual <code>ggplot2</code> layer lists composable with <code>ggplot() + ... + coord_env_network() + theme_env_network()</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>coord_env_network()</code> / <code>theme_env_network()</code></td>
+<td style="text-align: left;">Fixed aspect-ratio coordinate system and clean canvas theme for coupled environmental networks.</td>
+<td style="text-align: left;"><code>xlim = c(-7.4, 7.4)</code>, <code>ylim = c(-7.4, 7.4)</code>; <code>preset = "default"</code>, <code>legend_position = "top"</code>, <code>show_module_legend = TRUE</code></td>
+<td style="text-align: left;"><code>ggplot2</code> coordinate and theme objects preventing circular distortion.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_mantel_triangle()</code></td>
+<td style="text-align: left;">Lower-triangular environmental correlation heatmap with curved Mantel links from community matrices.</td>
+<td style="text-align: left;"><code>env_cor</code>, <code>env_data</code>, <code>comm_data</code>, <code>mantel_res</code>, <code>cor_method = c("spearman", "pearson", "kendall")</code>, <code>dist_comm = "bray"</code>, <code>p_cutoff = 0.05</code>, <code>r_cutoff = 0</code>, <code>tile_palette = "RdBu"</code>, <code>curve_curvature = 0.25</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws a triangular correlation heatmap coupled with Mantel <span class="math inline">r</span> width-scaled curved links.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="14.6.2">
+<h3 data-number="14.6.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">14.6.2</span> Working with the Output</h3>
+<ul>
+<li>Use <code>cliplot_env_network()</code> for one-line generation, or switch to <code>cli_env_network_data()</code> + <code>geom_env_*()</code> whenever you need custom annotations or extra <code>ggplot2</code> layers sandwiched between the central ring and corner heatmaps.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1438,7 +1504,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Environmental Factors Coupled with Microbial Phyla (Mantel Correlation)"</span></span>
 <span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a>p_mantel</span>
-<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-170"><a href="#cb8-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-171"><a href="#cb8-171" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_env_network()`</span> <span class="pp">|</span> High-level constructor linking a central circular modular network to 1–4 peripheral triangular environmental/clinical correlation matrices. <span class="pp">|</span> <span class="in">`nodes`</span>, <span class="in">`edges`</span>, <span class="in">`env_cors`</span>, <span class="in">`links`</span>, <span class="in">`comm_data`</span>, <span class="in">`preset = c("default", "nature", "clinical", "seasonal", "cell", "dark", "lancet", "minimal", ...)`</span>, <span class="in">`label_type = c("auto", "stars", "coef", "coef_stars", "none")`</span>, <span class="in">`show_asterisks = TRUE`</span>, <span class="in">`show_values = FALSE`</span>, <span class="in">`module_label_pos = c("radial", "centroid")`</span>, <span class="in">`link_width_range = c(0.4, 1.4)`</span>, <span class="in">`curvature = 0.14`</span>, <span class="in">`scifig = FALSE`</span> <span class="pp">|</span> Returns a complete <span class="in">`ggplot`</span> coupled environmental network diagram with corner heatmaps, curved inter-domain links, and unified legends. <span class="pp">|</span></span>
+<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_env_network_data()`</span> <span class="pp">|</span> Precomputes spatial coordinates for the central network, dashed boundary ring, 4 corner triangular heatmaps, and curved links for grammar-level composition. <span class="pp">|</span> Same styling and geometry arguments as <span class="in">`cliplot_env_network()`</span> (<span class="in">`circle_radius = 2.8`</span>, <span class="in">`compact = TRUE`</span>, <span class="in">`preset = "default"`</span>) <span class="pp">|</span> S3 <span class="in">`cli_env_network_data`</span> object holding structured coordinate tables consumed by <span class="in">`geom_env_*()`</span> layers. <span class="pp">|</span></span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`geom_env_boundary()`</span>, <span class="in">`geom_env_central_network()`</span>, <span class="in">`geom_env_corner_heatmaps()`</span>, <span class="in">`geom_env_links()`</span> <span class="pp">|</span> Modular <span class="in">`ggplot2`</span> grammar layers allowing custom stacking, styling, or annotation between components. <span class="pp">|</span> Layer-specific visual parameters (<span class="in">`circle_radius`</span>, <span class="in">`hull_alpha`</span>, <span class="in">`diag_point_size`</span>, <span class="in">`link_alpha`</span>, <span class="in">`link_colors`</span>, <span class="in">`module_colors`</span>) <span class="pp">|</span> Individual <span class="in">`ggplot2`</span> layer lists composable with <span class="in">`ggplot() + ... + coord_env_network() + theme_env_network()`</span>. <span class="pp">|</span></span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`coord_env_network()`</span> / <span class="in">`theme_env_network()`</span> <span class="pp">|</span> Fixed aspect-ratio coordinate system and clean canvas theme for coupled environmental networks. <span class="pp">|</span> <span class="in">`xlim = c(-7.4, 7.4)`</span>, <span class="in">`ylim = c(-7.4, 7.4)`</span>; <span class="in">`preset = "default"`</span>, <span class="in">`legend_position = "top"`</span>, <span class="in">`show_module_legend = TRUE`</span> <span class="pp">|</span> <span class="in">`ggplot2`</span> coordinate and theme objects preventing circular distortion. <span class="pp">|</span></span>
+<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mantel_triangle()`</span> <span class="pp">|</span> Lower-triangular environmental correlation heatmap with curved Mantel links from community matrices. <span class="pp">|</span> <span class="in">`env_cor`</span>, <span class="in">`env_data`</span>, <span class="in">`comm_data`</span>, <span class="in">`mantel_res`</span>, <span class="in">`cor_method = c("spearman", "pearson", "kendall")`</span>, <span class="in">`dist_comm = "bray"`</span>, <span class="in">`p_cutoff = 0.05`</span>, <span class="in">`r_cutoff = 0`</span>, <span class="in">`tile_palette = "RdBu"`</span>, <span class="in">`curve_curvature = 0.25`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws a triangular correlation heatmap coupled with Mantel $r$ width-scaled curved links. <span class="pp">|</span></span>
+<span id="cb8-182"><a href="#cb8-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`cliplot_env_network()`</span> for one-line generation, or switch to <span class="in">`cli_env_network_data()`</span> + <span class="in">`geom_env_*()`</span> whenever you need custom annotations or extra <span class="in">`ggplot2`</span> layers sandwiched between the central ring and corner heatmaps.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/13-coupled-environmental-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

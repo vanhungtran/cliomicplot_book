@@ -693,3 +693,25 @@ p_rank <- cliplot(
 )
 p_rank
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cli_calc_ora()` | Hypergeometric over-representation analysis (ORA) directly from a candidate biomarker vector and pathway gene-set list. | `de_genes`, `pathways`, `background = NULL`, `min_size = 3`, `max_size = 1000`, `p_adjust = "BH"` | Data frame with `pathway`, `overlap`, `size`, `gene_ratio`, `fold_enrichment`, `pval`, `padj`, and `genes`. |
+| `cli_calc_gsea_running()` | Computes the exact weighted Kolmogorov-Smirnov running enrichment score walk (Subramanian et al. 2005). | `stats` (named numeric vector sorted descending), `gene_set` (character vector), `p = 1` (weighting exponent) | List containing `$curve` (running ES positions), `$hits` (barcode indices), `$es`, `$peak_idx`, and `$stats_df` for `type_gsea_running()`. |
+| `type_gsea()` | Preranked GSEA / ORA pathway dot plot mapping NES or enrichment ratio to x, pathway to y, size to count/ratio, and color to NES or FDR. | `top_term = 20`, `term_col = NULL`, `nes_col = NULL`, `fdr_col = NULL`, `dot_size_range = c(2, 7)`, `nes_colors = c("#2166AC", "#F7F7F7", "#B2182B")`, `show_fdr_legend = TRUE`, `point_alpha = 0.9` | `cliplot_type` object; renders a ranked pathway enrichment dot plot with diverging NES or significance colorbar. |
+| `type_gsea_running()` | Three-tier classic GSEA enrichment walk (running ES curve, hit barcode rug, and ranked metric bar). | `line_col = "#1B7837"`, `line_width = 1.1`, `barcode_col = "#182033"`, `show_metric = TRUE`, `peak_color = "#D73027"`, `pathway_name = NULL`, `nes = NULL`, `fdr = NULL`, `heights = c(3, 0.7, 1.3)` | `patchwork` 3-tier stacked composite showing peak ES location, gene-set hit positions, and ranking metric gradient. |
+| `type_lollipop()` | Directional diverging lollipop plot for pathway NES or fold-enrichment comparisons. | `point_size = 4`, `stem_width = 0.8`, `stem_color = "grey60"`, `point_color = NULL` | `cliplot_type` object; draws baseline-anchored stems and terminal dots sorted by score. |
+| `type_bubble_heatmap()` (`type_bubble_diamond`, `type_bubble_circle`, `type_bubble_square`, `type_bubble_diverging`) | Multi-condition pathway or omics matrix encoding two continuous variables via glyph size and fill color. | `shape = c("diamond", "circle", "square", "triangle_up", "triangle_down")`, `palette_type = c("sequential", "diverging")`, `midpoint = 0`, `min_size = 1`, `max_size = 9`, `grid_style = c("banded", "grid", "minimal", "none")`, `label_metric = c("value", "signif", "none")`, `label_threshold = 1.5`, `transpose = FALSE` | `cliplot_type` object; renders a publication matrix with banded/grid backgrounds, optional significance stars, and dual legends for size and color. |
+| `type_rankabundance()` | Dynamic-range rank-abundance scatter curve with marginal distribution panels. | `log_scale = "10"`, `point_color = "#4DBBD5"`, `marginal_type = c("density", "histogram", "boxplot", "violin", "densigram", "none")`, `label_genes = NULL`, `label_color = "#E64B35"` | `cliplot_type` object; plots log-scaled abundance vs feature rank with labeled landmark proteins/taxa. |
+| `fgsea::fgsea()` / `clusterProfiler::enrichGO()` / `compareCluster()` | External statistical engines paired with `cliomicplot` for preranked GSEA and bare biomarker list GO enrichment (BP, CC, MF). | `pathways`, `stats` (`fgsea`); `gene`, `OrgDb = org.Hs.eg.db`, `keyType = "SYMBOL"`, `ont = "BP" \| "CC" \| "MF"`, `pAdjustMethod = "BH"` (`clusterProfiler`) | Returns `data.table` (`fgsea`) or `enrichResult` / `compareClusterResult` S4 object convertible via `as.data.frame()` for direct input to `cliplot()`. |
+
+### Working with the Output
+
+- Extract `as.data.frame(ego)` from `clusterProfiler::enrichGO()` or `as.data.frame(ck)` from `compareCluster()`, convert string `GeneRatio` (`"5/20"`) to numeric, and pass straight into `cliplot(..., type = type_gsea())` or `type_bubble_heatmap()`.
+- For custom non-human or MetaCyc/metabolomics pathway libraries where `org.Hs.eg.db` does not apply, run `cli_calc_ora(biomarker_list, custom_pathways)` directly in base R with zero external Bioconductor dependencies.

@@ -160,3 +160,20 @@ p_composite <- (p_km | p_forest) / (p_wf | p_swim) +
 
 p_composite
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_km()` | Kaplan-Meier overall survival (OS) or progression-free survival (PFS) curves stratified by biomarker or treatment arm. | `risk_table = TRUE`, `pval = TRUE`, `conf_int = TRUE`, `median_line = FALSE`, `milestones = NULL`, `engine = "native"` | `ggplot` / `patchwork` survival curve with 95% CI bands, log-rank *P*-value, and aligned at-risk counts. |
+| `type_forest()` | Multivariable Cox proportional hazards regression summary across clinical and biomarker covariates. | `ref_val = 1`, `log_scale = TRUE`, `stripe = TRUE`, `show_values = TRUE`, `diamond = FALSE`, `sig_color = "#E64B35"` | `cliplot_type` object; renders hazard ratios and 95% CIs on a log axis with a vertical null line at HR = 1. |
+| `type_waterfall()` | RECIST 1.1 best percentage change in target lesions from baseline. | `response_thresholds = c(PD = 20, PR = -30, CR = -100)`, `bar_width = 0.7`, `show_labels = FALSE` | `cliplot_type` object; renders ordered tumor-shrinkage bars with PR/PD dashed thresholds. |
+| `type_swimmer()` | Longitudinal response timelines marking onset of response, adverse events, progression, and ongoing therapy. | `bar_fill`, `event_times`, `ongoing`, `show_duration = FALSE`, `sort_by = "time_end"`, `bar_palette = "jama"` | `cliplot_type` object; draws horizontal patient lanes with shaped event markers and continuation arrows. |
+
+### Working with the Output
+
+- Keep `clitheme("nejm")` or `clitheme("nature")` active before building all four panels so font sizes, stroke widths, and axis styles stay identical across the composite oncology trial dashboard.

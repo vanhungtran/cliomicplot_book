@@ -440,6 +440,11 @@ window.Quarto = {
   <li><a href="#clinical-severity-stratification-by-host-genetics" id="toc-clinical-severity-stratification-by-host-genetics" class="nav-link active" data-scroll-target="#clinical-severity-stratification-by-host-genetics"><span class="header-section-number">11.1</span> Clinical Severity Stratification by Host Genetics</a></li>
   <li><a href="#differential-abundance-bubble-matrices-type-bubble_matrix" id="toc-differential-abundance-bubble-matrices-type-bubble_matrix" class="nav-link" data-scroll-target="#differential-abundance-bubble-matrices-type-bubble_matrix"><span class="header-section-number">11.2</span> Differential Abundance Bubble Matrices: <code>type = "bubble_matrix"</code></a></li>
   <li><a href="#mother-infant-dyad-strain-transmission-heatmap-type-sharing_heatmap" id="toc-mother-infant-dyad-strain-transmission-heatmap-type-sharing_heatmap" class="nav-link" data-scroll-target="#mother-infant-dyad-strain-transmission-heatmap-type-sharing_heatmap"><span class="header-section-number">11.3</span> Mother-Infant Dyad Strain Transmission Heatmap: <code>type = "sharing_heatmap"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">11.4</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">11.4.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">11.4.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/10-microbiome-and-dyad-sharing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -598,10 +603,60 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">11.4</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="11.4.1">
+<h3 data-number="11.4.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">11.4.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot(..., type = "boxplot", stat.test = "kruskal.test")</code></td>
+<td style="text-align: left;">Stratified clinical severity boxplot with overlaid jitter and rank-sum omnibus test.</td>
+<td style="text-align: left;"><code>by</code>, <code>palette = "nature"</code>, <code>legend = "none"</code>, <code>stat.test = "kruskal.test"</code></td>
+<td style="text-align: left;"><code>ggplot</code> object showing subgroup medians, IQRs, raw observations, and Kruskal-Wallis <em>P</em>-value.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_bubble_matrix()</code></td>
+<td style="text-align: left;">Microbial differential abundance matrix encoding <span class="math inline">-\log_{10}(q)</span> by bubble size and signed <span class="math inline">\log_2\text{FC}</span> by fill color.</td>
+<td style="text-align: left;"><code>size_col = NULL</code>, <code>fill_col = NULL</code>, <code>min_size = 1.5</code>, <code>max_size = 6.5</code>, <code>midpoint = 0</code>, <code>palette = "nature"</code>, <code>limits = c(-2, 2)</code>, <code>border_color = "grey30"</code>, <code>reorder_by = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a clean grid of bordered bubbles with dual size (<span class="math inline">-\log_{10} q</span>) and diverging <span class="math inline">\log_2\text{FC}</span> legends.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_sharing_heatmap()</code></td>
+<td style="text-align: left;">Binary mother-infant dyad strain transmission or strain-sharing presence/absence tile matrix.</td>
+<td style="text-align: left;"><code>status_col = NULL</code>, <code>shared_label = "Shared"</code>, <code>shared_color = "#E64B35"</code>, <code>unshared_color = "#F0F3F8"</code>, <code>na_color = "white"</code>, <code>border_color = "#DCE2EC"</code>, <code>legend_title = "Dyad Status"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders crisp two-tone binary sharing tiles across taxa and dyads.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="11.4.2">
+<h3 data-number="11.4.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">11.4.2</span> Working with the Output</h3>
+<ul>
+<li>In <code>type_bubble_matrix()</code>, supply raw FDR <span class="math inline">q</span>-values in <code>size_col</code> (the function transforms them to <span class="math inline">-\log_{10} q</span> internally) and clamp extreme fold changes via <code>limits = c(-3, 3)</code>.</li>
+<li>In <code>type_sharing_heatmap()</code>, match <code>shared_label</code> exactly to the positive string level in <code>status_col</code> (e.g., <code>"Shared (Transmitted)"</code>).</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1221,7 +1276,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"Mother-Infant Bacterial Strain Transmission at 12 Months"</span></span>
 <span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>p_share</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(..., type = "boxplot", stat.test = "kruskal.test")`</span> <span class="pp">|</span> Stratified clinical severity boxplot with overlaid jitter and rank-sum omnibus test. <span class="pp">|</span> <span class="in">`by`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`legend = "none"`</span>, <span class="in">`stat.test = "kruskal.test"`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object showing subgroup medians, IQRs, raw observations, and Kruskal-Wallis *P*-value. <span class="pp">|</span></span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bubble_matrix()`</span> <span class="pp">|</span> Microbial differential abundance matrix encoding $-\log_{10}(q)$ by bubble size and signed $\log_2\text{FC}$ by fill color. <span class="pp">|</span> <span class="in">`size_col = NULL`</span>, <span class="in">`fill_col = NULL`</span>, <span class="in">`min_size = 1.5`</span>, <span class="in">`max_size = 6.5`</span>, <span class="in">`midpoint = 0`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`limits = c(-2, 2)`</span>, <span class="in">`border_color = "grey30"`</span>, <span class="in">`reorder_by = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clean grid of bordered bubbles with dual size ($-\log_{10} q$) and diverging $\log_2\text{FC}$ legends. <span class="pp">|</span></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_sharing_heatmap()`</span> <span class="pp">|</span> Binary mother-infant dyad strain transmission or strain-sharing presence/absence tile matrix. <span class="pp">|</span> <span class="in">`status_col = NULL`</span>, <span class="in">`shared_label = "Shared"`</span>, <span class="in">`shared_color = "#E64B35"`</span>, <span class="in">`unshared_color = "#F0F3F8"`</span>, <span class="in">`na_color = "white"`</span>, <span class="in">`border_color = "#DCE2EC"`</span>, <span class="in">`legend_title = "Dyad Status"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders crisp two-tone binary sharing tiles across taxa and dyads. <span class="pp">|</span></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_bubble_matrix()`</span>, supply raw FDR $q$-values in <span class="in">`size_col`</span> (the function transforms them to $-\log_{10} q$ internally) and clamp extreme fold changes via <span class="in">`limits = c(-3, 3)`</span>.</span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_sharing_heatmap()`</span>, match <span class="in">`shared_label`</span> exactly to the positive string level in <span class="in">`status_col`</span> (e.g., <span class="in">`"Shared (Transmitted)"`</span>).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/10-microbiome-and-dyad-sharing.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

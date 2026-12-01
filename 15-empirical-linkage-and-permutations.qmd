@@ -74,3 +74,21 @@ mantel_out <- cli_mantel(
 )
 knitr::kable(mantel_out, digits = 3, caption = "Mantel Matrix Correlations")
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cli_calc_env_links()` | Computes empirical module-eigengene (or mean) correlations against environmental/clinical matrices with BH-FDR filtering. | `comm_data`, `env_data`, `modules = NULL`, `method = c("spearman", "pearson")`, `fdr_cutoff = 0.05`, `top_n = 5`, `min_abs_r = 0.2`, `module_summary = c("eigengene", "mean")` | Data frame of significant module-to-variable edges (`module`, `env`, `r`, `p_val`, `fdr`, `sign`) directly compatible with `cliplot_env_network(links = ...)`. |
+| `cli_mantel()` | Permutation-based Mantel (and partial Mantel) dissimilarity correlation test between community and environmental matrices. | `comm_data`, `env_data`, `dist_comm = c("bray", "jaccard", "euclidean", "manhattan")`, `dist_env = c("euclidean", "manhattan")`, `method = c("pearson", "spearman")`, `n_perm = 999`, `partial_data = NULL`, `by_variable = TRUE`, `seed = 42` | Data frame (when `by_variable = TRUE`) or list reporting Mantel $r$, permutation *P*-value, and FDR-adjusted *q*-value per environmental factor. |
+| `cli_network_permutation()` | Label-shuffling permutation test assessing whether global network rewiring (edge count, density, modularity, positive-edge ratio) differs between two groups. | `comm_data`, `group`, `ref_group = NULL`, `test_group = NULL`, `cor_method = c("spearman", "pearson")`, `cor_cutoff = 0.35`, `p_cutoff = 0.05`, `n_perm = 199`, `seed = NULL` | S3 `cli_network_permutation` object containing observed metrics, null permutation distributions, and two-sided empirical *P*-values. |
+| `cliplot_env_network()` | Renders the empirically filtered linkage table from `cli_calc_env_links()` onto the 4-corner environmental network layout. | `comm_data`, `env_cors`, `links`, `preset`, `label_type` | `ggplot` object displaying only FDR-verified inter-domain connections. |
+
+### Working with the Output
+
+- Increase `n_perm = 999` (or `9999`) for final publication tables so minimum empirical permutation *P*-values reach $1 / (B + 1) \le 0.001$.
+- Pass `partial_data` to `cli_mantel()` to control for confounders (e.g., age, BMI, or sequencing batch) when testing community–environment coupling.

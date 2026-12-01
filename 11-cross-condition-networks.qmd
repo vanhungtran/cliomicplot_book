@@ -101,3 +101,19 @@ p_trait <- cliplot(
 )
 p_trait
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_module_compare()` | Cross-condition module overlap heatmap computing hypergeometric enrichment ($-\log_{10} P$), Jaccard index, or representation factor (RF). | `fill_by = c("log10p", "jaccard", "overlap", "rf")`, `show_counts = TRUE`, `show_p = FALSE`, `show_stars = TRUE`, `text_size = 3.2`, `colors = c("#F7FBFF", "#9ECAE1", "#2171B5", "#08306B")`, `show_totals = TRUE`, `total_universe = NULL`, `min_overlap = 0` | `cliplot_type` object; renders a contingency overlap matrix with exact shared feature counts, significance asterisks, and marginal module sizes. |
+| `type_module_trait()` | Module eigengene–trait / environmental correlation heatmap with exact *P*-values and optional clustering. | `method = c("pearson", "spearman")`, `cor_col = NULL`, `p_col = NULL`, `show_labels = c("both", "coef_stars", "coef", "stars", "none")`, `sig_digits = 2`, `colors = c("#2166AC", "#F7F7F7", "#B2182B")`, `limits = c(-1, 1)`, `cluster_modules = FALSE`, `cluster_env = FALSE`, `p_cutoff = NULL` | `cliplot_type` object; renders a diverging correlation tile matrix displaying $r$ (or $\rho$) and significance stars or exact *P*-values per cell. |
+
+### Working with the Output
+
+- Switch `fill_by = "rf"` in `type_module_compare()` when comparing modules of unequal sizes so color intensity reflects fold enrichment over chance rather than raw overlap count.
+- In `type_module_trait()`, pass either raw sample-level module eigengenes + trait columns or a precomputed long table via `cor_col` and `p_col`.

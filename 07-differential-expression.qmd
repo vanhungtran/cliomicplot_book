@@ -149,3 +149,19 @@ p_d <- cliplot(-log10(padj) ~ log2FC, data = series$treatment_meta,
   plot_layout(guides = "collect") +
   plot_annotation(tag_levels = "a")
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cliplot(-log10(padj) ~ log2FC, ...)` | Two-sided formula mapping statistical significance ($-\log_{10} P$) on y against effect size ($\log_2\text{FC}$) on x. | `data`, `type = type_volcano(...)`, `preset` / `theme` / `palette`, `title`, `subtitle`, `xlab`, `ylab` | Returns a `ggplot` volcano plot object ready for `patchwork` multi-contrast grids. |
+| `type_volcano()` | Differential expression volcano plot with shaded significance quadrants and repelled gene labels. | `pval_cutoff = 0.05`, `fc_cutoff = 1`, `point_size = 2.2`, `point_alpha = 0.72`, `label_genes = NULL` (`"significant"` or character vector of gene names), `max_overlaps = 25`, `up_color = NULL`, `down_color = NULL`, `ns_color = "#A8B0BA"`, `cutoff_region_alpha = 0.045`, `show_threshold_labels = TRUE`, `force = 2`, `seed = 42` | `cliplot_type` object; classifies features into `Up`, `Down`, and `NS`, draws dashed cutoffs and shaded upper corners, and places non-overlapping `ggrepel` labels. |
+
+### Working with the Output
+
+- Pass a curated character vector to `label_genes = c("CCL18", "LCE3A", "S100A7")` to highlight verified biomarkers without crowding the plot; row names of `data` must contain the matching gene symbols.
+- Leave `up_color = NULL` and `down_color = NULL` to inherit the active journal palette automatically when switching `preset` (`"nature"`, `"science"`, `"cell"`, `"lancet"`).

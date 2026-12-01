@@ -203,3 +203,20 @@ p_tc_ribbon <- cliplot(
   )
 p_tc_ribbon
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_mcid()` | Minimal Clinically Important Difference dumbbell connecting observed clinical effect size to validated MCID thresholds. | `mcid = NULL`, `estimate = NULL`, `n_treated = NULL`, `category = NULL`, `sort_by_ratio = TRUE`, `segment_width = 1.2`, `mcid_tick_size = 3`, `point_size_range = c(3, 7.5)`, `palette = NULL` | `cliplot_type` object; draws sorted horizontal dumbbells where dot size reflects sample size $N$ and color distinguishes endpoints exceeding vs below MCID. |
+| `type_trajectory()` | Individual biomarker spaghetti lines over clinical severity reference bands with mean and CI overlays. | `severity_bands = list(Mild = c(0, 25), Moderate = c(25, 50), Severe = c(50, 100))`, `severity_colors`, `show_mean = TRUE`, `show_ci = FALSE`, `show_n = TRUE`, `spaghetti_alpha = 0.18` | `cliplot_type` object; renders shaded severity zones, subject trajectories, bold group mean curve, and visit sample sizes. |
+| `type_lines()` | Multi-group longitudinal profile curves with automatic mean/median aggregation and SE ribbons. | `linewidth = 1.15`, `aggregate = c("auto", "mean", "median", "none")`, `add_points = FALSE`, `show_se = FALSE`, `show_ribbon = FALSE`, `ribbon_alpha = 0.16`, `dodge = 0.45`, `show_mean_points = TRUE` | `cliplot_type` object; draws group-aggregated time-course lines with optional error bars and shaded standard-error ribbons. |
+
+### Working with the Output
+
+- In `type_mcid()`, set `sort_by_ratio = TRUE` to rank endpoints by $|\text{estimate}| / \text{MCID}$ so clinically meaningful effects appear at the top.
+- For time-course proteomics with replicate animals per time point, pass `type_lines(aggregate = "mean", show_se = TRUE, show_ribbon = TRUE)` so raw replicates are summarized automatically.

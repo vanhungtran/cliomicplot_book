@@ -446,6 +446,11 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#step-progressive-workflow-for-paired-contrasts" id="toc-step-progressive-workflow-for-paired-contrasts" class="nav-link" data-scroll-target="#step-progressive-workflow-for-paired-contrasts"><span class="header-section-number">5.3.1</span> 4-Step Progressive Workflow for Paired Contrasts</a></li>
   </ul></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">5.4</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">5.4.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">5.4.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/04-treatment-effects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -703,11 +708,61 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+</section>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">5.4</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">5.4.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_forest()</code></td>
+<td style="text-align: left;">Multivariable Cox hazard ratio, odds ratio, or meta-analysis subgroup forest plot.</td>
+<td style="text-align: left;"><code>estimate = NULL</code>, <code>ci_low = NULL</code>, <code>ci_high = NULL</code>, <code>variable = NULL</code>, <code>ref_line = TRUE</code>, <code>ref_val = 1</code>, <code>log_scale = TRUE</code>, <code>sort = TRUE</code>, <code>stripe = TRUE</code>, <code>show_values = FALSE</code>, <code>diamond = FALSE</code>, <code>point_size = 3</code>, <code>sig_color = "#E64B35"</code>, <code>ns_color = "#3C5488"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a <code>ggplot</code> with point estimates, horizontal 95% CI bars, null reference line, alternating row shading (<code>stripe = TRUE</code>), optional summary diamond, and aligned estimate text (<code>show_values = TRUE</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_slope()</code></td>
+<td style="text-align: left;">Paired pre- vs post-treatment trajectory slopegraph connecting matched subjects.</td>
+<td style="text-align: left;"><code>pair = NULL</code>, <code>color_by = NULL</code>, <code>linewidth = 0.65</code>, <code>point_size = 2.6</code>, <code>line_alpha = 0.65</code>, <code>point_alpha = 0.9</code>, <code>reorder_x = TRUE</code>, <code>reference_line = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws paired subject segments across two time points or conditions, colored by direction or subgroup.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>clitheme()</code></td>
+<td style="text-align: left;">Applies clinical editorial themes (<code>"lancet"</code>, <code>"nejm"</code>, <code>"nature"</code>).</td>
+<td style="text-align: left;"><code>theme</code></td>
+<td style="text-align: left;">Active <code>ggplot2</code> theme object.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">5.4.2</span> Working with the Output</h3>
+<ul>
+<li>For additive effect measures (mean differences, <span class="math inline">eta</span> coefficients), set <code>log_scale = FALSE</code> and <code>ref_val = 0</code>; for ratio measures (HR, OR, RR), keep the defaults <code>log_scale = TRUE</code> and <code>ref_val = 1</code>.</li>
+<li>Set <code>show_values = TRUE</code> to print exact <code>Estimate (CI_low–CI_high)</code> strings in a right-aligned column alongside the forest plot.</li>
+</ul>
 
 
 <!-- -->
 
-</section>
 </section>
 </section>
 
@@ -1403,7 +1458,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_cartesian</span>(<span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.8</span>, <span class="fl">3.2</span>))</span>
 <span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>p_pair_step4</span>
-<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_forest()`</span> <span class="pp">|</span> Multivariable Cox hazard ratio, odds ratio, or meta-analysis subgroup forest plot. <span class="pp">|</span> <span class="in">`estimate = NULL`</span>, <span class="in">`ci_low = NULL`</span>, <span class="in">`ci_high = NULL`</span>, <span class="in">`variable = NULL`</span>, <span class="in">`ref_line = TRUE`</span>, <span class="in">`ref_val = 1`</span>, <span class="in">`log_scale = TRUE`</span>, <span class="in">`sort = TRUE`</span>, <span class="in">`stripe = TRUE`</span>, <span class="in">`show_values = FALSE`</span>, <span class="in">`diamond = FALSE`</span>, <span class="in">`point_size = 3`</span>, <span class="in">`sig_color = "#E64B35"`</span>, <span class="in">`ns_color = "#3C5488"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a <span class="in">`ggplot`</span> with point estimates, horizontal 95% CI bars, null reference line, alternating row shading (<span class="in">`stripe = TRUE`</span>), optional summary diamond, and aligned estimate text (<span class="in">`show_values = TRUE`</span>). <span class="pp">|</span></span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_slope()`</span> <span class="pp">|</span> Paired pre- vs post-treatment trajectory slopegraph connecting matched subjects. <span class="pp">|</span> <span class="in">`pair = NULL`</span>, <span class="in">`color_by = NULL`</span>, <span class="in">`linewidth = 0.65`</span>, <span class="in">`point_size = 2.6`</span>, <span class="in">`line_alpha = 0.65`</span>, <span class="in">`point_alpha = 0.9`</span>, <span class="in">`reorder_x = TRUE`</span>, <span class="in">`reference_line = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws paired subject segments across two time points or conditions, colored by direction or subgroup. <span class="pp">|</span></span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Applies clinical editorial themes (<span class="in">`"lancet"`</span>, <span class="in">`"nejm"`</span>, <span class="in">`"nature"`</span>). <span class="pp">|</span> <span class="in">`theme`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For additive effect measures (mean differences, $eta$ coefficients), set <span class="in">`log_scale = FALSE`</span> and <span class="in">`ref_val = 0`</span>; for ratio measures (HR, OR, RR), keep the defaults <span class="in">`log_scale = TRUE`</span> and <span class="in">`ref_val = 1`</span>.</span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Set <span class="in">`show_values = TRUE`</span> to print exact <span class="in">`Estimate (CI_low–CI_high)`</span> strings in a right-aligned column alongside the forest plot.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/04-treatment-effects.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

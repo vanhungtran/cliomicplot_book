@@ -463,6 +463,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#the-parameter-object-clipar" id="toc-the-parameter-object-clipar" class="nav-link" data-scroll-target="#the-parameter-object-clipar"><span class="header-section-number">1.8</span> The Parameter Object: <code>clipar()</code></a></li>
   <li><a href="#plot-composition-and-layer-addition" id="toc-plot-composition-and-layer-addition" class="nav-link" data-scroll-target="#plot-composition-and-layer-addition"><span class="header-section-number">1.9</span> Plot Composition and Layer Addition</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">1.10</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">1.10.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">1.10.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/01-grammar-and-api.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -990,10 +995,91 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">1.10</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">1.10.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot()</code></td>
+<td style="text-align: left;">Main formula/data-frame plotting dispatcher (<code>y ~ x \| group</code>).</td>
+<td style="text-align: left;"><code>type = NULL</code>, <code>by = NULL</code>, <code>facet = NULL</code>, <code>preset = NULL</code>, <code>palette = NULL</code>, <code>theme = NULL</code>, <code>stat.test = NULL</code>, <code>stat.label = NULL</code>, <code>legend = NULL</code>, <code>file = NULL</code>, <code>width = NULL</code>, <code>height = NULL</code></td>
+<td style="text-align: left;">Returns a <code>ggplot</code> (or <code>patchwork</code>) object invisibly; prints the figure and optionally writes to <code>file</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot_add()</code></td>
+<td style="text-align: left;">Appends an additional <code>cliomicplot</code> layer to an existing <code>cliplot()</code> object.</td>
+<td style="text-align: left;"><code>type = "points"</code>, plus layer-specific aesthetics (<code>...</code>)</td>
+<td style="text-align: left;">Returns a <code>ggplot2</code> layer list composable via <code>+</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>clipar()</code></td>
+<td style="text-align: left;">Sets or queries persistent package defaults (analogous to base R <code>par()</code>).</td>
+<td style="text-align: left;"><code>palette.qualitative</code>, <code>stat.test</code>, <code>stat.label</code>, <code>col.default</code>, <code>file.width</code>, <code>file.height</code>, <code>file.res</code></td>
+<td style="text-align: left;">Returns previous or queried parameter values invisibly.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_boxplot()</code></td>
+<td style="text-align: left;">Configurable boxplot family supporting 6 publication styles.</td>
+<td style="text-align: left;"><code>style = c("default", "pathology", "baranger", "scatter_box_violin", "scatter_box", "box_violin")</code>, <code>add_jitter</code>, <code>notch</code>, <code>show_mean</code>, <code>bold_median</code>, <code>zero_line</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws quartiles, jittered points, and optional mean diamond or violin backdrop.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_pathology_boxplot()</code></td>
+<td style="text-align: left;"><em>Nature Aging</em> open-frame boxplot with zero baseline and mean diamond.</td>
+<td style="text-align: left;"><code>add_jitter = TRUE</code>, <code>show_mean = TRUE</code>, <code>show_mean_line = TRUE</code>, <code>bold_median = TRUE</code>, <code>zero_line = TRUE</code>, <code>width = 0.32</code>, <code>alpha = 0.22</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws translucent boxes, bold median rules, white mean diamonds, and dashed zero line.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_scatter_box_violin()</code> (<code>type_baranger</code>, <code>type_sbv</code>)</td>
+<td style="text-align: left;">Layered scatter, notched boxplot, and violin (Baranger 2025).</td>
+<td style="text-align: left;"><code>notch = TRUE</code>, <code>add_violin = TRUE</code>, <code>violin_alpha = 0.3</code>, <code>add_jitter = TRUE</code>, <code>point_shape = 21</code>, <code>width = 0.22</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders raw points over a notched IQR box and symmetric violin envelope.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_violin()</code> / <code>type_split_violin()</code></td>
+<td style="text-align: left;">Symmetric or back-to-back 2-arm violin plots.</td>
+<td style="text-align: left;"><code>inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")</code>, <code>split = FALSE</code>, <code>add_jitter</code>, <code>trim = TRUE</code>, <code>scale = "width"</code>, <code>orientation = c("vertical", "horizontal")</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders density polygons with selected interior summary glyph.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_ecology_raincloud()</code> (<code>type_half_boxed</code>)</td>
+<td style="text-align: left;">Full-box raincloud with half-violin, boxplot, mean dot, and CI text.</td>
+<td style="text-align: left;"><code>ref_line = 1</code>, <code>show_mean = TRUE</code>, <code>show_stats = TRUE</code>, <code>stat_param = "λ"</code>, <code>stat_ci_level = 0.95</code>, <code>stat_digits = 3</code>, <code>side = "right"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; outputs a 4-sided framed raincloud with per-group estimate and 95% CI annotations.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">1.10.2</span> Working with the Output</h3>
+<ul>
+<li>Every <code>cliplot()</code> call returns a standard <code>ggplot</code> object that accepts <code>+ ggplot2::theme(...)</code>, <code>+ ggplot2::labs(...)</code>, <code>+ ggplot2::facet_wrap(...)</code>, and <code>patchwork</code> operators (<code>|</code>, <code>/</code>).</li>
+<li>Passing <code>preset = "nature"</code> (or <code>"science"</code>, <code>"cell"</code>, <code>"lancet"</code>, <code>"nejm"</code>) sets both <code>theme</code> and <code>palette</code> simultaneously unless overridden explicitly.</li>
+<li>Passing <code>file = "figure1.pdf"</code> writes the figure directly without a separate <code>ggsave()</code> call.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1883,7 +1969,30 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb16-376"><a href="#cb16-376" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1.2</span>, <span class="at">y =</span> <span class="fl">10.8</span>, <span class="at">label =</span> <span class="st">"Diagnostic Threshold (10 pg/mL)"</span>,</span>
 <span id="cb16-377"><a href="#cb16-377" aria-hidden="true" tabindex="-1"></a>           <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">color =</span> <span class="st">"#B22222"</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>)</span>
 <span id="cb16-378"><a href="#cb16-378" aria-hidden="true" tabindex="-1"></a>p_final</span>
-<span id="cb16-379"><a href="#cb16-379" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb16-379"><a href="#cb16-379" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb16-380"><a href="#cb16-380" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-381"><a href="#cb16-381" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb16-382"><a href="#cb16-382" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-383"><a href="#cb16-383" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb16-384"><a href="#cb16-384" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-385"><a href="#cb16-385" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb16-386"><a href="#cb16-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-387"><a href="#cb16-387" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb16-388"><a href="#cb16-388" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb16-389"><a href="#cb16-389" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot()`</span> <span class="pp">|</span> Main formula/data-frame plotting dispatcher (<span class="in">`y ~ x \| group`</span>). <span class="pp">|</span> <span class="in">`type = NULL`</span>, <span class="in">`by = NULL`</span>, <span class="in">`facet = NULL`</span>, <span class="in">`preset = NULL`</span>, <span class="in">`palette = NULL`</span>, <span class="in">`theme = NULL`</span>, <span class="in">`stat.test = NULL`</span>, <span class="in">`stat.label = NULL`</span>, <span class="in">`legend = NULL`</span>, <span class="in">`file = NULL`</span>, <span class="in">`width = NULL`</span>, <span class="in">`height = NULL`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> (or <span class="in">`patchwork`</span>) object invisibly; prints the figure and optionally writes to <span class="in">`file`</span>. <span class="pp">|</span></span>
+<span id="cb16-390"><a href="#cb16-390" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_add()`</span> <span class="pp">|</span> Appends an additional <span class="in">`cliomicplot`</span> layer to an existing <span class="in">`cliplot()`</span> object. <span class="pp">|</span> <span class="in">`type = "points"`</span>, plus layer-specific aesthetics (<span class="in">`...`</span>) <span class="pp">|</span> Returns a <span class="in">`ggplot2`</span> layer list composable via <span class="in">`+`</span>. <span class="pp">|</span></span>
+<span id="cb16-391"><a href="#cb16-391" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clipar()`</span> <span class="pp">|</span> Sets or queries persistent package defaults (analogous to base R <span class="in">`par()`</span>). <span class="pp">|</span> <span class="in">`palette.qualitative`</span>, <span class="in">`stat.test`</span>, <span class="in">`stat.label`</span>, <span class="in">`col.default`</span>, <span class="in">`file.width`</span>, <span class="in">`file.height`</span>, <span class="in">`file.res`</span> <span class="pp">|</span> Returns previous or queried parameter values invisibly. <span class="pp">|</span></span>
+<span id="cb16-392"><a href="#cb16-392" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_boxplot()`</span> <span class="pp">|</span> Configurable boxplot family supporting 6 publication styles. <span class="pp">|</span> <span class="in">`style = c("default", "pathology", "baranger", "scatter_box_violin", "scatter_box", "box_violin")`</span>, <span class="in">`add_jitter`</span>, <span class="in">`notch`</span>, <span class="in">`show_mean`</span>, <span class="in">`bold_median`</span>, <span class="in">`zero_line`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws quartiles, jittered points, and optional mean diamond or violin backdrop. <span class="pp">|</span></span>
+<span id="cb16-393"><a href="#cb16-393" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_pathology_boxplot()`</span> <span class="pp">|</span> *Nature Aging* open-frame boxplot with zero baseline and mean diamond. <span class="pp">|</span> <span class="in">`add_jitter = TRUE`</span>, <span class="in">`show_mean = TRUE`</span>, <span class="in">`show_mean_line = TRUE`</span>, <span class="in">`bold_median = TRUE`</span>, <span class="in">`zero_line = TRUE`</span>, <span class="in">`width = 0.32`</span>, <span class="in">`alpha = 0.22`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws translucent boxes, bold median rules, white mean diamonds, and dashed zero line. <span class="pp">|</span></span>
+<span id="cb16-394"><a href="#cb16-394" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_scatter_box_violin()`</span> (<span class="in">`type_baranger`</span>, <span class="in">`type_sbv`</span>) <span class="pp">|</span> Layered scatter, notched boxplot, and violin (Baranger 2025). <span class="pp">|</span> <span class="in">`notch = TRUE`</span>, <span class="in">`add_violin = TRUE`</span>, <span class="in">`violin_alpha = 0.3`</span>, <span class="in">`add_jitter = TRUE`</span>, <span class="in">`point_shape = 21`</span>, <span class="in">`width = 0.22`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders raw points over a notched IQR box and symmetric violin envelope. <span class="pp">|</span></span>
+<span id="cb16-395"><a href="#cb16-395" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_violin()`</span> / <span class="in">`type_split_violin()`</span> <span class="pp">|</span> Symmetric or back-to-back 2-arm violin plots. <span class="pp">|</span> <span class="in">`inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")`</span>, <span class="in">`split = FALSE`</span>, <span class="in">`add_jitter`</span>, <span class="in">`trim = TRUE`</span>, <span class="in">`scale = "width"`</span>, <span class="in">`orientation = c("vertical", "horizontal")`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders density polygons with selected interior summary glyph. <span class="pp">|</span></span>
+<span id="cb16-396"><a href="#cb16-396" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_ecology_raincloud()`</span> (<span class="in">`type_half_boxed`</span>) <span class="pp">|</span> Full-box raincloud with half-violin, boxplot, mean dot, and CI text. <span class="pp">|</span> <span class="in">`ref_line = 1`</span>, <span class="in">`show_mean = TRUE`</span>, <span class="in">`show_stats = TRUE`</span>, <span class="in">`stat_param = "λ"`</span>, <span class="in">`stat_ci_level = 0.95`</span>, <span class="in">`stat_digits = 3`</span>, <span class="in">`side = "right"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; outputs a 4-sided framed raincloud with per-group estimate and 95% CI annotations. <span class="pp">|</span></span>
+<span id="cb16-397"><a href="#cb16-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-398"><a href="#cb16-398" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb16-399"><a href="#cb16-399" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-400"><a href="#cb16-400" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every <span class="in">`cliplot()`</span> call returns a standard <span class="in">`ggplot`</span> object that accepts <span class="in">`+ ggplot2::theme(...)`</span>, <span class="in">`+ ggplot2::labs(...)`</span>, <span class="in">`+ ggplot2::facet_wrap(...)`</span>, and <span class="in">`patchwork`</span> operators (<span class="in">`|`</span>, <span class="in">`/`</span>).</span>
+<span id="cb16-401"><a href="#cb16-401" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Passing <span class="in">`preset = "nature"`</span> (or <span class="in">`"science"`</span>, <span class="in">`"cell"`</span>, <span class="in">`"lancet"`</span>, <span class="in">`"nejm"`</span>) sets both <span class="in">`theme`</span> and <span class="in">`palette`</span> simultaneously unless overridden explicitly.</span>
+<span id="cb16-402"><a href="#cb16-402" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Passing <span class="in">`file = "figure1.pdf"`</span> writes the figure directly without a separate <span class="in">`ggsave()`</span> call.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/01-grammar-and-api.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

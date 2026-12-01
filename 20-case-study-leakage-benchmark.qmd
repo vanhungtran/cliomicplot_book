@@ -311,3 +311,21 @@ The multiomics benchmark was extended across 15 distinct human diseases (spannin
 | **Figure 4** | Research Attention & Matched Controls | Custom pointrange + `type_benchmark_bars()` | Quintile strata, matched control offsets |
 | **Figure 5** | Partially Retrospective Time-Split | `type_benchmark_bars()` | Historical cutoffs, post-cut drug validation |
 | **Figure 6** | Pan-Disease Cross-Fitting Benchmark | `cliplot()` + faceting across diseases | Cross-disease model generalization |
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_benchmark_bars()` | Leakage-controlled vs naive model performance bar chart with null-band shading, error bars, and value labels. | `null_band = NULL`, `value_labels = TRUE`, `error_low = NULL`, `error_high = NULL`, `bar_width = 0.75`, `cap_size = 0.25`, `label_format = "%.2f"`, `group_sep_lines = NULL`, `log_scale = FALSE` | `cliplot_type` object; draws bordered benchmark bars, 95% CI caps, numeric metric labels, and shaded chance/null zones. |
+| `type_attribution()` (`type_shapley`, `type_stepwise`) | Decomposes performance inflation into Shapley or stepwise leakage-source attributions across learners (`HGB`, `LR`, `RF`). | `style = c("shapley", "stepwise", "contrast")`, `reference_line = NULL`, `annotate = TRUE`, `label_format = "%.3f"`, `error_low`, `error_high`, `color_pos = "#B64342"`, `color_neg = "#0F4D92"`, `learner_colors` | `cliplot_type` object; renders directional attribution bars/points showing how much AUC or accuracy each leakage step adds. |
+| `type_jitter()` | Displays fold-level or seed-level cross-validation scores without hiding variance across splits. | `width = 0.2`, `height = 0`, `alpha`, `size`, `stroke = 0.35` | `cliplot_type` object; plots individual CV replicate metrics per learner or leakage condition. |
+| `theme_cli_benchmark()` | High-legibility tabular-friendly benchmark theme with horizontal reference rules and crisp facet strips. | `base_size = 10`, `base_family = ""` | `ggplot2` theme object tailored for machine-learning benchmark panels. |
+
+### Working with the Output
+
+- Supply `null_band = c(0.45, 0.55)` on AUROC benchmark panels to anchor visual inspection against random guessing ($0.50$).
+- Pair `type_benchmark_bars()` with `type_attribution(style = "shapley")` via `patchwork` to show both headline inflation and exact per-mechanism decomposition.

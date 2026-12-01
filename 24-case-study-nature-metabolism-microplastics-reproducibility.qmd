@@ -339,3 +339,21 @@ ho \ge 0.96$) | DEG scatter concordance | Fully reproduced |
 | **Fig R8** | CellChat signaling | VCAM, OCLN, AGT, SEMA4 confirmed raised | CellChat 2.2 information flow | Fully reproduced |
 | **Fig R9** | Pancreas & liver IHC | Insulin area unchanged; Iba1 threshold-dependent | Whole-slide optical density | Insulin reproduced; Iba1 ambiguous |
 | **Fig R10** | Adipose tissue (gWAT) | 703,735 adipocytes; NP left-shift ($r = 0.97$) | `type_binned_shift()` AdipoQ | NP reproduced; MP partly reproduced |
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_heatmap()` | Clustered multi-omics expression/abundance heatmap with Z-score scaling and row/column annotations. | `scale = "row"`, `cluster_rows = TRUE`, `cluster_cols = TRUE`, `color_low = "#2166AC"`, `color_mid = "#F7F7F7"`, `color_high = "#B2182B"`, `annotation_col = NULL`, `annotation_row = NULL`, `legend_title = "Z-score"` | `cliplot_type` object; renders a clustered diverging heatmap with optional sample/feature annotation tracks. |
+| `type_binned_shift()` | Compares continuous size or intensity distributions across bins (`mode = "distribution"`) or as exact difference curves relative to Control (`mode = "difference"`). | `mode = c("distribution", "difference")`, `ref_group = "Ctrl"`, `line_width = 0.9`, `point_size = 2.6` | `cliplot_type` object; displays binned frequency curves or zero-anchored shift profiles (used for sizing 703,735 gWAT adipocytes across 28 mice). |
+| `clitheme()` | Applies *Nature* / *Nature Metabolism* typography and colorblind-safe contrast rules across all reproduction figures. | `theme = "nature"`, `base_size = 10` | Active `ggplot2` theme object. |
+| `ggplot2::geom_tile()` / `geom_point()` / `geom_boxplot()` + `patchwork` | Multi-modal panels for lipidomics class/DBI matrices, snRNA-seq UMAP & canonical marker dotplots, and claim-audit lollipops. | `facet_grid(band ~ ., scales = "free_y")`, `scale_fill_gradient2(midpoint = 0)`, `plot_layout()` | Multi-panel `patchwork` audit composites (Figures R1–R10) directly juxtaposing published statements against raw-data re-analysis. |
+
+### Working with the Output
+
+- Pair `type_binned_shift(mode = "distribution")` with `type_binned_shift(mode = "difference", ref_group = "Ctrl")` side-by-side to distinguish genuine distribution shifts from scaling artifacts.
+- Every code chunk mirrors the audited raw-data workflow (ST003776 lipidomics, GSE291616 snRNA-seq, PXD072158 proteomics, Bonn Dataverse histology).

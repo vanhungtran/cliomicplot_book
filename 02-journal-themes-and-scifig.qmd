@@ -160,3 +160,22 @@ qa_report
 ```
 
 Plots configured with `scifig = TRUE` apply these constraints automatically.
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `clitheme()` | Sets a persistent global theme (or resets when called with no arguments). | `theme = NULL` (`"nature"`, `"science"`, `"cell"`, `"lancet"`, `"nejm"`, `"scifig"`, `"broadsheet"`, `"dark"`, `"ecology"`, `"pathology"`, `"showcase"`), `...` (theme overrides), `register = NULL` | Sets the active `ggplot2` theme and returns the resolved `theme` object invisibly. |
+| `cliplot(..., preset = ...)` | Applies matching journal theme framing and journal color palette in one call. | `preset = "nature" \| "science" \| "cell" \| "lancet" \| "nejm" \| "scifig" \| "broadsheet" \| "dark"`, `theme`, `palette` | `ggplot` object styled with the journal's spine frame, grid rules, typography, and colorway. |
+| `type_volcano()` | Palette-aware differential abundance volcano plot. | `pval_cutoff = 0.05`, `fc_cutoff = 1`, `point_size = 2.2`, `point_alpha = 0.72`, `up_color = NULL`, `down_color = NULL`, `ns_color = "#A8B0BA"`, `label_genes = NULL` | `cliplot_type` object; inherits Up/Down colors from `preset`/`palette` unless overridden. |
+| `cli_journal_size()` | Returns exact publisher figure dimensions in millimeters and inches. | `journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")`, `column = c("single", "one_half", "double", "full")` | Named list containing `$journal`, `$column`, `$width_mm`, `$height_mm`, `$width_in`, `$height_in`, and `$max_height_mm`. |
+| `cli_scifig_qa()` | Runs automated publication compliance checks against journal submission rules. | `plot = ggplot2::last_plot()`, `journal = ...`, `column = c("double", "single", "one_half")`, `width_mm = NULL`, `height_mm = NULL` | Printed compliance report and structured QA list checking physical width/height, font floor ($\ge 5.0$ pt), hairline floor, zero-sign suppression, and color accessibility. |
+
+### Working with the Output
+
+- Pass `size <- cli_journal_size("nature", "double")` directly into `cli_save(p, "fig1.pdf", width = size$width_in, height = size$height_in)` or `ggsave()` to match publisher trim widths exactly.
+- Inspect `cli_scifig_qa(p, journal = "nature")` prior to manuscript export to catch undersized text or oversized heights before layout assembly.

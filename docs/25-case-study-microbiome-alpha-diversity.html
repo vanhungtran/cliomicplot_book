@@ -444,6 +444,11 @@ window.Quarto = {
   <li><a href="#figure-5-hierarchically-clustered-1818-spearman-correlation-matrix-type_correlation" id="toc-figure-5-hierarchically-clustered-1818-spearman-correlation-matrix-type_correlation" class="nav-link" data-scroll-target="#figure-5-hierarchically-clustered-1818-spearman-correlation-matrix-type_correlation"><span class="header-section-number">26.5</span> Figure 5: Hierarchically Clustered 18×18 Spearman Correlation Matrix (<code>type_correlation()</code>)</a></li>
   <li><a href="#figure-6-literature-metric-adoption-across-68-gut-microbiome-studies" id="toc-figure-6-literature-metric-adoption-across-68-gut-microbiome-studies" class="nav-link" data-scroll-target="#figure-6-literature-metric-adoption-across-68-gut-microbiome-studies"><span class="header-section-number">26.6</span> Figure 6: Literature Metric Adoption Across 68 Gut Microbiome Studies</a></li>
   <li><a href="#figure-7-synthesis-panel-22-multi-panel-composite" id="toc-figure-7-synthesis-panel-22-multi-panel-composite" class="nav-link" data-scroll-target="#figure-7-synthesis-panel-22-multi-panel-composite"><span class="header-section-number">26.7</span> Figure 7 (Synthesis Panel): 2×2 Multi-Panel Composite</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">26.8</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">26.8.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">26.8.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/25-case-study-microbiome-alpha-diversity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -894,10 +899,72 @@ Post-hoc: Dunn's test (BH adjusted, alpha = 0.05)
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="26.8">
+<h2 data-number="26.8" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">26.8</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="26.8.1">
+<h3 data-number="26.8.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">26.8.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_pca_biplot()</code></td>
+<td style="text-align: left;">Computes standardized PCA loadings from a numeric feature matrix and renders origin-anchored loading arrows with haloed repelled labels.</td>
+<td style="text-align: left;"><code>pc_x = 1L</code>, <code>pc_y = 2L</code>, <code>center = TRUE</code>, <code>scale. = TRUE</code>, <code>feature_groups = NULL</code>, <code>feature_labels = NULL</code>, <code>group_colors = NULL</code>, <code>arrow_width = 0.6</code>, <code>label_size = 3.0</code>, <code>label_halo = TRUE</code>, <code>show_variance_subtitle = TRUE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws feature loading vectors colored by category with automatic <code>% variance explained</code> axis titles and subtitle.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_dendrogram()</code></td>
+<td style="text-align: left;">Hierarchical clustering tree supporting row distance (<code>"euclidean"</code>) or column correlation distance (<code>"spearman"</code> / <code>"pearson"</code>, <span class="math inline">1 - |r|</span>) in vertical or horizontal layout.</td>
+<td style="text-align: left;"><code>dist_method = "euclidean" \| "spearman" \| "pearson"</code>, <code>hclust_method = "complete" \| "ward.D2"</code>, <code>orientation = c("horizontal", "vertical")</code>, <code>leaf_groups = NULL</code>, <code>leaf_labels = NULL</code>, <code>leaf_colors = NULL</code>, <code>show_leaf_points = TRUE</code>, <code>leaf_angle = 50</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a clean Ward.D2 dendrogram with category-colored leaf dots and angled bold leaf labels.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_cld_violin()</code> / <code>cli_calc_cld()</code></td>
+<td style="text-align: left;">Runs Kruskal-Wallis (<span class="math inline">H</span>, df, <span class="math inline">P</span>, <span class="math inline">\eta^2</span>) and tie-corrected Dunn BH-FDR post-hoc tests, plotting layered raindrop-violin-boxplots with Compact Letter Display pill badges.</td>
+<td style="text-align: left;"><code>p_adjust_method = "BH"</code>, <code>alpha = 0.05</code>, <code>max_points_per_group = 120L</code>, <code>violin_alpha = 0.42</code>, <code>box_width = 0.18</code>, <code>cld_y = NULL</code>, <code>show_n = TRUE</code>, <code>show_kw_caption = TRUE</code>, <code>group_colors = NULL</code></td>
+<td style="text-align: left;"><code>type_cld_violin()</code> renders a <code>ggplot</code> with CLD badges and <code>(n = ...)</code> ticks; <code>cli_calc_cld()</code> returns a <code>cli_cld</code> list (<code>$kruskal</code>, <code>$pairwise</code>, <code>$letters</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_correlation()</code></td>
+<td style="text-align: left;">Clustered Spearman/Pearson correlation heatmap with adaptive high-contrast numeric tile labels.</td>
+<td style="text-align: left;"><code>method = "spearman"</code>, <code>type = "full"</code>, <code>cluster = TRUE</code>, <code>cluster_abs = TRUE</code>, <code>hclust_method = "ward.D2"</code>, <code>show_diag = TRUE</code>, <code>show_stars = FALSE</code>, <code>add_coef = TRUE</code>, <code>color_low = "#2166AC"</code>, <code>color_mid = "#F7F7F7"</code>, <code>color_high = "#B2182B"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a hierarchically ordered correlation matrix switching text automatically between white and dark charcoal at <span class="math inline">|r| &gt; 0.52</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>ggdist::stat_halfeye()</code> &amp; <code>ggridges::geom_density_ridges()</code></td>
+<td style="text-align: left;">Complementary distribution layers paired with <code>theme_cli_nature()</code> for 6-metric faceted rainclouds and 16S region ridgelines.</td>
+<td style="text-align: left;"><code>normalize = "panels"</code>, <code>side = "right"</code> (<code>stat_halfeye</code>); <code>quantile_lines = TRUE</code>, <code>quantiles = 2</code> (<code>geom_density_ridges</code>)</td>
+<td style="text-align: left;"><code>ggplot</code> panels combined via <code>patchwork</code> into Figures 1 and 7.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="26.8.2">
+<h3 data-number="26.8.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">26.8.2</span> Working with the Output</h3>
+<ul>
+<li>Inspect <code>res &lt;- cli_calc_cld(d$shannon_entropy, d$region)</code> via <code>res$kruskal</code> (exact <span class="math inline">H</span>, <span class="math inline">P</span>, <span class="math inline">\eta^2</span>), <code>res$pairwise</code> (all 10 Dunn BH-adjusted pairs), and <code>res$letters</code> (group medians and CLD strings).</li>
+<li>The bundled dataset <code>system.file("extdata", "microbiome_alpha_diversity.rds", package = "cliomicplot")</code> returns a list with <code>$samples</code> (5,217 rows), <code>$literature</code> (68-paper survey counts), <code>$metrics</code>, <code>$metric_labels</code>, and <code>$metric_categories</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1766,7 +1833,26 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb11-355"><a href="#cb11-355" aria-hidden="true" tabindex="-1"></a>    <span class="at">tag_levels =</span> <span class="st">"a"</span></span>
 <span id="cb11-356"><a href="#cb11-356" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">&amp;</span></span>
 <span id="cb11-357"><a href="#cb11-357" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="fl">10.5</span>))</span>
-<span id="cb11-358"><a href="#cb11-358" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb11-358"><a href="#cb11-358" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb11-359"><a href="#cb11-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-360"><a href="#cb11-360" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb11-361"><a href="#cb11-361" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-362"><a href="#cb11-362" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb11-363"><a href="#cb11-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-364"><a href="#cb11-364" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb11-365"><a href="#cb11-365" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-366"><a href="#cb11-366" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb11-367"><a href="#cb11-367" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb11-368"><a href="#cb11-368" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_pca_biplot()`</span> <span class="pp">|</span> Computes standardized PCA loadings from a numeric feature matrix and renders origin-anchored loading arrows with haloed repelled labels. <span class="pp">|</span> <span class="in">`pc_x = 1L`</span>, <span class="in">`pc_y = 2L`</span>, <span class="in">`center = TRUE`</span>, <span class="in">`scale. = TRUE`</span>, <span class="in">`feature_groups = NULL`</span>, <span class="in">`feature_labels = NULL`</span>, <span class="in">`group_colors = NULL`</span>, <span class="in">`arrow_width = 0.6`</span>, <span class="in">`label_size = 3.0`</span>, <span class="in">`label_halo = TRUE`</span>, <span class="in">`show_variance_subtitle = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws feature loading vectors colored by category with automatic <span class="in">`% variance explained`</span> axis titles and subtitle. <span class="pp">|</span></span>
+<span id="cb11-369"><a href="#cb11-369" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_dendrogram()`</span> <span class="pp">|</span> Hierarchical clustering tree supporting row distance (<span class="in">`"euclidean"`</span>) or column correlation distance (<span class="in">`"spearman"`</span> / <span class="in">`"pearson"`</span>, $1 - <span class="pp">|</span>r<span class="pp">|</span>$) in vertical or horizontal layout. <span class="pp">|</span> <span class="in">`dist_method = "euclidean" \| "spearman" \| "pearson"`</span>, <span class="in">`hclust_method = "complete" \| "ward.D2"`</span>, <span class="in">`orientation = c("horizontal", "vertical")`</span>, <span class="in">`leaf_groups = NULL`</span>, <span class="in">`leaf_labels = NULL`</span>, <span class="in">`leaf_colors = NULL`</span>, <span class="in">`show_leaf_points = TRUE`</span>, <span class="in">`leaf_angle = 50`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clean Ward.D2 dendrogram with category-colored leaf dots and angled bold leaf labels. <span class="pp">|</span></span>
+<span id="cb11-370"><a href="#cb11-370" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_cld_violin()`</span> / <span class="in">`cli_calc_cld()`</span> <span class="pp">|</span> Runs Kruskal-Wallis ($H$, df, $P$, $\eta^2$) and tie-corrected Dunn BH-FDR post-hoc tests, plotting layered raindrop-violin-boxplots with Compact Letter Display pill badges. <span class="pp">|</span> <span class="in">`p_adjust_method = "BH"`</span>, <span class="in">`alpha = 0.05`</span>, <span class="in">`max_points_per_group = 120L`</span>, <span class="in">`violin_alpha = 0.42`</span>, <span class="in">`box_width = 0.18`</span>, <span class="in">`cld_y = NULL`</span>, <span class="in">`show_n = TRUE`</span>, <span class="in">`show_kw_caption = TRUE`</span>, <span class="in">`group_colors = NULL`</span> <span class="pp">|</span> <span class="in">`type_cld_violin()`</span> renders a <span class="in">`ggplot`</span> with CLD badges and <span class="in">`(n = ...)`</span> ticks; <span class="in">`cli_calc_cld()`</span> returns a <span class="in">`cli_cld`</span> list (<span class="in">`$kruskal`</span>, <span class="in">`$pairwise`</span>, <span class="in">`$letters`</span>). <span class="pp">|</span></span>
+<span id="cb11-371"><a href="#cb11-371" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_correlation()`</span> <span class="pp">|</span> Clustered Spearman/Pearson correlation heatmap with adaptive high-contrast numeric tile labels. <span class="pp">|</span> <span class="in">`method = "spearman"`</span>, <span class="in">`type = "full"`</span>, <span class="in">`cluster = TRUE`</span>, <span class="in">`cluster_abs = TRUE`</span>, <span class="in">`hclust_method = "ward.D2"`</span>, <span class="in">`show_diag = TRUE`</span>, <span class="in">`show_stars = FALSE`</span>, <span class="in">`add_coef = TRUE`</span>, <span class="in">`color_low = "#2166AC"`</span>, <span class="in">`color_mid = "#F7F7F7"`</span>, <span class="in">`color_high = "#B2182B"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a hierarchically ordered correlation matrix switching text automatically between white and dark charcoal at $<span class="pp">|</span>r<span class="pp">|</span> &gt; 0.52$. <span class="pp">|</span></span>
+<span id="cb11-372"><a href="#cb11-372" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggdist::stat_halfeye()`</span> &amp; <span class="in">`ggridges::geom_density_ridges()`</span> <span class="pp">|</span> Complementary distribution layers paired with <span class="in">`theme_cli_nature()`</span> for 6-metric faceted rainclouds and 16S region ridgelines. <span class="pp">|</span> <span class="in">`normalize = "panels"`</span>, <span class="in">`side = "right"`</span> (<span class="in">`stat_halfeye`</span>); <span class="in">`quantile_lines = TRUE`</span>, <span class="in">`quantiles = 2`</span> (<span class="in">`geom_density_ridges`</span>) <span class="pp">|</span> <span class="in">`ggplot`</span> panels combined via <span class="in">`patchwork`</span> into Figures 1 and 7. <span class="pp">|</span></span>
+<span id="cb11-373"><a href="#cb11-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-374"><a href="#cb11-374" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb11-375"><a href="#cb11-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-376"><a href="#cb11-376" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Inspect <span class="in">`res &lt;- cli_calc_cld(d$shannon_entropy, d$region)`</span> via <span class="in">`res$kruskal`</span> (exact $H$, $P$, $\eta^2$), <span class="in">`res$pairwise`</span> (all 10 Dunn BH-adjusted pairs), and <span class="in">`res$letters`</span> (group medians and CLD strings).</span>
+<span id="cb11-377"><a href="#cb11-377" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>The bundled dataset <span class="in">`system.file("extdata", "microbiome_alpha_diversity.rds", package = "cliomicplot")`</span> returns a list with <span class="in">`$samples`</span> (5,217 rows), <span class="in">`$literature`</span> (68-paper survey counts), <span class="in">`$metrics`</span>, <span class="in">`$metric_labels`</span>, and <span class="in">`$metric_categories`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/25-case-study-microbiome-alpha-diversity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

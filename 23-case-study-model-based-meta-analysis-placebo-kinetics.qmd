@@ -408,3 +408,20 @@ p3_composite
 | **Fig 3A** | `serrano_fig3_trial_design_mbma.jpg` | What are predicted placebo rates across study designs? | `type_mbma_grid()` simulation matrix heatmap | Enables sample size calculations calibrated to specific baseline eligibility criteria. |
 | **Fig 3B** | `serrano_fig3_trial_design_mbma.jpg` | What is the impact of a 10-point baseline difference? | Paired divergence trajectory with CI ribbons | 10-point baseline difference (24 vs. 34) reduces response by factor of 0.665 at Week 12. |
 | **Fig 3C** | `serrano_fig3_trial_design_mbma.jpg` | Are placebo patterns consistent across Phases 2 and 3? | `type_mbma_benchmark()` boxplots + model band | Concordance justifies virtual placebo borrowing, reducing required control group sizes. |
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_mbma_trajectory()` | Plots longitudinal Emax/exponential placebo response trajectories with trial-size-weighted points, credible ribbons, and plateau markers. | `style = c("longitudinal", "continuous", "divergence")`, `show_points = TRUE`, `point_size_var = NULL`, `point_size_range = c(1.5, 6)`, `show_ribbon = TRUE`, `ribbon_alpha = 0.18`, `line_width = 1.1`, `plateau_week = NULL`, `plateau_text = "94% plateau"`, `colors = NULL` | `cliplot_type` object; renders observed study arms (sized by $N$), fitted kinetic trajectory curves, uncertainty ribbons, and kinetic plateau annotations. |
+| `type_mbma_grid()` | Trial-design sensitivity heatmap showing predicted placebo response across combinations of study duration, background TCS, and inclusion criteria. | `ci_margin = NULL`, `show_labels = TRUE`, `label_digits = 1`, `palette = c("blues", "teal", "viridis", "sunset")`, `tile_border = "#FFFFFF"`, `text_size = 3.4`, `ci_size = 2.4` | `cliplot_type` object; draws a clean bordered parameter grid labeled with predicted percentages and $\pm$ CI margins. |
+| `type_mbma_benchmark()` | Compares model-predicted placebo credible bands against empirical trial distributions across endpoints or subgroups. | `model_mean = NULL`, `model_ci_low = NULL`, `model_ci_high = NULL`, `point_size_var = NULL`, `box_width = 0.45`, `jitter_width = 0.14`, `band_col = "#2C3E50"`, `band_fill = "#BDC3C7"`, `band_alpha = 0.35` | `cliplot_type` object; overlays observed trial rates (jittered + boxplot) onto shaded MBMA posterior prediction bands. |
+
+### Working with the Output
+
+- Pass `point_size_var = "N"` to `type_mbma_trajectory()` and `type_mbma_benchmark()` so larger Phase III trials carry visually proportional weight.
+- Use `plateau_week = 16` in `type_mbma_trajectory()` to mark kinetic stabilization directly on the time-course axis.

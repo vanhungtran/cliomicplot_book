@@ -447,6 +447,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#zi-pi-keystone-ecological-role-plot-type-zipi" id="toc-zi-pi-keystone-ecological-role-plot-type-zipi" class="nav-link" data-scroll-target="#zi-pi-keystone-ecological-role-plot-type-zipi"><span class="header-section-number">15.3</span> Zi-Pi Keystone Ecological Role Plot: <code>type = "zipi"</code></a></li>
   <li><a href="#ecological-network-edge-sign-dynamics-type-edge_dynamics" id="toc-ecological-network-edge-sign-dynamics-type-edge_dynamics" class="nav-link" data-scroll-target="#ecological-network-edge-sign-dynamics-type-edge_dynamics"><span class="header-section-number">15.4</span> Ecological Network Edge-Sign Dynamics: <code>type = "edge_dynamics"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">15.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">15.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">15.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/14-preservation-and-robustness.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -615,10 +620,71 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">15.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="15.5.1">
+<h3 data-number="15.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">15.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_demo_vitality_multiomics()</code></td>
+<td style="text-align: left;">Generates a synthetic 3-condition (<code>KO</code>, <code>WT</code>, <code>OE</code>) multi-omics dataset and correlation networks for preservation and robustness demos.</td>
+<td style="text-align: left;"><code>n_samples = 30</code>, <code>n_features = 60</code>, <code>seed = 42</code></td>
+<td style="text-align: left;">Named list containing abundance matrices, environmental tables, module labels, and condition correlation networks.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_module_preservation()</code> / <code>cliplot_module_preservation()</code></td>
+<td style="text-align: left;">Permutation-based WGCNA-style module preservation statistics (<span class="math inline">Z_{\text{summary}}</span>, <span class="math inline">Z_{\text{density}}</span>, <span class="math inline">Z_{\text{connectivity}}</span>) and diagnostic plot.</td>
+<td style="text-align: left;"><code>ref_data</code>, <code>test_data</code>, <code>ref_modules</code>, <code>test_modules = NULL</code>, <code>n_perm = 100</code>, <code>method = c("pearson", "spearman")</code>, <code>seed = 42</code></td>
+<td style="text-align: left;"><code>cli_module_preservation()</code> returns a data frame with <code>module</code>, <code>size</code>, <code>z_density</code>, <code>z_connectivity</code>, <code>z_summary</code>, and preservation tier (<code>&lt; 2</code> none, <code>2–10</code> moderate, <code>&gt; 10</code> strong); <code>cliplot_module_preservation()</code> renders a <code>ggplot</code> dot/threshold chart.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_network_robustness()</code> / <code>cliplot_network_robustness()</code></td>
+<td style="text-align: left;">Simulates sequential random or degree-targeted node removal to evaluate network resilience.</td>
+<td style="text-align: left;"><code>networks</code> (named list of adjacency/correlation matrices), <code>attack = c("random", "degree")</code>, <code>rm_fractions = seq(0.05, 0.9, by = 0.05)</code>, <code>metric = c("natural_connectivity", "remain_nodes", "giant_component")</code>, <code>n_perm = 30</code>, <code>threshold = 0.3</code>, <code>seed = 42</code></td>
+<td style="text-align: left;"><code>cli_network_robustness()</code> returns a summary table of mean/SD connectivity vs removal fraction; <code>cliplot_network_robustness()</code> plots decay curves with shaded uncertainty bands.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_zipi()</code></td>
+<td style="text-align: left;">Guimerà &amp; Amaral (2005) within-module connectivity (<span class="math inline">Z_i</span>) vs participation coefficient (<span class="math inline">P_i</span>) keystone hub plot.</td>
+<td style="text-align: left;"><code>z_threshold = 2.5</code>, <code>p_threshold = 0.62</code>, <code>show_quadrants = TRUE</code>, <code>label_hubs = TRUE</code>, <code>label_top = 8</code>, <code>show_rug = TRUE</code>, <code>show_summary = TRUE</code>, <code>adj_mat = NULL</code>, <code>modules = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; classifies nodes into Peripherals, Connectors, Module Hubs, and Network Hubs across four shaded quadrants.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_edge_dynamics()</code></td>
+<td style="text-align: left;">Visualizes positive (mutualism) vs negative (competition) edge-sign proportions or ratios across conditions.</td>
+<td style="text-align: left;"><code>mode = c("stack", "ratio", "counts")</code>, <code>pos_color = "#4DBBD5"</code>, <code>neg_color = "#E64B35"</code>, <code>bar_width = 0.65</code>, <code>show_labels = TRUE</code>, <code>threshold_ratio = NULL</code>, <code>edge_data = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders 100% stacked sign bars, negative-to-positive ratio trends, or grouped absolute edge counts.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="15.5.2">
+<h3 data-number="15.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">15.5.2</span> Working with the Output</h3>
+<ul>
+<li>Keep <code>cli_module_preservation()</code> and <code>cli_network_robustness()</code> outputs as data frames for reporting exact <span class="math inline">Z_{\text{summary}}</span> scores and natural connectivity AUC values in manuscript tables before plotting.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1255,7 +1321,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a><span class="in">```{r edge-dynamics-book, fig.width=7.0, fig.height=4.8}</span></span>
 <span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>p_edge <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="at">type =</span> <span class="fu">type_edge_dynamics</span>(<span class="at">mode =</span> <span class="st">"stack"</span>))</span>
 <span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>p_edge</span>
-<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_demo_vitality_multiomics()`</span> <span class="pp">|</span> Generates a synthetic 3-condition (<span class="in">`KO`</span>, <span class="in">`WT`</span>, <span class="in">`OE`</span>) multi-omics dataset and correlation networks for preservation and robustness demos. <span class="pp">|</span> <span class="in">`n_samples = 30`</span>, <span class="in">`n_features = 60`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> Named list containing abundance matrices, environmental tables, module labels, and condition correlation networks. <span class="pp">|</span></span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_module_preservation()`</span> / <span class="in">`cliplot_module_preservation()`</span> <span class="pp">|</span> Permutation-based WGCNA-style module preservation statistics ($Z_{\text{summary}}$, $Z_{\text{density}}$, $Z_{\text{connectivity}}$) and diagnostic plot. <span class="pp">|</span> <span class="in">`ref_data`</span>, <span class="in">`test_data`</span>, <span class="in">`ref_modules`</span>, <span class="in">`test_modules = NULL`</span>, <span class="in">`n_perm = 100`</span>, <span class="in">`method = c("pearson", "spearman")`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cli_module_preservation()`</span> returns a data frame with <span class="in">`module`</span>, <span class="in">`size`</span>, <span class="in">`z_density`</span>, <span class="in">`z_connectivity`</span>, <span class="in">`z_summary`</span>, and preservation tier (<span class="in">`&lt; 2`</span> none, <span class="in">`2–10`</span> moderate, <span class="in">`&gt; 10`</span> strong); <span class="in">`cliplot_module_preservation()`</span> renders a <span class="in">`ggplot`</span> dot/threshold chart. <span class="pp">|</span></span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_network_robustness()`</span> / <span class="in">`cliplot_network_robustness()`</span> <span class="pp">|</span> Simulates sequential random or degree-targeted node removal to evaluate network resilience. <span class="pp">|</span> <span class="in">`networks`</span> (named list of adjacency/correlation matrices), <span class="in">`attack = c("random", "degree")`</span>, <span class="in">`rm_fractions = seq(0.05, 0.9, by = 0.05)`</span>, <span class="in">`metric = c("natural_connectivity", "remain_nodes", "giant_component")`</span>, <span class="in">`n_perm = 30`</span>, <span class="in">`threshold = 0.3`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cli_network_robustness()`</span> returns a summary table of mean/SD connectivity vs removal fraction; <span class="in">`cliplot_network_robustness()`</span> plots decay curves with shaded uncertainty bands. <span class="pp">|</span></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_zipi()`</span> <span class="pp">|</span> Guimerà &amp; Amaral (2005) within-module connectivity ($Z_i$) vs participation coefficient ($P_i$) keystone hub plot. <span class="pp">|</span> <span class="in">`z_threshold = 2.5`</span>, <span class="in">`p_threshold = 0.62`</span>, <span class="in">`show_quadrants = TRUE`</span>, <span class="in">`label_hubs = TRUE`</span>, <span class="in">`label_top = 8`</span>, <span class="in">`show_rug = TRUE`</span>, <span class="in">`show_summary = TRUE`</span>, <span class="in">`adj_mat = NULL`</span>, <span class="in">`modules = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; classifies nodes into Peripherals, Connectors, Module Hubs, and Network Hubs across four shaded quadrants. <span class="pp">|</span></span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_edge_dynamics()`</span> <span class="pp">|</span> Visualizes positive (mutualism) vs negative (competition) edge-sign proportions or ratios across conditions. <span class="pp">|</span> <span class="in">`mode = c("stack", "ratio", "counts")`</span>, <span class="in">`pos_color = "#4DBBD5"`</span>, <span class="in">`neg_color = "#E64B35"`</span>, <span class="in">`bar_width = 0.65`</span>, <span class="in">`show_labels = TRUE`</span>, <span class="in">`threshold_ratio = NULL`</span>, <span class="in">`edge_data = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders 100% stacked sign bars, negative-to-positive ratio trends, or grouped absolute edge counts. <span class="pp">|</span></span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep <span class="in">`cli_module_preservation()`</span> and <span class="in">`cli_network_robustness()`</span> outputs as data frames for reporting exact $Z_{\text{summary}}$ scores and natural connectivity AUC values in manuscript tables before plotting.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/14-preservation-and-robustness.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

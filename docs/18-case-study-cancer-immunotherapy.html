@@ -443,6 +443,11 @@ window.Quarto = {
   <li><a href="#step-3-tumor-burden-kinetics-waterfall-plot" id="toc-step-3-tumor-burden-kinetics-waterfall-plot" class="nav-link" data-scroll-target="#step-3-tumor-burden-kinetics-waterfall-plot"><span class="header-section-number">19.4</span> Step 3: Tumor Burden Kinetics (Waterfall Plot)</a></li>
   <li><a href="#step-4-swimmer-plot-of-treatment-duration" id="toc-step-4-swimmer-plot-of-treatment-duration" class="nav-link" data-scroll-target="#step-4-swimmer-plot-of-treatment-duration"><span class="header-section-number">19.5</span> Step 4: Swimmer Plot of Treatment Duration</a></li>
   <li><a href="#step-5-multi-panel-trial-outcome-composite" id="toc-step-5-multi-panel-trial-outcome-composite" class="nav-link" data-scroll-target="#step-5-multi-panel-trial-outcome-composite"><span class="header-section-number">19.6</span> Step 5: Multi-Panel Trial Outcome Composite</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">19.7</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">19.7.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">19.7.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/18-case-study-cancer-immunotherapy.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -677,10 +682,65 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="19.7">
+<h2 data-number="19.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">19.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="19.7.1">
+<h3 data-number="19.7.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">19.7.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_km()</code></td>
+<td style="text-align: left;">Kaplan-Meier overall survival (OS) or progression-free survival (PFS) curves stratified by biomarker or treatment arm.</td>
+<td style="text-align: left;"><code>risk_table = TRUE</code>, <code>pval = TRUE</code>, <code>conf_int = TRUE</code>, <code>median_line = FALSE</code>, <code>milestones = NULL</code>, <code>engine = "native"</code></td>
+<td style="text-align: left;"><code>ggplot</code> / <code>patchwork</code> survival curve with 95% CI bands, log-rank <em>P</em>-value, and aligned at-risk counts.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_forest()</code></td>
+<td style="text-align: left;">Multivariable Cox proportional hazards regression summary across clinical and biomarker covariates.</td>
+<td style="text-align: left;"><code>ref_val = 1</code>, <code>log_scale = TRUE</code>, <code>stripe = TRUE</code>, <code>show_values = TRUE</code>, <code>diamond = FALSE</code>, <code>sig_color = "#E64B35"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders hazard ratios and 95% CIs on a log axis with a vertical null line at HR = 1.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_waterfall()</code></td>
+<td style="text-align: left;">RECIST 1.1 best percentage change in target lesions from baseline.</td>
+<td style="text-align: left;"><code>response_thresholds = c(PD = 20, PR = -30, CR = -100)</code>, <code>bar_width = 0.7</code>, <code>show_labels = FALSE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders ordered tumor-shrinkage bars with PR/PD dashed thresholds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_swimmer()</code></td>
+<td style="text-align: left;">Longitudinal response timelines marking onset of response, adverse events, progression, and ongoing therapy.</td>
+<td style="text-align: left;"><code>bar_fill</code>, <code>event_times</code>, <code>ongoing</code>, <code>show_duration = FALSE</code>, <code>sort_by = "time_end"</code>, <code>bar_palette = "jama"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws horizontal patient lanes with shaped event markers and continuation arrows.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="19.7.2">
+<h3 data-number="19.7.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">19.7.2</span> Working with the Output</h3>
+<ul>
+<li>Keep <code>clitheme("nejm")</code> or <code>clitheme("nature")</code> active before building all four panels so font sizes, stroke widths, and axis styles stay identical across the composite oncology trial dashboard.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1353,7 +1413,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a>p_composite</span>
-<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-166"><a href="#cb6-166" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb6-167"><a href="#cb6-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-168"><a href="#cb6-168" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb6-169"><a href="#cb6-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-170"><a href="#cb6-170" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb6-171"><a href="#cb6-171" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb6-172"><a href="#cb6-172" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_km()`</span> <span class="pp">|</span> Kaplan-Meier overall survival (OS) or progression-free survival (PFS) curves stratified by biomarker or treatment arm. <span class="pp">|</span> <span class="in">`risk_table = TRUE`</span>, <span class="in">`pval = TRUE`</span>, <span class="in">`conf_int = TRUE`</span>, <span class="in">`median_line = FALSE`</span>, <span class="in">`milestones = NULL`</span>, <span class="in">`engine = "native"`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> / <span class="in">`patchwork`</span> survival curve with 95% CI bands, log-rank *P*-value, and aligned at-risk counts. <span class="pp">|</span></span>
+<span id="cb6-173"><a href="#cb6-173" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_forest()`</span> <span class="pp">|</span> Multivariable Cox proportional hazards regression summary across clinical and biomarker covariates. <span class="pp">|</span> <span class="in">`ref_val = 1`</span>, <span class="in">`log_scale = TRUE`</span>, <span class="in">`stripe = TRUE`</span>, <span class="in">`show_values = TRUE`</span>, <span class="in">`diamond = FALSE`</span>, <span class="in">`sig_color = "#E64B35"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders hazard ratios and 95% CIs on a log axis with a vertical null line at HR = 1. <span class="pp">|</span></span>
+<span id="cb6-174"><a href="#cb6-174" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_waterfall()`</span> <span class="pp">|</span> RECIST 1.1 best percentage change in target lesions from baseline. <span class="pp">|</span> <span class="in">`response_thresholds = c(PD = 20, PR = -30, CR = -100)`</span>, <span class="in">`bar_width = 0.7`</span>, <span class="in">`show_labels = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders ordered tumor-shrinkage bars with PR/PD dashed thresholds. <span class="pp">|</span></span>
+<span id="cb6-175"><a href="#cb6-175" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_swimmer()`</span> <span class="pp">|</span> Longitudinal response timelines marking onset of response, adverse events, progression, and ongoing therapy. <span class="pp">|</span> <span class="in">`bar_fill`</span>, <span class="in">`event_times`</span>, <span class="in">`ongoing`</span>, <span class="in">`show_duration = FALSE`</span>, <span class="in">`sort_by = "time_end"`</span>, <span class="in">`bar_palette = "jama"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws horizontal patient lanes with shaped event markers and continuation arrows. <span class="pp">|</span></span>
+<span id="cb6-176"><a href="#cb6-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-177"><a href="#cb6-177" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb6-178"><a href="#cb6-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-179"><a href="#cb6-179" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Keep <span class="in">`clitheme("nejm")`</span> or <span class="in">`clitheme("nature")`</span> active before building all four panels so font sizes, stroke widths, and axis styles stay identical across the composite oncology trial dashboard.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/18-case-study-cancer-immunotherapy.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

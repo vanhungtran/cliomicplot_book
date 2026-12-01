@@ -107,3 +107,20 @@ p_share <- cliplot(
 )
 p_share
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cliplot(..., type = "boxplot", stat.test = "kruskal.test")` | Stratified clinical severity boxplot with overlaid jitter and rank-sum omnibus test. | `by`, `palette = "nature"`, `legend = "none"`, `stat.test = "kruskal.test"` | `ggplot` object showing subgroup medians, IQRs, raw observations, and Kruskal-Wallis *P*-value. |
+| `type_bubble_matrix()` | Microbial differential abundance matrix encoding $-\log_{10}(q)$ by bubble size and signed $\log_2\text{FC}$ by fill color. | `size_col = NULL`, `fill_col = NULL`, `min_size = 1.5`, `max_size = 6.5`, `midpoint = 0`, `palette = "nature"`, `limits = c(-2, 2)`, `border_color = "grey30"`, `reorder_by = NULL` | `cliplot_type` object; renders a clean grid of bordered bubbles with dual size ($-\log_{10} q$) and diverging $\log_2\text{FC}$ legends. |
+| `type_sharing_heatmap()` | Binary mother-infant dyad strain transmission or strain-sharing presence/absence tile matrix. | `status_col = NULL`, `shared_label = "Shared"`, `shared_color = "#E64B35"`, `unshared_color = "#F0F3F8"`, `na_color = "white"`, `border_color = "#DCE2EC"`, `legend_title = "Dyad Status"` | `cliplot_type` object; renders crisp two-tone binary sharing tiles across taxa and dyads. |
+
+### Working with the Output
+
+- In `type_bubble_matrix()`, supply raw FDR $q$-values in `size_col` (the function transforms them to $-\log_{10} q$ internally) and clamp extreme fold changes via `limits = c(-3, 3)`.
+- In `type_sharing_heatmap()`, match `shared_label` exactly to the positive string level in `status_col` (e.g., `"Shared (Transmitted)"`).

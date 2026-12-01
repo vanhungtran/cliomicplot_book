@@ -106,3 +106,21 @@ p_bip_net <- cliplot(
 )
 p_bip_net
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `generate_demo_cross_network()` | Generates a reproducible multi-condition microbial co-occurrence network fixture (`KO`, `WT`, `OE`) with module assignments and cross-links. | None (deterministic demo generator) | Named list containing `$nodes`, `$edges`, and `$cross_edges` data frames ready for `cliplot_cross_network_graph()`. |
+| `cliplot_cross_network_graph()` | Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets. | `nodes`, `edges`, `cross_edges`, `level = c("node", "module")`, `layout = c("triangle", "horizontal", "vertical", "grid", "concentric")`, `preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")`, `show_hulls = TRUE`, `hull_alpha = 0.18`, `node_size_range = c(1.2, 4.2)`, `scifig = FALSE` | Returns a `ggplot` network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links. |
+| `type_polygon_network()` | Polygon-ring modular topology (`PolygonRr`) arranging each module's taxa in a regular ring around a central hub badge. | `adaptive_radius = TRUE`, `macro_radius = 3.8`, `base_ring_radius = 1.15`, `show_module_hulls = TRUE`, `show_module_badges = TRUE`, `inter_edge_curved = TRUE`, `label_top = 2`, `nodes = NULL`, `edges = NULL` | `cliplot_type` object; draws circular module rings with curved inter-module edges and top-degree taxon labels. |
+| `type_bipartite()` | Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). | `domain_a = "Bacteria"`, `domain_b = "Fungi"`, `layout = c("bipolar", "concentric", "parallel")`, `edge_color_pos = "#4DBBD5"`, `edge_color_neg = "#E64B35"`, `cor_cutoff = 0.35`, `p_cutoff = 0.05`, `label_top = 5` | `cliplot_type` object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. |
+
+### Working with the Output
+
+- Switch `level = "module"` in `cliplot_cross_network_graph()` to collapse hundreds of taxa into clean summary meta-nodes scaled by module membership count.
+- All network functions return standard `ggplot` objects that compose directly with `patchwork` and export via `cli_save()`.

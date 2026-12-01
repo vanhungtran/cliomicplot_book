@@ -377,3 +377,26 @@ p_final <- p_box +
            size = 2.8, color = "#B22222", fontface = "bold")
 p_final
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cliplot()` | Main formula/data-frame plotting dispatcher (`y ~ x \| group`). | `type = NULL`, `by = NULL`, `facet = NULL`, `preset = NULL`, `palette = NULL`, `theme = NULL`, `stat.test = NULL`, `stat.label = NULL`, `legend = NULL`, `file = NULL`, `width = NULL`, `height = NULL` | Returns a `ggplot` (or `patchwork`) object invisibly; prints the figure and optionally writes to `file`. |
+| `cliplot_add()` | Appends an additional `cliomicplot` layer to an existing `cliplot()` object. | `type = "points"`, plus layer-specific aesthetics (`...`) | Returns a `ggplot2` layer list composable via `+`. |
+| `clipar()` | Sets or queries persistent package defaults (analogous to base R `par()`). | `palette.qualitative`, `stat.test`, `stat.label`, `col.default`, `file.width`, `file.height`, `file.res` | Returns previous or queried parameter values invisibly. |
+| `type_boxplot()` | Configurable boxplot family supporting 6 publication styles. | `style = c("default", "pathology", "baranger", "scatter_box_violin", "scatter_box", "box_violin")`, `add_jitter`, `notch`, `show_mean`, `bold_median`, `zero_line` | `cliplot_type` object; draws quartiles, jittered points, and optional mean diamond or violin backdrop. |
+| `type_pathology_boxplot()` | *Nature Aging* open-frame boxplot with zero baseline and mean diamond. | `add_jitter = TRUE`, `show_mean = TRUE`, `show_mean_line = TRUE`, `bold_median = TRUE`, `zero_line = TRUE`, `width = 0.32`, `alpha = 0.22` | `cliplot_type` object; draws translucent boxes, bold median rules, white mean diamonds, and dashed zero line. |
+| `type_scatter_box_violin()` (`type_baranger`, `type_sbv`) | Layered scatter, notched boxplot, and violin (Baranger 2025). | `notch = TRUE`, `add_violin = TRUE`, `violin_alpha = 0.3`, `add_jitter = TRUE`, `point_shape = 21`, `width = 0.22` | `cliplot_type` object; renders raw points over a notched IQR box and symmetric violin envelope. |
+| `type_violin()` / `type_split_violin()` | Symmetric or back-to-back 2-arm violin plots. | `inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")`, `split = FALSE`, `add_jitter`, `trim = TRUE`, `scale = "width"`, `orientation = c("vertical", "horizontal")` | `cliplot_type` object; renders density polygons with selected interior summary glyph. |
+| `type_ecology_raincloud()` (`type_half_boxed`) | Full-box raincloud with half-violin, boxplot, mean dot, and CI text. | `ref_line = 1`, `show_mean = TRUE`, `show_stats = TRUE`, `stat_param = "λ"`, `stat_ci_level = 0.95`, `stat_digits = 3`, `side = "right"` | `cliplot_type` object; outputs a 4-sided framed raincloud with per-group estimate and 95% CI annotations. |
+
+### Working with the Output
+
+- Every `cliplot()` call returns a standard `ggplot` object that accepts `+ ggplot2::theme(...)`, `+ ggplot2::labs(...)`, `+ ggplot2::facet_wrap(...)`, and `patchwork` operators (`|`, `/`).
+- Passing `preset = "nature"` (or `"science"`, `"cell"`, `"lancet"`, `"nejm"`) sets both `theme` and `palette` simultaneously unless overridden explicitly.
+- Passing `file = "figure1.pdf"` writes the figure directly without a separate `ggsave()` call.

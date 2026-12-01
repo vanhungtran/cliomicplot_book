@@ -146,3 +146,20 @@ p_env <- cliplot_env_network(
 )
 p_env
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_volcano()` | Bulk RNA-seq lesional vs healthy skin differential expression volcano plot (GSE121212). | `fc_cutoff = 1`, `pval_cutoff = 0.05`, `label_genes`, `up_color`, `down_color`, `cutoff_region_alpha = 0.045` | `cliplot_type` object; highlights Th2/barrier signatures (*CCL18*, *S100A7*, *LCE3A*, *SERPINB4*). |
+| `type_split_violin()` | Back-to-back clinical severity (SCORAD) or biomarker distributions across *FLG* genotype / treatment arms. | `inner = c("quartiles", "boxplot", "mean_se", "none")`, `box_fill = c("group", "white")`, `violin_alpha = 0.8` | `cliplot_type` object; compares two subgroups directly on a shared x-axis. |
+| `type_bubble_matrix()` | Cutaneous metagenomic differential abundance across anatomical skin sites. | `size_col`, `fill_col`, `min_size = 1.5`, `max_size = 6.5`, `midpoint = 0`, `palette = "nature"`, `limits = c(-2, 2)` | `cliplot_type` object; shows directional microbial shifts (*S. aureus* expansion vs commensal depletion) scaled by $-\log_{10} q$. |
+| `cliplot_env_network()` | Integrated skin microbiome–barrier–cytokine–exposome 4-corner coupled network. | `preset = "clinical"`, `label_type`, `show_asterisks = TRUE`, `link_width_range = c(0.4, 1.4)`, `scifig = FALSE` | `ggplot` object unifying central microbial modules with 4 peripheral clinical correlation triangles. |
+
+### Working with the Output
+
+- Combine individual omics panels with `patchwork` (`(p_volc | p_vln) / p_bubble`) and export at double-column width (`183 mm`) via `cli_save(..., journal = "nature", column = "double")`.

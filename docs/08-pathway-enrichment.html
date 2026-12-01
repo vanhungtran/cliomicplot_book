@@ -460,6 +460,11 @@ window.Quarto = {
   <li><a href="#form-5-directional-triangle-bubble-matrix" id="toc-form-5-directional-triangle-bubble-matrix" class="nav-link" data-scroll-target="#form-5-directional-triangle-bubble-matrix"><span class="header-section-number">9.3.5</span> Form 5: Directional Triangle Bubble Matrix</a></li>
   </ul></li>
   <li><a href="#rank-abundance-dynamic-range-curves-type-rankabundance" id="toc-rank-abundance-dynamic-range-curves-type-rankabundance" class="nav-link" data-scroll-target="#rank-abundance-dynamic-range-curves-type-rankabundance"><span class="header-section-number">9.4</span> Rank-Abundance Dynamic Range Curves: <code>type = "rankabundance"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">9.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">9.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">9.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/08-pathway-enrichment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -1281,10 +1286,90 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">9.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">9.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_calc_ora()</code></td>
+<td style="text-align: left;">Hypergeometric over-representation analysis (ORA) directly from a candidate biomarker vector and pathway gene-set list.</td>
+<td style="text-align: left;"><code>de_genes</code>, <code>pathways</code>, <code>background = NULL</code>, <code>min_size = 3</code>, <code>max_size = 1000</code>, <code>p_adjust = "BH"</code></td>
+<td style="text-align: left;">Data frame with <code>pathway</code>, <code>overlap</code>, <code>size</code>, <code>gene_ratio</code>, <code>fold_enrichment</code>, <code>pval</code>, <code>padj</code>, and <code>genes</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_calc_gsea_running()</code></td>
+<td style="text-align: left;">Computes the exact weighted Kolmogorov-Smirnov running enrichment score walk (Subramanian et al.&nbsp;2005).</td>
+<td style="text-align: left;"><code>stats</code> (named numeric vector sorted descending), <code>gene_set</code> (character vector), <code>p = 1</code> (weighting exponent)</td>
+<td style="text-align: left;">List containing <code>$curve</code> (running ES positions), <code>$hits</code> (barcode indices), <code>$es</code>, <code>$peak_idx</code>, and <code>$stats_df</code> for <code>type_gsea_running()</code>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_gsea()</code></td>
+<td style="text-align: left;">Preranked GSEA / ORA pathway dot plot mapping NES or enrichment ratio to x, pathway to y, size to count/ratio, and color to NES or FDR.</td>
+<td style="text-align: left;"><code>top_term = 20</code>, <code>term_col = NULL</code>, <code>nes_col = NULL</code>, <code>fdr_col = NULL</code>, <code>dot_size_range = c(2, 7)</code>, <code>nes_colors = c("#2166AC", "#F7F7F7", "#B2182B")</code>, <code>show_fdr_legend = TRUE</code>, <code>point_alpha = 0.9</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a ranked pathway enrichment dot plot with diverging NES or significance colorbar.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_gsea_running()</code></td>
+<td style="text-align: left;">Three-tier classic GSEA enrichment walk (running ES curve, hit barcode rug, and ranked metric bar).</td>
+<td style="text-align: left;"><code>line_col = "#1B7837"</code>, <code>line_width = 1.1</code>, <code>barcode_col = "#182033"</code>, <code>show_metric = TRUE</code>, <code>peak_color = "#D73027"</code>, <code>pathway_name = NULL</code>, <code>nes = NULL</code>, <code>fdr = NULL</code>, <code>heights = c(3, 0.7, 1.3)</code></td>
+<td style="text-align: left;"><code>patchwork</code> 3-tier stacked composite showing peak ES location, gene-set hit positions, and ranking metric gradient.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_lollipop()</code></td>
+<td style="text-align: left;">Directional diverging lollipop plot for pathway NES or fold-enrichment comparisons.</td>
+<td style="text-align: left;"><code>point_size = 4</code>, <code>stem_width = 0.8</code>, <code>stem_color = "grey60"</code>, <code>point_color = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws baseline-anchored stems and terminal dots sorted by score.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_bubble_heatmap()</code> (<code>type_bubble_diamond</code>, <code>type_bubble_circle</code>, <code>type_bubble_square</code>, <code>type_bubble_diverging</code>)</td>
+<td style="text-align: left;">Multi-condition pathway or omics matrix encoding two continuous variables via glyph size and fill color.</td>
+<td style="text-align: left;"><code>shape = c("diamond", "circle", "square", "triangle_up", "triangle_down")</code>, <code>palette_type = c("sequential", "diverging")</code>, <code>midpoint = 0</code>, <code>min_size = 1</code>, <code>max_size = 9</code>, <code>grid_style = c("banded", "grid", "minimal", "none")</code>, <code>label_metric = c("value", "signif", "none")</code>, <code>label_threshold = 1.5</code>, <code>transpose = FALSE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a publication matrix with banded/grid backgrounds, optional significance stars, and dual legends for size and color.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_rankabundance()</code></td>
+<td style="text-align: left;">Dynamic-range rank-abundance scatter curve with marginal distribution panels.</td>
+<td style="text-align: left;"><code>log_scale = "10"</code>, <code>point_color = "#4DBBD5"</code>, <code>marginal_type = c("density", "histogram", "boxplot", "violin", "densigram", "none")</code>, <code>label_genes = NULL</code>, <code>label_color = "#E64B35"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; plots log-scaled abundance vs feature rank with labeled landmark proteins/taxa.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>fgsea::fgsea()</code> / <code>clusterProfiler::enrichGO()</code> / <code>compareCluster()</code></td>
+<td style="text-align: left;">External statistical engines paired with <code>cliomicplot</code> for preranked GSEA and bare biomarker list GO enrichment (BP, CC, MF).</td>
+<td style="text-align: left;"><code>pathways</code>, <code>stats</code> (<code>fgsea</code>); <code>gene</code>, <code>OrgDb = org.Hs.eg.db</code>, <code>keyType = "SYMBOL"</code>, <code>ont = "BP" \| "CC" \| "MF"</code>, <code>pAdjustMethod = "BH"</code> (<code>clusterProfiler</code>)</td>
+<td style="text-align: left;">Returns <code>data.table</code> (<code>fgsea</code>) or <code>enrichResult</code> / <code>compareClusterResult</code> S4 object convertible via <code>as.data.frame()</code> for direct input to <code>cliplot()</code>.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">9.5.2</span> Working with the Output</h3>
+<ul>
+<li>Extract <code>as.data.frame(ego)</code> from <code>clusterProfiler::enrichGO()</code> or <code>as.data.frame(ck)</code> from <code>compareCluster()</code>, convert string <code>GeneRatio</code> (<code>"5/20"</code>) to numeric, and pass straight into <code>cliplot(..., type = type_gsea())</code> or <code>type_bubble_heatmap()</code>.</li>
+<li>For custom non-human or MetaCyc/metabolomics pathway libraries where <code>org.Hs.eg.db</code> does not apply, run <code>cli_calc_ora(biomarker_list, custom_pathways)</code> directly in base R with zero external Bioconductor dependencies.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -2490,7 +2575,29 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb15-692"><a href="#cb15-692" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="st">"LFQ Intensity"</span></span>
 <span id="cb15-693"><a href="#cb15-693" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb15-694"><a href="#cb15-694" aria-hidden="true" tabindex="-1"></a>p_rank</span>
-<span id="cb15-695"><a href="#cb15-695" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb15-695"><a href="#cb15-695" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-696"><a href="#cb15-696" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-697"><a href="#cb15-697" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb15-698"><a href="#cb15-698" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-699"><a href="#cb15-699" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb15-700"><a href="#cb15-700" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-701"><a href="#cb15-701" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb15-702"><a href="#cb15-702" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-703"><a href="#cb15-703" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb15-704"><a href="#cb15-704" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb15-705"><a href="#cb15-705" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_calc_ora()`</span> <span class="pp">|</span> Hypergeometric over-representation analysis (ORA) directly from a candidate biomarker vector and pathway gene-set list. <span class="pp">|</span> <span class="in">`de_genes`</span>, <span class="in">`pathways`</span>, <span class="in">`background = NULL`</span>, <span class="in">`min_size = 3`</span>, <span class="in">`max_size = 1000`</span>, <span class="in">`p_adjust = "BH"`</span> <span class="pp">|</span> Data frame with <span class="in">`pathway`</span>, <span class="in">`overlap`</span>, <span class="in">`size`</span>, <span class="in">`gene_ratio`</span>, <span class="in">`fold_enrichment`</span>, <span class="in">`pval`</span>, <span class="in">`padj`</span>, and <span class="in">`genes`</span>. <span class="pp">|</span></span>
+<span id="cb15-706"><a href="#cb15-706" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_calc_gsea_running()`</span> <span class="pp">|</span> Computes the exact weighted Kolmogorov-Smirnov running enrichment score walk (Subramanian et al. 2005). <span class="pp">|</span> <span class="in">`stats`</span> (named numeric vector sorted descending), <span class="in">`gene_set`</span> (character vector), <span class="in">`p = 1`</span> (weighting exponent) <span class="pp">|</span> List containing <span class="in">`$curve`</span> (running ES positions), <span class="in">`$hits`</span> (barcode indices), <span class="in">`$es`</span>, <span class="in">`$peak_idx`</span>, and <span class="in">`$stats_df`</span> for <span class="in">`type_gsea_running()`</span>. <span class="pp">|</span></span>
+<span id="cb15-707"><a href="#cb15-707" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_gsea()`</span> <span class="pp">|</span> Preranked GSEA / ORA pathway dot plot mapping NES or enrichment ratio to x, pathway to y, size to count/ratio, and color to NES or FDR. <span class="pp">|</span> <span class="in">`top_term = 20`</span>, <span class="in">`term_col = NULL`</span>, <span class="in">`nes_col = NULL`</span>, <span class="in">`fdr_col = NULL`</span>, <span class="in">`dot_size_range = c(2, 7)`</span>, <span class="in">`nes_colors = c("#2166AC", "#F7F7F7", "#B2182B")`</span>, <span class="in">`show_fdr_legend = TRUE`</span>, <span class="in">`point_alpha = 0.9`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a ranked pathway enrichment dot plot with diverging NES or significance colorbar. <span class="pp">|</span></span>
+<span id="cb15-708"><a href="#cb15-708" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_gsea_running()`</span> <span class="pp">|</span> Three-tier classic GSEA enrichment walk (running ES curve, hit barcode rug, and ranked metric bar). <span class="pp">|</span> <span class="in">`line_col = "#1B7837"`</span>, <span class="in">`line_width = 1.1`</span>, <span class="in">`barcode_col = "#182033"`</span>, <span class="in">`show_metric = TRUE`</span>, <span class="in">`peak_color = "#D73027"`</span>, <span class="in">`pathway_name = NULL`</span>, <span class="in">`nes = NULL`</span>, <span class="in">`fdr = NULL`</span>, <span class="in">`heights = c(3, 0.7, 1.3)`</span> <span class="pp">|</span> <span class="in">`patchwork`</span> 3-tier stacked composite showing peak ES location, gene-set hit positions, and ranking metric gradient. <span class="pp">|</span></span>
+<span id="cb15-709"><a href="#cb15-709" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_lollipop()`</span> <span class="pp">|</span> Directional diverging lollipop plot for pathway NES or fold-enrichment comparisons. <span class="pp">|</span> <span class="in">`point_size = 4`</span>, <span class="in">`stem_width = 0.8`</span>, <span class="in">`stem_color = "grey60"`</span>, <span class="in">`point_color = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws baseline-anchored stems and terminal dots sorted by score. <span class="pp">|</span></span>
+<span id="cb15-710"><a href="#cb15-710" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bubble_heatmap()`</span> (<span class="in">`type_bubble_diamond`</span>, <span class="in">`type_bubble_circle`</span>, <span class="in">`type_bubble_square`</span>, <span class="in">`type_bubble_diverging`</span>) <span class="pp">|</span> Multi-condition pathway or omics matrix encoding two continuous variables via glyph size and fill color. <span class="pp">|</span> <span class="in">`shape = c("diamond", "circle", "square", "triangle_up", "triangle_down")`</span>, <span class="in">`palette_type = c("sequential", "diverging")`</span>, <span class="in">`midpoint = 0`</span>, <span class="in">`min_size = 1`</span>, <span class="in">`max_size = 9`</span>, <span class="in">`grid_style = c("banded", "grid", "minimal", "none")`</span>, <span class="in">`label_metric = c("value", "signif", "none")`</span>, <span class="in">`label_threshold = 1.5`</span>, <span class="in">`transpose = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a publication matrix with banded/grid backgrounds, optional significance stars, and dual legends for size and color. <span class="pp">|</span></span>
+<span id="cb15-711"><a href="#cb15-711" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_rankabundance()`</span> <span class="pp">|</span> Dynamic-range rank-abundance scatter curve with marginal distribution panels. <span class="pp">|</span> <span class="in">`log_scale = "10"`</span>, <span class="in">`point_color = "#4DBBD5"`</span>, <span class="in">`marginal_type = c("density", "histogram", "boxplot", "violin", "densigram", "none")`</span>, <span class="in">`label_genes = NULL`</span>, <span class="in">`label_color = "#E64B35"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots log-scaled abundance vs feature rank with labeled landmark proteins/taxa. <span class="pp">|</span></span>
+<span id="cb15-712"><a href="#cb15-712" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`fgsea::fgsea()`</span> / <span class="in">`clusterProfiler::enrichGO()`</span> / <span class="in">`compareCluster()`</span> <span class="pp">|</span> External statistical engines paired with <span class="in">`cliomicplot`</span> for preranked GSEA and bare biomarker list GO enrichment (BP, CC, MF). <span class="pp">|</span> <span class="in">`pathways`</span>, <span class="in">`stats`</span> (<span class="in">`fgsea`</span>); <span class="in">`gene`</span>, <span class="in">`OrgDb = org.Hs.eg.db`</span>, <span class="in">`keyType = "SYMBOL"`</span>, <span class="in">`ont = "BP" \| "CC" \| "MF"`</span>, <span class="in">`pAdjustMethod = "BH"`</span> (<span class="in">`clusterProfiler`</span>) <span class="pp">|</span> Returns <span class="in">`data.table`</span> (<span class="in">`fgsea`</span>) or <span class="in">`enrichResult`</span> / <span class="in">`compareClusterResult`</span> S4 object convertible via <span class="in">`as.data.frame()`</span> for direct input to <span class="in">`cliplot()`</span>. <span class="pp">|</span></span>
+<span id="cb15-713"><a href="#cb15-713" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-714"><a href="#cb15-714" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb15-715"><a href="#cb15-715" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-716"><a href="#cb15-716" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Extract <span class="in">`as.data.frame(ego)`</span> from <span class="in">`clusterProfiler::enrichGO()`</span> or <span class="in">`as.data.frame(ck)`</span> from <span class="in">`compareCluster()`</span>, convert string <span class="in">`GeneRatio`</span> (<span class="in">`"5/20"`</span>) to numeric, and pass straight into <span class="in">`cliplot(..., type = type_gsea())`</span> or <span class="in">`type_bubble_heatmap()`</span>.</span>
+<span id="cb15-717"><a href="#cb15-717" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For custom non-human or MetaCyc/metabolomics pathway libraries where <span class="in">`org.Hs.eg.db`</span> does not apply, run <span class="in">`cli_calc_ora(biomarker_list, custom_pathways)`</span> directly in base R with zero external Bioconductor dependencies.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/08-pathway-enrichment.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

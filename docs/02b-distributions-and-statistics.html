@@ -443,6 +443,11 @@ window.Quarto = {
   <li><a href="#raincloud-and-ecology-half-boxed-distributions" id="toc-raincloud-and-ecology-half-boxed-distributions" class="nav-link" data-scroll-target="#raincloud-and-ecology-half-boxed-distributions"><span class="header-section-number">3.4</span> Raincloud and Ecology Half-Boxed Distributions</a></li>
   <li><a href="#ridgeline-kernel-density-histogram-and-2d-bivariate-density" id="toc-ridgeline-kernel-density-histogram-and-2d-bivariate-density" class="nav-link" data-scroll-target="#ridgeline-kernel-density-histogram-and-2d-bivariate-density"><span class="header-section-number">3.5</span> Ridgeline, Kernel Density, Histogram, and 2D Bivariate Density</a></li>
   <li><a href="#normality-diagnostics-q-q-and-point-clouds-beeswarm-jitter" id="toc-normality-diagnostics-q-q-and-point-clouds-beeswarm-jitter" class="nav-link" data-scroll-target="#normality-diagnostics-q-q-and-point-clouds-beeswarm-jitter"><span class="header-section-number">3.6</span> Normality Diagnostics (Q-Q) and Point Clouds (Beeswarm &amp; Jitter)</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">3.7</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">3.7.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">3.7.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/02b-distributions-and-statistics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -846,10 +851,90 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">3.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="3.7.1">
+<h3 data-number="3.7.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">3.7.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_boxplot()</code> / <code>type_pathology_boxplot()</code> / <code>type_scatter_box_violin()</code></td>
+<td style="text-align: left;">Quartile summaries with optional jitter, mean diamonds, and violin backdrops.</td>
+<td style="text-align: left;"><code>style</code>, <code>notch</code>, <code>add_jitter</code>, <code>show_mean</code>, <code>bold_median</code>, <code>zero_line</code>, plus <code>stat.test = "kruskal.test" \| "wilcox.test" \| "t.test"</code> on <code>cliplot()</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders grouped boxplots with optional omnibus or pairwise <em>P</em>-values.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_violin()</code> / <code>type_split_violin()</code></td>
+<td style="text-align: left;">Symmetric or back-to-back 2-arm kernel density violins.</td>
+<td style="text-align: left;"><code>inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")</code>, <code>quantiles = c(0.25, 0.5, 0.75)</code>, <code>box_fill = c("group", "white")</code>, <code>add_jitter</code>, <code>trim = TRUE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws density polygons and chosen interior summary statistics.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_cld_violin()</code> / <code>cli_calc_cld()</code></td>
+<td style="text-align: left;">Kruskal-Wallis + Dunn BH-FDR post-hoc violin-boxplot with CLD pill badges.</td>
+<td style="text-align: left;"><code>p_adjust_method = "BH"</code>, <code>alpha = 0.05</code>, <code>max_points_per_group = 120L</code>, <code>cld_y = NULL</code>, <code>show_n = TRUE</code>, <code>show_kw_caption = TRUE</code>, <code>group_colors = NULL</code></td>
+<td style="text-align: left;"><code>type_cld_violin()</code> draws raindrop + violin + boxplot + CLD badges; <code>cli_calc_cld()</code> returns a <code>cli_cld</code> list (<code>$kruskal</code>, <code>$pairwise</code>, <code>$letters</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_raincloud()</code> / <code>type_ecology_raincloud()</code></td>
+<td style="text-align: left;">Half-violin density slabs paired with boxplots and raw points.</td>
+<td style="text-align: left;"><code>style = c("default", "ecology", "half_boxed")</code>, <code>ref_line</code>, <code>show_mean</code>, <code>show_stats</code>, <code>stat_param</code>, <code>stat_ci_level = 0.95</code>, <code>stat_digits</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders asymmetric density + IQR + observation layers with optional CI text.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_ridge()</code></td>
+<td style="text-align: left;">Stacked ridgeline (joy) density plots across ordered categories.</td>
+<td style="text-align: left;"><code>scale = 1.5</code>, <code>alpha = 0.6</code>, <code>bandwidth = NULL</code>, <code>gradient = FALSE</code>, <code>quantile_lines = FALSE</code>, <code>quantiles = c(0.25, 0.5, 0.75)</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders vertically offset density curves with optional median/quantile markers.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_density()</code> / <code>type_histogram()</code> / <code>type_density2d()</code></td>
+<td style="text-align: left;">1D smooth densities, binned histograms, and 2D bivariate density contours.</td>
+<td style="text-align: left;"><code>alpha</code>, <code>linewidth = 1</code> (<code>density</code>); <code>bins = 30</code>, <code>alpha = 0.85</code> (<code>histogram</code>); <code>bins = 10</code>, <code>show_points = FALSE</code> (<code>density2d</code>)</td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders continuous univariate curves, frequency bars, or filled 2D contour polygons.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_qq()</code></td>
+<td style="text-align: left;">Quantile-quantile normality diagnostic plot.</td>
+<td style="text-align: left;"><code>distribution = stats::qnorm</code>, <code>dparams = list()</code>, <code>point_size = 2</code>, <code>point_alpha = 0.6</code>, <code>show_line = TRUE</code>, <code>line_color = "#E64B35"</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; plots empirical vs theoretical quantiles with reference diagonal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_beeswarm()</code> / <code>type_jitter()</code></td>
+<td style="text-align: left;">Non-overlapping quasirandom or horizontally jittered raw point clouds.</td>
+<td style="text-align: left;"><code>point_size = 2</code>, <code>point_alpha = 0.7</code>, <code>spacing = 0.5</code>, <code>method = "swarm"</code> (<code>beeswarm</code>); <code>width = 0.2</code>, <code>height = 0</code>, <code>stroke = 0.35</code> (<code>jitter</code>)</td>
+<td style="text-align: left;"><code>cliplot_type</code> object; displays every individual observation cleanly without summary smoothing.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="3.7.2">
+<h3 data-number="3.7.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">3.7.2</span> Working with the Output</h3>
+<ul>
+<li>Use <code>type_qq()</code> first to diagnose skewness or heavy tails; if points deviate from the red diagonal, prefer rank-based tests (<code>stat.test = "kruskal.test"</code> or <code>type_cld_violin()</code>).</li>
+<li>For 2D density plots (<code>type_density2d()</code>), customize the colorbar title via <code>+ ggplot2::labs(fill = "Density")</code> and swap continuous palettes via <code>+ ggplot2::scale_fill_viridis_c(option = "mako")</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1622,7 +1707,29 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb8-259"><a href="#cb8-259" aria-hidden="true" tabindex="-1"></a>((p_qq1 <span class="sc">|</span> p_qq2) <span class="sc">/</span> (p_bee <span class="sc">|</span> p_jit)) <span class="sc">+</span></span>
 <span id="cb8-260"><a href="#cb8-260" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>) <span class="sc">&amp;</span></span>
 <span id="cb8-261"><a href="#cb8-261" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">size =</span> <span class="dv">10</span>))</span>
-<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-263"><a href="#cb8-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-264"><a href="#cb8-264" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-265"><a href="#cb8-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-266"><a href="#cb8-266" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb8-267"><a href="#cb8-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-268"><a href="#cb8-268" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb8-269"><a href="#cb8-269" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-270"><a href="#cb8-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb8-271"><a href="#cb8-271" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb8-272"><a href="#cb8-272" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_boxplot()`</span> / <span class="in">`type_pathology_boxplot()`</span> / <span class="in">`type_scatter_box_violin()`</span> <span class="pp">|</span> Quartile summaries with optional jitter, mean diamonds, and violin backdrops. <span class="pp">|</span> <span class="in">`style`</span>, <span class="in">`notch`</span>, <span class="in">`add_jitter`</span>, <span class="in">`show_mean`</span>, <span class="in">`bold_median`</span>, <span class="in">`zero_line`</span>, plus <span class="in">`stat.test = "kruskal.test" \| "wilcox.test" \| "t.test"`</span> on <span class="in">`cliplot()`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders grouped boxplots with optional omnibus or pairwise *P*-values. <span class="pp">|</span></span>
+<span id="cb8-273"><a href="#cb8-273" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_violin()`</span> / <span class="in">`type_split_violin()`</span> <span class="pp">|</span> Symmetric or back-to-back 2-arm kernel density violins. <span class="pp">|</span> <span class="in">`inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")`</span>, <span class="in">`quantiles = c(0.25, 0.5, 0.75)`</span>, <span class="in">`box_fill = c("group", "white")`</span>, <span class="in">`add_jitter`</span>, <span class="in">`trim = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws density polygons and chosen interior summary statistics. <span class="pp">|</span></span>
+<span id="cb8-274"><a href="#cb8-274" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_cld_violin()`</span> / <span class="in">`cli_calc_cld()`</span> <span class="pp">|</span> Kruskal-Wallis + Dunn BH-FDR post-hoc violin-boxplot with CLD pill badges. <span class="pp">|</span> <span class="in">`p_adjust_method = "BH"`</span>, <span class="in">`alpha = 0.05`</span>, <span class="in">`max_points_per_group = 120L`</span>, <span class="in">`cld_y = NULL`</span>, <span class="in">`show_n = TRUE`</span>, <span class="in">`show_kw_caption = TRUE`</span>, <span class="in">`group_colors = NULL`</span> <span class="pp">|</span> <span class="in">`type_cld_violin()`</span> draws raindrop + violin + boxplot + CLD badges; <span class="in">`cli_calc_cld()`</span> returns a <span class="in">`cli_cld`</span> list (<span class="in">`$kruskal`</span>, <span class="in">`$pairwise`</span>, <span class="in">`$letters`</span>). <span class="pp">|</span></span>
+<span id="cb8-275"><a href="#cb8-275" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_raincloud()`</span> / <span class="in">`type_ecology_raincloud()`</span> <span class="pp">|</span> Half-violin density slabs paired with boxplots and raw points. <span class="pp">|</span> <span class="in">`style = c("default", "ecology", "half_boxed")`</span>, <span class="in">`ref_line`</span>, <span class="in">`show_mean`</span>, <span class="in">`show_stats`</span>, <span class="in">`stat_param`</span>, <span class="in">`stat_ci_level = 0.95`</span>, <span class="in">`stat_digits`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders asymmetric density + IQR + observation layers with optional CI text. <span class="pp">|</span></span>
+<span id="cb8-276"><a href="#cb8-276" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_ridge()`</span> <span class="pp">|</span> Stacked ridgeline (joy) density plots across ordered categories. <span class="pp">|</span> <span class="in">`scale = 1.5`</span>, <span class="in">`alpha = 0.6`</span>, <span class="in">`bandwidth = NULL`</span>, <span class="in">`gradient = FALSE`</span>, <span class="in">`quantile_lines = FALSE`</span>, <span class="in">`quantiles = c(0.25, 0.5, 0.75)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders vertically offset density curves with optional median/quantile markers. <span class="pp">|</span></span>
+<span id="cb8-277"><a href="#cb8-277" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_density()`</span> / <span class="in">`type_histogram()`</span> / <span class="in">`type_density2d()`</span> <span class="pp">|</span> 1D smooth densities, binned histograms, and 2D bivariate density contours. <span class="pp">|</span> <span class="in">`alpha`</span>, <span class="in">`linewidth = 1`</span> (<span class="in">`density`</span>); <span class="in">`bins = 30`</span>, <span class="in">`alpha = 0.85`</span> (<span class="in">`histogram`</span>); <span class="in">`bins = 10`</span>, <span class="in">`show_points = FALSE`</span> (<span class="in">`density2d`</span>) <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders continuous univariate curves, frequency bars, or filled 2D contour polygons. <span class="pp">|</span></span>
+<span id="cb8-278"><a href="#cb8-278" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_qq()`</span> <span class="pp">|</span> Quantile-quantile normality diagnostic plot. <span class="pp">|</span> <span class="in">`distribution = stats::qnorm`</span>, <span class="in">`dparams = list()`</span>, <span class="in">`point_size = 2`</span>, <span class="in">`point_alpha = 0.6`</span>, <span class="in">`show_line = TRUE`</span>, <span class="in">`line_color = "#E64B35"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots empirical vs theoretical quantiles with reference diagonal. <span class="pp">|</span></span>
+<span id="cb8-279"><a href="#cb8-279" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_beeswarm()`</span> / <span class="in">`type_jitter()`</span> <span class="pp">|</span> Non-overlapping quasirandom or horizontally jittered raw point clouds. <span class="pp">|</span> <span class="in">`point_size = 2`</span>, <span class="in">`point_alpha = 0.7`</span>, <span class="in">`spacing = 0.5`</span>, <span class="in">`method = "swarm"`</span> (<span class="in">`beeswarm`</span>); <span class="in">`width = 0.2`</span>, <span class="in">`height = 0`</span>, <span class="in">`stroke = 0.35`</span> (<span class="in">`jitter`</span>) <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; displays every individual observation cleanly without summary smoothing. <span class="pp">|</span></span>
+<span id="cb8-280"><a href="#cb8-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-281"><a href="#cb8-281" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb8-282"><a href="#cb8-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-283"><a href="#cb8-283" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`type_qq()`</span> first to diagnose skewness or heavy tails; if points deviate from the red diagonal, prefer rank-based tests (<span class="in">`stat.test = "kruskal.test"`</span> or <span class="in">`type_cld_violin()`</span>).</span>
+<span id="cb8-284"><a href="#cb8-284" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For 2D density plots (<span class="in">`type_density2d()`</span>), customize the colorbar title via <span class="in">`+ ggplot2::labs(fill = "Density")`</span> and swap continuous palettes via <span class="in">`+ ggplot2::scale_fill_viridis_c(option = "mako")`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/02b-distributions-and-statistics.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

@@ -356,3 +356,22 @@ p_d <- p5_usage +
   ) &
   theme(plot.tag = element_text(face = "bold", size = 10.5))
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_pca_biplot()` | Computes standardized PCA loadings from a numeric feature matrix and renders origin-anchored loading arrows with haloed repelled labels. | `pc_x = 1L`, `pc_y = 2L`, `center = TRUE`, `scale. = TRUE`, `feature_groups = NULL`, `feature_labels = NULL`, `group_colors = NULL`, `arrow_width = 0.6`, `label_size = 3.0`, `label_halo = TRUE`, `show_variance_subtitle = TRUE` | `cliplot_type` object; draws feature loading vectors colored by category with automatic `% variance explained` axis titles and subtitle. |
+| `type_dendrogram()` | Hierarchical clustering tree supporting row distance (`"euclidean"`) or column correlation distance (`"spearman"` / `"pearson"`, $1 - |r|$) in vertical or horizontal layout. | `dist_method = "euclidean" \| "spearman" \| "pearson"`, `hclust_method = "complete" \| "ward.D2"`, `orientation = c("horizontal", "vertical")`, `leaf_groups = NULL`, `leaf_labels = NULL`, `leaf_colors = NULL`, `show_leaf_points = TRUE`, `leaf_angle = 50` | `cliplot_type` object; renders a clean Ward.D2 dendrogram with category-colored leaf dots and angled bold leaf labels. |
+| `type_cld_violin()` / `cli_calc_cld()` | Runs Kruskal-Wallis ($H$, df, $P$, $\eta^2$) and tie-corrected Dunn BH-FDR post-hoc tests, plotting layered raindrop-violin-boxplots with Compact Letter Display pill badges. | `p_adjust_method = "BH"`, `alpha = 0.05`, `max_points_per_group = 120L`, `violin_alpha = 0.42`, `box_width = 0.18`, `cld_y = NULL`, `show_n = TRUE`, `show_kw_caption = TRUE`, `group_colors = NULL` | `type_cld_violin()` renders a `ggplot` with CLD badges and `(n = ...)` ticks; `cli_calc_cld()` returns a `cli_cld` list (`$kruskal`, `$pairwise`, `$letters`). |
+| `type_correlation()` | Clustered Spearman/Pearson correlation heatmap with adaptive high-contrast numeric tile labels. | `method = "spearman"`, `type = "full"`, `cluster = TRUE`, `cluster_abs = TRUE`, `hclust_method = "ward.D2"`, `show_diag = TRUE`, `show_stars = FALSE`, `add_coef = TRUE`, `color_low = "#2166AC"`, `color_mid = "#F7F7F7"`, `color_high = "#B2182B"` | `cliplot_type` object; renders a hierarchically ordered correlation matrix switching text automatically between white and dark charcoal at $|r| > 0.52$. |
+| `ggdist::stat_halfeye()` & `ggridges::geom_density_ridges()` | Complementary distribution layers paired with `theme_cli_nature()` for 6-metric faceted rainclouds and 16S region ridgelines. | `normalize = "panels"`, `side = "right"` (`stat_halfeye`); `quantile_lines = TRUE`, `quantiles = 2` (`geom_density_ridges`) | `ggplot` panels combined via `patchwork` into Figures 1 and 7. |
+
+### Working with the Output
+
+- Inspect `res <- cli_calc_cld(d$shannon_entropy, d$region)` via `res$kruskal` (exact $H$, $P$, $\eta^2$), `res$pairwise` (all 10 Dunn BH-adjusted pairs), and `res$letters` (group medians and CLD strings).
+- The bundled dataset `system.file("extdata", "microbiome_alpha_diversity.rds", package = "cliomicplot")` returns a list with `$samples` (5,217 rows), `$literature` (68-paper survey counts), `$metrics`, `$metric_labels`, and `$metric_categories`.

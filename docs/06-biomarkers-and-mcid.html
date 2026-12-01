@@ -440,6 +440,11 @@ window.Quarto = {
   <li><a href="#minimally-clinically-important-difference-type-mcid" id="toc-minimally-clinically-important-difference-type-mcid" class="nav-link active" data-scroll-target="#minimally-clinically-important-difference-type-mcid"><span class="header-section-number">7.1</span> Minimally Clinically Important Difference: <code>type = "mcid"</code></a></li>
   <li><a href="#longitudinal-trajectories-with-severity-bands-type-trajectory" id="toc-longitudinal-trajectories-with-severity-bands-type-trajectory" class="nav-link" data-scroll-target="#longitudinal-trajectories-with-severity-bands-type-trajectory"><span class="header-section-number">7.2</span> Longitudinal Trajectories with Severity Bands: <code>type = "trajectory"</code></a></li>
   <li><a href="#time-course-translational-proteomics-xomicsshiny-dataset" id="toc-time-course-translational-proteomics-xomicsshiny-dataset" class="nav-link" data-scroll-target="#time-course-translational-proteomics-xomicsshiny-dataset"><span class="header-section-number">7.3</span> Time-Course Translational Proteomics (xOmicsShiny Dataset)</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">7.4</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">7.4.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">7.4.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/06-biomarkers-and-mcid.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -708,10 +713,60 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">7.4</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">7.4.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_mcid()</code></td>
+<td style="text-align: left;">Minimal Clinically Important Difference dumbbell connecting observed clinical effect size to validated MCID thresholds.</td>
+<td style="text-align: left;"><code>mcid = NULL</code>, <code>estimate = NULL</code>, <code>n_treated = NULL</code>, <code>category = NULL</code>, <code>sort_by_ratio = TRUE</code>, <code>segment_width = 1.2</code>, <code>mcid_tick_size = 3</code>, <code>point_size_range = c(3, 7.5)</code>, <code>palette = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws sorted horizontal dumbbells where dot size reflects sample size <span class="math inline">N</span> and color distinguishes endpoints exceeding vs below MCID.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_trajectory()</code></td>
+<td style="text-align: left;">Individual biomarker spaghetti lines over clinical severity reference bands with mean and CI overlays.</td>
+<td style="text-align: left;"><code>severity_bands = list(Mild = c(0, 25), Moderate = c(25, 50), Severe = c(50, 100))</code>, <code>severity_colors</code>, <code>show_mean = TRUE</code>, <code>show_ci = FALSE</code>, <code>show_n = TRUE</code>, <code>spaghetti_alpha = 0.18</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders shaded severity zones, subject trajectories, bold group mean curve, and visit sample sizes.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_lines()</code></td>
+<td style="text-align: left;">Multi-group longitudinal profile curves with automatic mean/median aggregation and SE ribbons.</td>
+<td style="text-align: left;"><code>linewidth = 1.15</code>, <code>aggregate = c("auto", "mean", "median", "none")</code>, <code>add_points = FALSE</code>, <code>show_se = FALSE</code>, <code>show_ribbon = FALSE</code>, <code>ribbon_alpha = 0.16</code>, <code>dodge = 0.45</code>, <code>show_mean_points = TRUE</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; draws group-aggregated time-course lines with optional error bars and shaded standard-error ribbons.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="7.4.2">
+<h3 data-number="7.4.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">7.4.2</span> Working with the Output</h3>
+<ul>
+<li>In <code>type_mcid()</code>, set <code>sort_by_ratio = TRUE</code> to rank endpoints by <span class="math inline">|\text{estimate}| / \text{MCID}</span> so clinically meaningful effects appear at the top.</li>
+<li>For time-course proteomics with replicate animals per time point, pass <code>type_lines(aggregate = "mean", show_se = TRUE, show_ribbon = TRUE)</code> so raw replicates are summarized automatically.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1427,7 +1482,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb6-202"><a href="#cb6-202" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="fu">alpha</span>(<span class="st">"white"</span>, <span class="fl">0.85</span>), <span class="at">color =</span> <span class="st">"grey85"</span>, <span class="at">linewidth =</span> <span class="fl">0.3</span>)</span>
 <span id="cb6-203"><a href="#cb6-203" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb6-204"><a href="#cb6-204" aria-hidden="true" tabindex="-1"></a>p_tc_ribbon</span>
-<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb6-205"><a href="#cb6-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-206"><a href="#cb6-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-207"><a href="#cb6-207" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-208"><a href="#cb6-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-209"><a href="#cb6-209" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb6-210"><a href="#cb6-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-211"><a href="#cb6-211" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb6-212"><a href="#cb6-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-213"><a href="#cb6-213" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb6-214"><a href="#cb6-214" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb6-215"><a href="#cb6-215" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mcid()`</span> <span class="pp">|</span> Minimal Clinically Important Difference dumbbell connecting observed clinical effect size to validated MCID thresholds. <span class="pp">|</span> <span class="in">`mcid = NULL`</span>, <span class="in">`estimate = NULL`</span>, <span class="in">`n_treated = NULL`</span>, <span class="in">`category = NULL`</span>, <span class="in">`sort_by_ratio = TRUE`</span>, <span class="in">`segment_width = 1.2`</span>, <span class="in">`mcid_tick_size = 3`</span>, <span class="in">`point_size_range = c(3, 7.5)`</span>, <span class="in">`palette = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws sorted horizontal dumbbells where dot size reflects sample size $N$ and color distinguishes endpoints exceeding vs below MCID. <span class="pp">|</span></span>
+<span id="cb6-216"><a href="#cb6-216" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_trajectory()`</span> <span class="pp">|</span> Individual biomarker spaghetti lines over clinical severity reference bands with mean and CI overlays. <span class="pp">|</span> <span class="in">`severity_bands = list(Mild = c(0, 25), Moderate = c(25, 50), Severe = c(50, 100))`</span>, <span class="in">`severity_colors`</span>, <span class="in">`show_mean = TRUE`</span>, <span class="in">`show_ci = FALSE`</span>, <span class="in">`show_n = TRUE`</span>, <span class="in">`spaghetti_alpha = 0.18`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders shaded severity zones, subject trajectories, bold group mean curve, and visit sample sizes. <span class="pp">|</span></span>
+<span id="cb6-217"><a href="#cb6-217" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_lines()`</span> <span class="pp">|</span> Multi-group longitudinal profile curves with automatic mean/median aggregation and SE ribbons. <span class="pp">|</span> <span class="in">`linewidth = 1.15`</span>, <span class="in">`aggregate = c("auto", "mean", "median", "none")`</span>, <span class="in">`add_points = FALSE`</span>, <span class="in">`show_se = FALSE`</span>, <span class="in">`show_ribbon = FALSE`</span>, <span class="in">`ribbon_alpha = 0.16`</span>, <span class="in">`dodge = 0.45`</span>, <span class="in">`show_mean_points = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws group-aggregated time-course lines with optional error bars and shaded standard-error ribbons. <span class="pp">|</span></span>
+<span id="cb6-218"><a href="#cb6-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-219"><a href="#cb6-219" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb6-220"><a href="#cb6-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-221"><a href="#cb6-221" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_mcid()`</span>, set <span class="in">`sort_by_ratio = TRUE`</span> to rank endpoints by $|\text{estimate}| / \text{MCID}$ so clinically meaningful effects appear at the top.</span>
+<span id="cb6-222"><a href="#cb6-222" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>For time-course proteomics with replicate animals per time point, pass <span class="in">`type_lines(aggregate = "mean", show_se = TRUE, show_ribbon = TRUE)`</span> so raw replicates are summarized automatically.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/06-biomarkers-and-mcid.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

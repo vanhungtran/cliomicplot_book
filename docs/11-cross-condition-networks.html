@@ -445,6 +445,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#cross-network-module-overlap-type-module_compare" id="toc-cross-network-module-overlap-type-module_compare" class="nav-link" data-scroll-target="#cross-network-module-overlap-type-module_compare"><span class="header-section-number">12.2</span> Cross-Network Module Overlap: <code>type = "module_compare"</code></a></li>
   <li><a href="#module-trait-clinical-association-heatmap-type-module_trait" id="toc-module-trait-clinical-association-heatmap-type-module_trait" class="nav-link" data-scroll-target="#module-trait-clinical-association-heatmap-type-module_trait"><span class="header-section-number">12.3</span> Module-Trait Clinical Association Heatmap: <code>type = "module_trait"</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">12.4</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">12.4.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">12.4.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/11-cross-condition-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -588,10 +593,54 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">12.4</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">12.4.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_module_compare()</code></td>
+<td style="text-align: left;">Cross-condition module overlap heatmap computing hypergeometric enrichment (<span class="math inline">-\log_{10} P</span>), Jaccard index, or representation factor (RF).</td>
+<td style="text-align: left;"><code>fill_by = c("log10p", "jaccard", "overlap", "rf")</code>, <code>show_counts = TRUE</code>, <code>show_p = FALSE</code>, <code>show_stars = TRUE</code>, <code>text_size = 3.2</code>, <code>colors = c("#F7FBFF", "#9ECAE1", "#2171B5", "#08306B")</code>, <code>show_totals = TRUE</code>, <code>total_universe = NULL</code>, <code>min_overlap = 0</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a contingency overlap matrix with exact shared feature counts, significance asterisks, and marginal module sizes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_module_trait()</code></td>
+<td style="text-align: left;">Module eigengene–trait / environmental correlation heatmap with exact <em>P</em>-values and optional clustering.</td>
+<td style="text-align: left;"><code>method = c("pearson", "spearman")</code>, <code>cor_col = NULL</code>, <code>p_col = NULL</code>, <code>show_labels = c("both", "coef_stars", "coef", "stars", "none")</code>, <code>sig_digits = 2</code>, <code>colors = c("#2166AC", "#F7F7F7", "#B2182B")</code>, <code>limits = c(-1, 1)</code>, <code>cluster_modules = FALSE</code>, <code>cluster_env = FALSE</code>, <code>p_cutoff = NULL</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; renders a diverging correlation tile matrix displaying <span class="math inline">r</span> (or <span class="math inline">\rho</span>) and significance stars or exact <em>P</em>-values per cell.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">12.4.2</span> Working with the Output</h3>
+<ul>
+<li>Switch <code>fill_by = "rf"</code> in <code>type_module_compare()</code> when comparing modules of unequal sizes so color intensity reflects fold enrichment over chance rather than raw overlap count.</li>
+<li>In <code>type_module_trait()</code>, pass either raw sample-level module eigengenes + trait columns or a precomputed long table via <code>cor_col</code> and <code>p_col</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1205,7 +1254,23 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab  =</span> <span class="st">"Microbial Network Modules"</span></span>
 <span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>p_trait</span>
-<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_module_compare()`</span> <span class="pp">|</span> Cross-condition module overlap heatmap computing hypergeometric enrichment ($-\log_{10} P$), Jaccard index, or representation factor (RF). <span class="pp">|</span> <span class="in">`fill_by = c("log10p", "jaccard", "overlap", "rf")`</span>, <span class="in">`show_counts = TRUE`</span>, <span class="in">`show_p = FALSE`</span>, <span class="in">`show_stars = TRUE`</span>, <span class="in">`text_size = 3.2`</span>, <span class="in">`colors = c("#F7FBFF", "#9ECAE1", "#2171B5", "#08306B")`</span>, <span class="in">`show_totals = TRUE`</span>, <span class="in">`total_universe = NULL`</span>, <span class="in">`min_overlap = 0`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a contingency overlap matrix with exact shared feature counts, significance asterisks, and marginal module sizes. <span class="pp">|</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_module_trait()`</span> <span class="pp">|</span> Module eigengene–trait / environmental correlation heatmap with exact *P*-values and optional clustering. | `method = c("pearson", "spearman")`, `cor_col = NULL`, `p_col = NULL`, `show_labels = c("both", "coef_stars", "coef", "stars", "none")`, `sig_digits = 2`, `colors = c("#2166AC", "#F7F7F7", "#B2182B")`, `limits = c(-1, 1)`, `cluster_modules = FALSE`, `cluster_env = FALSE`, `p_cutoff = NULL` | `cliplot_type` object; renders a diverging correlation tile matrix displaying $r$ (or $\rho$) and significance stars or exact *P*-values per cell. <span class="pp">|</span></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Switch <span class="in">`fill_by = "rf"`</span> in <span class="in">`type_module_compare()`</span> when comparing modules of unequal sizes so color intensity reflects fold enrichment over chance rather than raw overlap count.</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_module_trait()`</span>, pass either raw sample-level module eigengenes + trait columns or a precomputed long table via <span class="in">`cor_col`</span> and <span class="in">`p_col`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/11-cross-condition-networks.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

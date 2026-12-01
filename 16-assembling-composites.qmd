@@ -137,3 +137,21 @@ cli_save(
   dpi        = 600
 )
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cli_journal_size()` | Supplies exact publisher trim widths and maximum heights for multi-panel layout planning. | `journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")`, `column = c("single", "one_half", "double", "full")` | Named list (`$width_mm`, `$height_mm`, `$width_in`, `$height_in`, `$max_height_mm`). |
+| `cli_save()` | Saves single plots or `patchwork` composites at exact journal dimensions and DPI, with optional SciFig QA verification. | `plot = ggplot2::last_plot()`, `file = "figure.png"`, `journal`, `column`, `width = NULL`, `height = NULL`, `dpi = 300`, `units = "in"`, `qa = FALSE`, `...` | Writes publication image (`.png`, `.pdf`, `.svg`, `.tiff`) to disk and returns the output path invisibly. |
+| `patchwork::plot_layout()` / `plot_annotation()` | Controls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (`a`, `b`, `c`). | `widths`, `heights`, `guides = "collect"`, `tag_levels = "a" \| "A"`, `title`, `subtitle`, `caption` | Returns a `patchwork` object ready for `cli_save()`. |
+| Composite plot types (`type_waterfall()`, `type_swimmer()`, `type_module_compare()`, `cliplot_cross_network_graph()`, `cliplot_env_network()`) | Individual domain panels assembled side-by-side (`|`) or stacked (`/`) into manuscript figures. | Each type's domain arguments plus `theme = "nature"` / `preset = "nature"` | Harmonized multi-panel `patchwork` figure sharing consistent typography and line weights. |
+
+### Working with the Output
+
+- Always set `qa = TRUE` inside `cli_save()` for final journal submissions to trigger an automatic `cli_scifig_qa()` font-floor and physical-dimension audit during export.
+- Use `theme(plot.tag = element_text(face = "bold", size = 10))` via `&` on the outer `patchwork` object so panel tags stay uniform across heterogeneous plot types.

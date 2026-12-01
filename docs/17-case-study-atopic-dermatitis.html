@@ -112,6 +112,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -400,6 +443,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#step-3-cytokine-activation-across-cutaneous-lineages-split-violins" id="toc-step-3-cytokine-activation-across-cutaneous-lineages-split-violins" class="nav-link" data-scroll-target="#step-3-cytokine-activation-across-cutaneous-lineages-split-violins"><span class="header-section-number">18.4</span> Step 3: Cytokine Activation Across Cutaneous Lineages: Split Violins</a></li>
   <li><a href="#step-4-cutaneous-dysbiosis-across-anatomical-sites" id="toc-step-4-cutaneous-dysbiosis-across-anatomical-sites" class="nav-link" data-scroll-target="#step-4-cutaneous-dysbiosis-across-anatomical-sites"><span class="header-section-number">18.5</span> Step 4: Cutaneous Dysbiosis Across Anatomical Sites</a></li>
   <li><a href="#step-5-cutaneous-microbiome-coupling-with-multi-domain-environmental-drivers" id="toc-step-5-cutaneous-microbiome-coupling-with-multi-domain-environmental-drivers" class="nav-link" data-scroll-target="#step-5-cutaneous-microbiome-coupling-with-multi-domain-environmental-drivers"><span class="header-section-number">18.6</span> Step 5: Cutaneous Microbiome Coupling with Multi-Domain Environmental Drivers</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">18.7</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">18.7.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">18.7.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/17-case-study-atopic-dermatitis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -616,10 +664,65 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="18.7">
+<h2 data-number="18.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">18.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="18.7.1">
+<h3 data-number="18.7.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">18.7.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>type_volcano()</code></td>
+<td style="text-align: left;">Bulk RNA-seq lesional vs healthy skin differential expression volcano plot (GSE121212).</td>
+<td style="text-align: left;"><code>fc_cutoff = 1</code>, <code>pval_cutoff = 0.05</code>, <code>label_genes</code>, <code>up_color</code>, <code>down_color</code>, <code>cutoff_region_alpha = 0.045</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; highlights Th2/barrier signatures (<em>CCL18</em>, <em>S100A7</em>, <em>LCE3A</em>, <em>SERPINB4</em>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_split_violin()</code></td>
+<td style="text-align: left;">Back-to-back clinical severity (SCORAD) or biomarker distributions across <em>FLG</em> genotype / treatment arms.</td>
+<td style="text-align: left;"><code>inner = c("quartiles", "boxplot", "mean_se", "none")</code>, <code>box_fill = c("group", "white")</code>, <code>violin_alpha = 0.8</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; compares two subgroups directly on a shared x-axis.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>type_bubble_matrix()</code></td>
+<td style="text-align: left;">Cutaneous metagenomic differential abundance across anatomical skin sites.</td>
+<td style="text-align: left;"><code>size_col</code>, <code>fill_col</code>, <code>min_size = 1.5</code>, <code>max_size = 6.5</code>, <code>midpoint = 0</code>, <code>palette = "nature"</code>, <code>limits = c(-2, 2)</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; shows directional microbial shifts (<em>S. aureus</em> expansion vs commensal depletion) scaled by <span class="math inline">-\log_{10} q</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot_env_network()</code></td>
+<td style="text-align: left;">Integrated skin microbiome–barrier–cytokine–exposome 4-corner coupled network.</td>
+<td style="text-align: left;"><code>preset = "clinical"</code>, <code>label_type</code>, <code>show_asterisks = TRUE</code>, <code>link_width_range = c(0.4, 1.4)</code>, <code>scifig = FALSE</code></td>
+<td style="text-align: left;"><code>ggplot</code> object unifying central microbial modules with 4 peripheral clinical correlation triangles.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="18.7.2">
+<h3 data-number="18.7.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">18.7.2</span> Working with the Output</h3>
+<ul>
+<li>Combine individual omics panels with <code>patchwork</code> (<code>(p_volc | p_vln) / p_bubble</code>) and export at double-column width (<code>183 mm</code>) via <code>cli_save(..., journal = "nature", column = "double")</code>.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1278,7 +1381,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb6-145"><a href="#cb6-145" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig             =</span> <span class="cn">TRUE</span></span>
 <span id="cb6-146"><a href="#cb6-146" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-147"><a href="#cb6-147" aria-hidden="true" tabindex="-1"></a>p_env</span>
-<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb6-148"><a href="#cb6-148" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb6-149"><a href="#cb6-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-150"><a href="#cb6-150" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb6-151"><a href="#cb6-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-152"><a href="#cb6-152" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb6-153"><a href="#cb6-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-154"><a href="#cb6-154" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb6-155"><a href="#cb6-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-156"><a href="#cb6-156" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb6-157"><a href="#cb6-157" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb6-158"><a href="#cb6-158" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano()`</span> <span class="pp">|</span> Bulk RNA-seq lesional vs healthy skin differential expression volcano plot (GSE121212). <span class="pp">|</span> <span class="in">`fc_cutoff = 1`</span>, <span class="in">`pval_cutoff = 0.05`</span>, <span class="in">`label_genes`</span>, <span class="in">`up_color`</span>, <span class="in">`down_color`</span>, <span class="in">`cutoff_region_alpha = 0.045`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; highlights Th2/barrier signatures (*CCL18*, *S100A7*, *LCE3A*, *SERPINB4*). <span class="pp">|</span></span>
+<span id="cb6-159"><a href="#cb6-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_split_violin()`</span> <span class="pp">|</span> Back-to-back clinical severity (SCORAD) or biomarker distributions across *FLG* genotype / treatment arms. <span class="pp">|</span> <span class="in">`inner = c("quartiles", "boxplot", "mean_se", "none")`</span>, <span class="in">`box_fill = c("group", "white")`</span>, <span class="in">`violin_alpha = 0.8`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; compares two subgroups directly on a shared x-axis. <span class="pp">|</span></span>
+<span id="cb6-160"><a href="#cb6-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bubble_matrix()`</span> <span class="pp">|</span> Cutaneous metagenomic differential abundance across anatomical skin sites. <span class="pp">|</span> <span class="in">`size_col`</span>, <span class="in">`fill_col`</span>, <span class="in">`min_size = 1.5`</span>, <span class="in">`max_size = 6.5`</span>, <span class="in">`midpoint = 0`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`limits = c(-2, 2)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; shows directional microbial shifts (*S. aureus* expansion vs commensal depletion) scaled by $-\log_{10} q$. <span class="pp">|</span></span>
+<span id="cb6-161"><a href="#cb6-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_env_network()`</span> <span class="pp">|</span> Integrated skin microbiome–barrier–cytokine–exposome 4-corner coupled network. <span class="pp">|</span> <span class="in">`preset = "clinical"`</span>, <span class="in">`label_type`</span>, <span class="in">`show_asterisks = TRUE`</span>, <span class="in">`link_width_range = c(0.4, 1.4)`</span>, <span class="in">`scifig = FALSE`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object unifying central microbial modules with 4 peripheral clinical correlation triangles. <span class="pp">|</span></span>
+<span id="cb6-162"><a href="#cb6-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-163"><a href="#cb6-163" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb6-164"><a href="#cb6-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-165"><a href="#cb6-165" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Combine individual omics panels with <span class="in">`patchwork`</span> (<span class="in">`(p_volc | p_vln) / p_bubble`</span>) and export at double-column width (<span class="in">`183 mm`</span>) via <span class="in">`cli_save(..., journal = "nature", column = "double")`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/17-case-study-atopic-dermatitis.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

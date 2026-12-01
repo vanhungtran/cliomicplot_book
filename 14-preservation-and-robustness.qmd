@@ -124,3 +124,21 @@ The balance of positive co-occurrences (mutualism, cross-feeding, or shared envi
 p_edge <- cliplot(type = type_edge_dynamics(mode = "stack"))
 p_edge
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cli_demo_vitality_multiomics()` | Generates a synthetic 3-condition (`KO`, `WT`, `OE`) multi-omics dataset and correlation networks for preservation and robustness demos. | `n_samples = 30`, `n_features = 60`, `seed = 42` | Named list containing abundance matrices, environmental tables, module labels, and condition correlation networks. |
+| `cli_module_preservation()` / `cliplot_module_preservation()` | Permutation-based WGCNA-style module preservation statistics ($Z_{\text{summary}}$, $Z_{\text{density}}$, $Z_{\text{connectivity}}$) and diagnostic plot. | `ref_data`, `test_data`, `ref_modules`, `test_modules = NULL`, `n_perm = 100`, `method = c("pearson", "spearman")`, `seed = 42` | `cli_module_preservation()` returns a data frame with `module`, `size`, `z_density`, `z_connectivity`, `z_summary`, and preservation tier (`< 2` none, `2–10` moderate, `> 10` strong); `cliplot_module_preservation()` renders a `ggplot` dot/threshold chart. |
+| `cli_network_robustness()` / `cliplot_network_robustness()` | Simulates sequential random or degree-targeted node removal to evaluate network resilience. | `networks` (named list of adjacency/correlation matrices), `attack = c("random", "degree")`, `rm_fractions = seq(0.05, 0.9, by = 0.05)`, `metric = c("natural_connectivity", "remain_nodes", "giant_component")`, `n_perm = 30`, `threshold = 0.3`, `seed = 42` | `cli_network_robustness()` returns a summary table of mean/SD connectivity vs removal fraction; `cliplot_network_robustness()` plots decay curves with shaded uncertainty bands. |
+| `type_zipi()` | Guimerà & Amaral (2005) within-module connectivity ($Z_i$) vs participation coefficient ($P_i$) keystone hub plot. | `z_threshold = 2.5`, `p_threshold = 0.62`, `show_quadrants = TRUE`, `label_hubs = TRUE`, `label_top = 8`, `show_rug = TRUE`, `show_summary = TRUE`, `adj_mat = NULL`, `modules = NULL` | `cliplot_type` object; classifies nodes into Peripherals, Connectors, Module Hubs, and Network Hubs across four shaded quadrants. |
+| `type_edge_dynamics()` | Visualizes positive (mutualism) vs negative (competition) edge-sign proportions or ratios across conditions. | `mode = c("stack", "ratio", "counts")`, `pos_color = "#4DBBD5"`, `neg_color = "#E64B35"`, `bar_width = 0.65`, `show_labels = TRUE`, `threshold_ratio = NULL`, `edge_data = NULL` | `cliplot_type` object; renders 100% stacked sign bars, negative-to-positive ratio trends, or grouped absolute edge counts. |
+
+### Working with the Output
+
+- Keep `cli_module_preservation()` and `cli_network_robustness()` outputs as data frames for reporting exact $Z_{\text{summary}}$ scores and natural connectivity AUC values in manuscript tables before plotting.

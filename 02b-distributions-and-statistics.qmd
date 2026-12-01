@@ -260,3 +260,25 @@ p_jit <- cliplot(
   plot_annotation(tag_levels = "a") &
   theme(plot.tag = element_text(face = "bold", size = 10))
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_boxplot()` / `type_pathology_boxplot()` / `type_scatter_box_violin()` | Quartile summaries with optional jitter, mean diamonds, and violin backdrops. | `style`, `notch`, `add_jitter`, `show_mean`, `bold_median`, `zero_line`, plus `stat.test = "kruskal.test" \| "wilcox.test" \| "t.test"` on `cliplot()` | `cliplot_type` object; renders grouped boxplots with optional omnibus or pairwise *P*-values. |
+| `type_violin()` / `type_split_violin()` | Symmetric or back-to-back 2-arm kernel density violins. | `inner = c("boxplot", "quartiles", "mean_se", "median_iqr", "none")`, `quantiles = c(0.25, 0.5, 0.75)`, `box_fill = c("group", "white")`, `add_jitter`, `trim = TRUE` | `cliplot_type` object; draws density polygons and chosen interior summary statistics. |
+| `type_cld_violin()` / `cli_calc_cld()` | Kruskal-Wallis + Dunn BH-FDR post-hoc violin-boxplot with CLD pill badges. | `p_adjust_method = "BH"`, `alpha = 0.05`, `max_points_per_group = 120L`, `cld_y = NULL`, `show_n = TRUE`, `show_kw_caption = TRUE`, `group_colors = NULL` | `type_cld_violin()` draws raindrop + violin + boxplot + CLD badges; `cli_calc_cld()` returns a `cli_cld` list (`$kruskal`, `$pairwise`, `$letters`). |
+| `type_raincloud()` / `type_ecology_raincloud()` | Half-violin density slabs paired with boxplots and raw points. | `style = c("default", "ecology", "half_boxed")`, `ref_line`, `show_mean`, `show_stats`, `stat_param`, `stat_ci_level = 0.95`, `stat_digits` | `cliplot_type` object; renders asymmetric density + IQR + observation layers with optional CI text. |
+| `type_ridge()` | Stacked ridgeline (joy) density plots across ordered categories. | `scale = 1.5`, `alpha = 0.6`, `bandwidth = NULL`, `gradient = FALSE`, `quantile_lines = FALSE`, `quantiles = c(0.25, 0.5, 0.75)` | `cliplot_type` object; renders vertically offset density curves with optional median/quantile markers. |
+| `type_density()` / `type_histogram()` / `type_density2d()` | 1D smooth densities, binned histograms, and 2D bivariate density contours. | `alpha`, `linewidth = 1` (`density`); `bins = 30`, `alpha = 0.85` (`histogram`); `bins = 10`, `show_points = FALSE` (`density2d`) | `cliplot_type` object; renders continuous univariate curves, frequency bars, or filled 2D contour polygons. |
+| `type_qq()` | Quantile-quantile normality diagnostic plot. | `distribution = stats::qnorm`, `dparams = list()`, `point_size = 2`, `point_alpha = 0.6`, `show_line = TRUE`, `line_color = "#E64B35"` | `cliplot_type` object; plots empirical vs theoretical quantiles with reference diagonal. |
+| `type_beeswarm()` / `type_jitter()` | Non-overlapping quasirandom or horizontally jittered raw point clouds. | `point_size = 2`, `point_alpha = 0.7`, `spacing = 0.5`, `method = "swarm"` (`beeswarm`); `width = 0.2`, `height = 0`, `stroke = 0.35` (`jitter`) | `cliplot_type` object; displays every individual observation cleanly without summary smoothing. |
+
+### Working with the Output
+
+- Use `type_qq()` first to diagnose skewness or heavy tails; if points deviate from the red diagonal, prefer rank-based tests (`stat.test = "kruskal.test"` or `type_cld_violin()`).
+- For 2D density plots (`type_density2d()`), customize the colorbar title via `+ ggplot2::labs(fill = "Density")` and swap continuous palettes via `+ ggplot2::scale_fill_viridis_c(option = "mako")`.

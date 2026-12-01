@@ -198,3 +198,21 @@ p_slope <- cliplot(
 )
 p_slope
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `type_manhattan()` | Genome-wide association (GWAS / mGWAS) Manhattan plot across chromosomes with lead-locus labeling. | `threshold = 0.05`, `is_already_log10 = FALSE`, `point_size = 1.2`, `chr_colors = c("#2B5C8F", "#82B0D2")`, `highlight_color = "#E64B35"`, `label_hits = TRUE`, `label_col = NULL`, `max_overlaps = 25` | `cliplot_type` object; renders alternating chromosome blocks, significance threshold line, highlighted lead variants, and repelled locus labels. |
+| `type_mr_coloc()` | Proteome-wide Mendelian randomization and colocalization (PP.H4 / PP.H3) evidence grid. | `beta_col`, `se_col`, `z_col`, `p_col`, `pp4_col`, `pp3_col`, `fdr_col`, `p_threshold = 0.05`, `bonferroni = TRUE`, `coloc_threshold = 0.8`, `discordant_threshold = 0.8`, `colors = c("#2166AC", "white", "#B2182B")`, `limits = c(-6, 6)` | `cliplot_type` object; draws a diverging Wald-ratio $z$-score matrix overlaid with triangle glyphs marking strong colocalization ($\text{PP.H4} \ge 0.8$) and discordance flags. |
+| `type_composition()` | Stacked relative-abundance / cell-lineage composition bars with an aligned clinical cohort track. | `sample_col`, `lineage_col`, `share_col`, `track_col`, `facet_col`, `track_y = -0.05`, `palette = "nature"`, `show_percentages = TRUE`, `reorder_by_track = TRUE` | `cliplot_type` object; renders 100% stacked sample bars ordered by clinical phenotype track with a bottom phenotype ribbon. |
+| `type_slope()` | Paired immune-ageing or pre/post trajectory comparisons across matched donors. | `pair`, `color_by`, `linewidth = 0.65`, `point_size = 2.6`, `reference_line = NULL` | `cliplot_type` object; renders paired slopes connecting matched observations. |
+
+### Working with the Output
+
+- In `type_manhattan()`, set `threshold = 5e-8` for standard human GWAS or `1e-5` for suggestive mGWAS loci; set `is_already_log10 = TRUE` if the y-column is already $-\log_{10}(P)$.
+- In `type_mr_coloc()`, columns for `z_col`, `p_col`, `pp4_col`, and `pp3_col` can be auto-detected from standard summary tables or named explicitly for full reproducibility.

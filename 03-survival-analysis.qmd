@@ -74,3 +74,20 @@ p_ci <- cliplot(
 )
 p_ci
 ```
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `cliplot(Surv(time, status) ~ group, ...)` | Formula dispatch detecting `survival::Surv()` on the left-hand side and routing grouping strata automatically. | `data`, `type = "km"` or `type_km(...)`, `palette`, `theme`, `title`, `subtitle`, `xlab`, `ylab` | Returns a `ggplot` or stacked `patchwork` object (curve panel + aligned numbers-at-risk table when `risk_table = TRUE`). |
+| `type_km()` | Kaplan-Meier survival or cumulative incidence estimator and plotter. | `risk_table = TRUE`, `pval = TRUE`, `conf_int = FALSE`, `median_line = FALSE`, `cumulative_incidence = FALSE`, `milestones = NULL`, `censor = TRUE`, `censor_size = 1.8`, `linewidth = 0.8`, `engine = c("auto", "native", "survminer")` | `cliplot_type` object; draws step functions, censoring ticks, 95% Greenwood CI ribbons, log-rank *P*-value annotation, milestone callouts, and optional at-risk table. |
+| `clitheme()` | Sets clinical journal typography (e.g., `"nejm"`, `"lancet"`, `"nature"`). | `theme = "nejm"` | Active `ggplot2` theme applied to survival curves and risk tables. |
+
+### Working with the Output
+
+- Toggle `cumulative_incidence = TRUE` to flip from survival $S(t)$ to event incidence $1 - S(t)$ (common in cardiology and safety endpoints) and pass `milestones = c(180, 365, 730)` to annotate exact landmark percentages.
+- Set `engine = "native"` to guarantee zero `survminer` dependency and full `patchwork` composability inside multi-panel clinical figures.

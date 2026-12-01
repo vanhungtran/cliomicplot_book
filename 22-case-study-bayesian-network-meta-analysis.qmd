@@ -838,3 +838,22 @@ p_funnel
 | **Fig 10** | `Fig7_expanded_nma.png` | Network evidence expansion | Comparative forest plot highlighting newly integrated trial (BREEZE-AD5) |
 | **Fig 11** | `FigS1_stratified_nma.png` | Monotherapy vs. +TCS comparison | Stratified dodged forest plot testing relative effect consistency |
 | **Fig 12** | `FigS2_funnel.png` | Publication bias & small-study effects | Inverted SE funnel plot with pseudo 95% confidence interval boundaries |
+
+---
+
+## Chapter Reference: Functions, Options, and Outputs
+
+### Core Functions and Key Options
+
+| Function | Purpose | Key Options & Defaults | Output |
+|:---|:---|:---|:---|
+| `clitheme()` | Applies uniform journal styling (`"nature"`, `"lancet"`, `"nejm"`) across all 12 NMA evidence-synthesis figures. | `theme = "nature"`, `base_size` | Active `ggplot2` theme object. |
+| `ggplot2::geom_segment()` + `geom_point()` (Evidence Network & Polar Star Diagrams) | Encodes trial counts by edge linewidth and total randomized patients by node size across treatment classes. | `linewidth = trials`, `size = n_patients`, `color = drug_class`, `coord_fixed()` | `ggplot` evidence network topology map showing direct trial comparisons and NCT study identifiers. |
+| `ggplot2::geom_errorbarh()` + `geom_point()` (NMA Forest & Bivariate Cross-Plots) | Displays posterior median EASI-75 / EASI-90 rates, odds ratios vs Placebo, and 2D skin-vs-pruritus credible intervals. | `xmin = lower`, `xmax = upper`, `ymin = itch_low`, `ymax = itch_high`, `scale_x_log10()` (for ORs) | `ggplot` forest or 2D efficacy frontier plot with 95% credible intervals (CrIs). |
+| `ggplot2::geom_tile()` + `geom_text()` (Pairwise League Table & P-Score Ranking Matrix) | Summarizes all pairwise relative treatment effects ($\log\text{OR}$ with 95% CrI) and SUCRA / P-score rankings across endpoints. | `scale_fill_gradient2(midpoint = 0)` (league table), `scale_fill_viridis_c()` (P-scores) | Symmetric pairwise comparison matrix and ranked treatment heatmap. |
+| Funnel Plot (`SE` vs `log OR`) | Diagnoses small-study effects and publication bias across randomized trials. | `scale_y_reverse()` (SE increasing downward), pseudo-95% CI funnel polygon (`±1.96 * SE`) | `ggplot` funnel diagnostic chart centered on the pooled effect estimate. |
+
+### Working with the Output
+
+- Every figure in this chapter is constructed from transparent, structured NMA summary tables (posterior medians, 95% CrIs, P-scores, and pairwise $\log\text{OR}$ matrices), making it straightforward to substitute updated outputs from `gemtc`, `multinma`, or `netmeta`.
+- Combine complementary panels (e.g., Network Topology + EASI-75 Forest + P-Score Heatmap) with `patchwork` and save via `cli_save(..., journal = "lancet", column = "double")`.

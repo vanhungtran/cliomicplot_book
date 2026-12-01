@@ -441,6 +441,11 @@ window.Quarto = {
   <li><a href="#example-1-3-panel-systems-biology-composite" id="toc-example-1-3-panel-systems-biology-composite" class="nav-link" data-scroll-target="#example-1-3-panel-systems-biology-composite"><span class="header-section-number">17.2</span> Example 1: 3-Panel Systems Biology Composite</a></li>
   <li><a href="#example-2-clinical-trial-recist-response-composite" id="toc-example-2-clinical-trial-recist-response-composite" class="nav-link" data-scroll-target="#example-2-clinical-trial-recist-response-composite"><span class="header-section-number">17.3</span> Example 2: Clinical Trial RECIST Response Composite</a></li>
   <li><a href="#publication-export-with-cli_save-and-cli_journal_size" id="toc-publication-export-with-cli_save-and-cli_journal_size" class="nav-link" data-scroll-target="#publication-export-with-cli_save-and-cli_journal_size"><span class="header-section-number">17.4</span> Publication Export with <code>cli_save()</code> and <code>cli_journal_size()</code></a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">17.5</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <ul class="collapse">
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">17.5.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">17.5.2</span> Working with the Output</a></li>
+  </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/16-assembling-composites.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -615,10 +620,66 @@ window.Quarto = {
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height_mm  =</span> <span class="dv">180</span>,</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi        =</span> <span class="dv">600</span></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">17.5</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="17.5.1">
+<h3 data-number="17.5.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">17.5.1</span> Core Functions and Key Options</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Purpose</th>
+<th style="text-align: left;">Key Options &amp; Defaults</th>
+<th style="text-align: left;">Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_journal_size()</code></td>
+<td style="text-align: left;">Supplies exact publisher trim widths and maximum heights for multi-panel layout planning.</td>
+<td style="text-align: left;"><code>journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")</code>, <code>column = c("single", "one_half", "double", "full")</code></td>
+<td style="text-align: left;">Named list (<code>$width_mm</code>, <code>$height_mm</code>, <code>$width_in</code>, <code>$height_in</code>, <code>$max_height_mm</code>).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cli_save()</code></td>
+<td style="text-align: left;">Saves single plots or <code>patchwork</code> composites at exact journal dimensions and DPI, with optional SciFig QA verification.</td>
+<td style="text-align: left;"><code>plot = ggplot2::last_plot()</code>, <code>file = "figure.png"</code>, <code>journal</code>, <code>column</code>, <code>width = NULL</code>, <code>height = NULL</code>, <code>dpi = 300</code>, <code>units = "in"</code>, <code>qa = FALSE</code>, <code>...</code></td>
+<td style="text-align: left;">Writes publication image (<code>.png</code>, <code>.pdf</code>, <code>.svg</code>, <code>.tiff</code>) to disk and returns the output path invisibly.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>patchwork::plot_layout()</code> / <code>plot_annotation()</code></td>
+<td style="text-align: left;">Controls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (<code>a</code>, <code>b</code>, <code>c</code>).</td>
+<td style="text-align: left;"><code>widths</code>, <code>heights</code>, <code>guides = "collect"</code>, <code>tag_levels = "a" \| "A"</code>, <code>title</code>, <code>subtitle</code>, <code>caption</code></td>
+<td style="text-align: left;">Returns a <code>patchwork</code> object ready for <code>cli_save()</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Composite plot types (<code>type_waterfall()</code>, <code>type_swimmer()</code>, <code>type_module_compare()</code>, <code>cliplot_cross_network_graph()</code>, <code>cliplot_env_network()</code>)</td>
+<td style="text-align: left;">Individual domain panels assembled side-by-side (<code>|</code>) or stacked (<code>/</code>) into manuscript figures.</td>
+<td style="text-align: left;">Each type’s domain arguments plus <code>theme = "nature"</code> / <code>preset = "nature"</code></td>
+<td style="text-align: left;">Harmonized multi-panel <code>patchwork</code> figure sharing consistent typography and line weights.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="working-with-the-output" class="level3" data-number="17.5.2">
+<h3 data-number="17.5.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">17.5.2</span> Working with the Output</h3>
+<ul>
+<li>Always set <code>qa = TRUE</code> inside <code>cli_save()</code> for final journal submissions to trigger an automatic <code>cli_scifig_qa()</code> font-floor and physical-dimension audit during export.</li>
+<li>Use <code>theme(plot.tag = element_text(face = "bold", size = 10))</code> via <code>&amp;</code> on the outer <code>patchwork</code> object so panel tags stay uniform across heterogeneous plot types.</li>
+</ul>
 
 
 <!-- -->
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -1268,7 +1329,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>  <span class="at">height_mm  =</span> <span class="dv">180</span>,</span>
 <span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi        =</span> <span class="dv">600</span></span>
 <span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-145"><a href="#cb4-145" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb4-146"><a href="#cb4-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-147"><a href="#cb4-147" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb4-148"><a href="#cb4-148" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb4-149"><a href="#cb4-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_journal_size()`</span> <span class="pp">|</span> Supplies exact publisher trim widths and maximum heights for multi-panel layout planning. <span class="pp">|</span> <span class="in">`journal = c("nature", "natcomms", "science", "cell", "jama", "nejm", "lancet", "plos", "ieee")`</span>, <span class="in">`column = c("single", "one_half", "double", "full")`</span> <span class="pp">|</span> Named list (<span class="in">`$width_mm`</span>, <span class="in">`$height_mm`</span>, <span class="in">`$width_in`</span>, <span class="in">`$height_in`</span>, <span class="in">`$max_height_mm`</span>). <span class="pp">|</span></span>
+<span id="cb4-150"><a href="#cb4-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_save()`</span> <span class="pp">|</span> Saves single plots or <span class="in">`patchwork`</span> composites at exact journal dimensions and DPI, with optional SciFig QA verification. <span class="pp">|</span> <span class="in">`plot = ggplot2::last_plot()`</span>, <span class="in">`file = "figure.png"`</span>, <span class="in">`journal`</span>, <span class="in">`column`</span>, <span class="in">`width = NULL`</span>, <span class="in">`height = NULL`</span>, <span class="in">`dpi = 300`</span>, <span class="in">`units = "in"`</span>, <span class="in">`qa = FALSE`</span>, <span class="in">`...`</span> <span class="pp">|</span> Writes publication image (<span class="in">`.png`</span>, <span class="in">`.pdf`</span>, <span class="in">`.svg`</span>, <span class="in">`.tiff`</span>) to disk and returns the output path invisibly. <span class="pp">|</span></span>
+<span id="cb4-151"><a href="#cb4-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`patchwork::plot_layout()`</span> / <span class="in">`plot_annotation()`</span> <span class="pp">|</span> Controls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (<span class="in">`a`</span>, <span class="in">`b`</span>, <span class="in">`c`</span>). <span class="pp">|</span> <span class="in">`widths`</span>, <span class="in">`heights`</span>, <span class="in">`guides = "collect"`</span>, <span class="in">`tag_levels = "a" \| "A"`</span>, <span class="in">`title`</span>, <span class="in">`subtitle`</span>, <span class="in">`caption`</span> <span class="pp">|</span> Returns a <span class="in">`patchwork`</span> object ready for <span class="in">`cli_save()`</span>. <span class="pp">|</span></span>
+<span id="cb4-152"><a href="#cb4-152" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Composite plot types (<span class="in">`type_waterfall()`</span>, <span class="in">`type_swimmer()`</span>, <span class="in">`type_module_compare()`</span>, <span class="in">`cliplot_cross_network_graph()`</span>, <span class="in">`cliplot_env_network()`</span>) <span class="pp">|</span> Individual domain panels assembled side-by-side (<span class="in">`|`</span>) or stacked (<span class="in">`/`</span>) into manuscript figures. <span class="pp">|</span> Each type's domain arguments plus <span class="in">`theme = "nature"`</span> / <span class="in">`preset = "nature"`</span> <span class="pp">|</span> Harmonized multi-panel <span class="in">`patchwork`</span> figure sharing consistent typography and line weights. <span class="pp">|</span></span>
+<span id="cb4-153"><a href="#cb4-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-154"><a href="#cb4-154" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb4-155"><a href="#cb4-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-156"><a href="#cb4-156" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Always set <span class="in">`qa = TRUE`</span> inside <span class="in">`cli_save()`</span> for final journal submissions to trigger an automatic <span class="in">`cli_scifig_qa()`</span> font-floor and physical-dimension audit during export.</span>
+<span id="cb4-157"><a href="#cb4-157" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Use <span class="in">`theme(plot.tag = element_text(face = "bold", size = 10))`</span> via <span class="in">`&amp;`</span> on the outer <span class="in">`patchwork`</span> object so panel tags stay uniform across heterogeneous plot types.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/16-assembling-composites.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
