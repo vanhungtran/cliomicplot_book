@@ -139,6 +139,7 @@ p_cld <- cliplot(
   ),
   theme = "nature",
   title = "CLD Violin: 16S Primer Regions (n = 5,217)",
+  subtitle = "Dunn's post-hoc test (BH-FDR, P < 0.05)",
   xlab  = "16S rRNA Region", ylab = "Shannon Entropy (bits)"
 )
 
