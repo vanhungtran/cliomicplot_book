@@ -442,10 +442,11 @@ window.Quarto = {
   <li><a href="#contrast-2-psoriasis-vs.-control-skin-gse121212" id="toc-contrast-2-psoriasis-vs.-control-skin-gse121212" class="nav-link" data-scroll-target="#contrast-2-psoriasis-vs.-control-skin-gse121212"><span class="header-section-number">8.3</span> Contrast 2: Psoriasis vs.&nbsp;Control Skin (GSE121212)</a></li>
   <li><a href="#contrast-3-head-to-head-divergence-ad-vs.-psoriasis" id="toc-contrast-3-head-to-head-divergence-ad-vs.-psoriasis" class="nav-link" data-scroll-target="#contrast-3-head-to-head-divergence-ad-vs.-psoriasis"><span class="header-section-number">8.4</span> Contrast 3: Head-to-Head Divergence (AD vs.&nbsp;Psoriasis)</a></li>
   <li><a href="#multi-contrast-4-panel-grid" id="toc-multi-contrast-4-panel-grid" class="nav-link" data-scroll-target="#multi-contrast-4-panel-grid"><span class="header-section-number">8.5</span> Multi-Contrast 4-Panel Grid</a></li>
-  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.6</span> Chapter Reference: Functions, Options, and Outputs</a>
+  <li><a href="#three-way-polar-and-3d-volcano-plots-volcano3d-color-concept" id="toc-three-way-polar-and-3d-volcano-plots-volcano3d-color-concept" class="nav-link" data-scroll-target="#three-way-polar-and-3d-volcano-plots-volcano3d-color-concept"><span class="header-section-number">8.6</span> Three-Way Polar and 3D Volcano Plots (<code>volcano3D</code> Color Concept)</a></li>
+  <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.7</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
-  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">8.6.1</span> Core Functions and Key Options</a></li>
-  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">8.6.2</span> Working with the Output</a></li>
+  <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">8.7.1</span> Core Functions and Key Options</a></li>
+  <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">8.7.2</span> Working with the Output</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/07-differential-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -653,12 +654,101 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="three-way-polar-and-3d-volcano-plots-volcano3d-color-concept" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="three-way-polar-and-3d-volcano-plots-volcano3d-color-concept"><span class="header-section-number">8.6</span> Three-Way Polar and 3D Volcano Plots (<code>volcano3D</code> Color Concept)</h2>
+<p>Following the <strong>volcano3D</strong> framework (Goldmann &amp; Lewis, <em>volcano3D</em>; Lewis et al., <em>Cell Reports</em> 2019; <code>https://cloud.r-project.org/web/packages/volcano3D/vignettes/Vignette.html</code>), <code>cliomicplot</code> supports both:</p>
+<ol type="1">
+<li><strong>The <code>volcano3D</code> color concept in <code>type_volcano()</code></strong>: <code>color_concept = "volcano3d"</code> pairs high-contrast primary Red (<code>#E41A1C</code>) and Dodger Blue (<code>#1E90FF</code>) against muted <code>grey60</code> non-significant features, while <code>color_concept = "significance"</code> maps signed <span class="math inline">-\log_{10}(P)</span> across a continuous diverging Blue–Cyan–Grey–Gold–Red scale. Combined with <code>label_top</code>, <code>show_counts = TRUE</code>, and <code>size_by_sig = TRUE</code>, key drivers stand out automatically.</li>
+<li><strong>Three-way radial polar &amp; 3D cylindrical projections (<code>cli_calc_polar()</code>, <code>type_volcano_polar()</code>, <code>cliplot_volcano3d()</code>)</strong>: Instead of splitting <strong>AD vs.&nbsp;Healthy</strong>, <strong>Psoriasis vs.&nbsp;Healthy</strong>, and <strong>AD vs.&nbsp;Psoriasis</strong> into separate panels, all three classes are projected onto a unified 3-axis polar plane with the 7-sector RGB-CMY + <code>grey60</code> color wheel (<code>NS</code>, <code>AD+</code>, <code>AD+PSO+</code>, <code>PSO+</code>, <code>PSO+Healthy+</code>, <code>Healthy+</code>, <code>AD+Healthy+</code>).</li>
+</ol>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>p_v3d_1 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff   =</span> <span class="fl">0.01</span>,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff     =</span> <span class="fl">1.5</span>,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_concept =</span> <span class="st">"volcano3d"</span>,</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_top     =</span> <span class="dv">5</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_counts   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_by_sig   =</span> <span class="cn">TRUE</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"AD vs. Healthy (volcano3D Color Concept)"</span>,</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Primary Red/Blue vs. grey60 | Top 5 Up/Down + Counts"</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>p_v3d_2 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff   =</span> <span class="fl">0.001</span>,</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff     =</span> <span class="fl">2.0</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_concept =</span> <span class="st">"significance"</span>,</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_top     =</span> <span class="dv">5</span>,</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_counts   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_by_sig   =</span> <span class="cn">TRUE</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Psoriasis vs. Healthy (Significance Gradient)"</span>,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Continuous signed -log10(P) diverging scale"</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>p_v3d_1 <span class="sc">|</span> p_v3d_2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="07-differential-expression_files/figure-html/volcano3d-2d-upgrades-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="07-differential-expression_files/figure-html/volcano3d-2d-upgrades-1.png" class="img-fluid figure-img" width="3300"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>pol <span class="ot">&lt;-</span> <span class="fu">cli_calc_polar</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">contrasts =</span> <span class="fu">list</span>(<span class="st">"AD"</span> <span class="ot">=</span> series<span class="sc">$</span>ad_vs_hc, <span class="st">"PSO"</span> <span class="ot">=</span> series<span class="sc">$</span>pso_vs_hc),</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">baseline  =</span> <span class="st">"Healthy"</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">pcutoff   =</span> <span class="fl">0.01</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_cutoff =</span> <span class="fl">1.5</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>p_polar <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> pol,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">type_volcano_polar</span>(<span class="at">label_top =</span> <span class="dv">3</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Three-Way Radial Polar Volcano (GSE121212)"</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"AD vs. Psoriasis vs. Healthy | 7-Sector volcano3D Palette"</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>p_cyl <span class="ot">&lt;-</span> <span class="fu">cliplot_volcano3d</span>(</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>  pol,</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">interactive =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">label_top   =</span> <span class="dv">2</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"3D Cylindrical Volcano Projection"</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>p_polar <span class="sc">|</span> p_cyl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="07-differential-expression_files/figure-html/volcano3d-polar-and-cylinder-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="07-differential-expression_files/figure-html/volcano3d-polar-and-cylinder-1.png" class="img-fluid figure-img" width="3450"></a></p>
+</figure>
+</div>
+</div>
+</div>
+<p>An interactive 3D <code>plotly</code> cylinder with gene hover tooltips can be rendered directly in HTML reports via <code>cliplot_volcano3d(pol, interactive = TRUE)</code>.</p>
 <hr>
 </section>
-<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.6</span> Chapter Reference: Functions, Options, and Outputs</h2>
-<section id="core-functions-and-key-options" class="level3" data-number="8.6.1">
-<h3 data-number="8.6.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">8.6.1</span> Core Functions and Key Options</h3>
+<section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">8.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
+<section id="core-functions-and-key-options" class="level3" data-number="8.7.1">
+<h3 data-number="8.7.1" class="anchored" data-anchor-id="core-functions-and-key-options"><span class="header-section-number">8.7.1</span> Core Functions and Key Options</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -683,15 +773,33 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>type_volcano()</code></td>
-<td style="text-align: left;">Differential expression volcano plot with shaded significance quadrants and repelled gene labels.</td>
-<td style="text-align: left;"><code>pval_cutoff = 0.05</code>, <code>fc_cutoff = 1</code>, <code>point_size = 2.2</code>, <code>point_alpha = 0.72</code>, <code>label_genes = NULL</code> (<code>"significant"</code> or character vector of gene names), <code>max_overlaps = 25</code>, <code>up_color = NULL</code>, <code>down_color = NULL</code>, <code>ns_color = "#A8B0BA"</code>, <code>cutoff_region_alpha = 0.045</code>, <code>show_threshold_labels = TRUE</code>, <code>force = 2</code>, <code>seed = 42</code></td>
-<td style="text-align: left;"><code>cliplot_type</code> object; classifies features into <code>Up</code>, <code>Down</code>, and <code>NS</code>, draws dashed cutoffs and shaded upper corners, and places non-overlapping <code>ggrepel</code> labels.</td>
+<td style="text-align: left;">Differential expression volcano plot with shaded significance quadrants, <code>volcano3D</code> color concepts, and repelled gene labels.</td>
+<td style="text-align: left;"><code>pval_cutoff = 0.05</code>, <code>fc_cutoff = 1</code>, <code>point_size = 2.2</code>, <code>point_alpha = 0.72</code>, <code>label_genes = NULL</code>, <code>label_top = NULL</code>, <code>show_counts = FALSE</code>, <code>size_by_sig = FALSE</code>, <code>color_concept = c("preset", "volcano3d", "significance")</code>, <code>max_overlaps = 25</code>, <code>up_color = NULL</code>, <code>down_color = NULL</code>, <code>ns_color = "#A8B0BA"</code>, <code>cutoff_region_alpha = 0.045</code>, <code>show_threshold_labels = TRUE</code>, <code>force = 2</code>, <code>seed = 42</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object; classifies features into <code>Up</code>, <code>Down</code>, and <code>NS</code>, optionally scales point size by significance and adds corner counts, and places non-overlapping <code>ggrepel</code> labels.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cli_calc_polar()</code></td>
+<td style="text-align: left;">Computes 3-class polar coordinates <span class="math inline">(x, y, r, \theta)</span> and omnibus <span class="math inline">-\log_{10} P</span> from either a 3-group sample matrix or 2 DEG contrasts sharing a baseline.</td>
+<td style="text-align: left;"><code>data = NULL</code>, <code>outcome = NULL</code>, <code>contrasts = NULL</code>, <code>baseline = "Control"</code>, <code>pcutoff = 0.05</code>, <code>fc_cutoff = 0.5</code>, <code>method = c("anova", "kruskal")</code>, <code>scheme = NULL</code> (7-color <code>volcano3D</code> RGB-CMY + <code>grey60</code>), <code>labs = NULL</code></td>
+<td style="text-align: left;">Returns a <code>cli_polar</code> object containing <code>$df</code>, <code>$levels</code>, <code>$sector_levels</code>, <code>$scheme</code>, and <code>$axes_df</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>type_volcano_polar()</code></td>
+<td style="text-align: left;">Renders a 2D 3-way radial polar volcano plot inside <code>cliplot(data = pol, type = ...)</code>.</td>
+<td style="text-align: left;"><code>point_size = 2.0</code>, <code>point_alpha = 0.82</code>, <code>size_by_sig = TRUE</code>, <code>scheme = NULL</code>, <code>label_genes = NULL</code>, <code>label_top = 2</code>, <code>max_overlaps = 25</code>, <code>show_axis_labels = TRUE</code>, <code>axis_color = "#6B7280"</code>, <code>force = 2.5</code>, <code>seed = 42</code></td>
+<td style="text-align: left;"><code>cliplot_type</code> object plotting concentric radial rings, 3 group spokes, 7-sector <code>volcano3D</code> colors with sector counts, and <code>ggrepel</code> labels.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>cliplot_volcano3d()</code></td>
+<td style="text-align: left;">Projects a <code>cli_polar</code> object into a 3D cylindrical volcano plot (<code>plotly</code> interactive widget or static 2.5D perspective <code>ggplot</code>).</td>
+<td style="text-align: left;"><code>polar_obj</code>, <code>interactive = TRUE</code>, <code>point_size = NULL</code>, <code>z_cap = 45</code>, <code>label_top = 2</code>, <code>title = NULL</code>, <code>preset = "nature"</code></td>
+<td style="text-align: left;">Returns an interactive 3D <code>plotly</code> widget (<code>interactive = TRUE</code>) or a static <code>ggplot</code> 2.5D cylindrical projection (<code>interactive = FALSE</code>).</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="working-with-the-output" class="level3" data-number="8.6.2">
-<h3 data-number="8.6.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">8.6.2</span> Working with the Output</h3>
+<section id="working-with-the-output" class="level3" data-number="8.7.2">
+<h3 data-number="8.7.2" class="anchored" data-anchor-id="working-with-the-output"><span class="header-section-number">8.7.2</span> Working with the Output</h3>
 <ul>
 <li>Pass a curated character vector to <code>label_genes = c("CCL18", "LCE3A", "S100A7")</code> to highlight verified biomarkers without crowding the plot; row names of <code>data</code> must contain the matching gene symbols.</li>
 <li>Leave <code>up_color = NULL</code> and <code>down_color = NULL</code> to inherit the active journal palette automatically when switching <code>preset</code> (<code>"nature"</code>, <code>"science"</code>, <code>"cell"</code>, <code>"lancet"</code>).</li>
@@ -1212,173 +1320,247 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Differential Expression: Volcano Plots and DEG Contrasts</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>High-throughput transcriptomics and proteomics evaluate thousands of features simultaneously. Volcano plots and contrast matrices map effect size ($\log_2\text{FC}$) against statistical significance ($-\log_{10}P$).</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Volcano Plots: `type = "volcano"`</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>A volcano plot places $\log_2(\text{Fold Change})$ on the horizontal axis and $-\log_{10}(P\text{-value})$ or $-\log_{10}(\text{FDR})$ on the vertical axis:</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>$$\text{Significance Quadrants}: \begin{cases}</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>\text{Up-regulated}: &amp; \log_2\text{FC} \ge \tau_{\text{FC}} \quad \text{and} \quad -\log_{10}(P) \ge \tau_P <span class="sc">\\</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>\text{Down-regulated}: &amp; \log_2\text{FC} \le -\tau_{\text{FC}} \quad \text{and} \quad -\log_{10}(P) \ge \tau_P <span class="sc">\\</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>\text{Non-significant}: &amp; \text{otherwise}</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>\end{cases}$$</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 1: Atopic Dermatitis vs. Control Skin (NCBI GEO GSE121212)</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>Using the bundled dermatology series dataset (<span class="in">`geo_dermatology_series_de.rds`</span>), we evaluate lesional skin from patients with Atopic Dermatitis (AD) against Healthy Controls (HC):</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-ad-demo, fig.width=8.0, fig.height=5.5}</span></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>data_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"geo_dermatology_series_de.rds"</span>, <span class="at">package =</span> <span class="st">"cliomicplot"</span>)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>series <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(data_file)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect available contrasts</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(series)</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a><span class="co"># AD vs. Healthy Control volcano plot</span></span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>ad_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SERPINB4"</span>, <span class="st">"CCL18"</span>, <span class="st">"S100A7"</span>, <span class="st">"LCE3A"</span>, <span class="st">"SPRR2G"</span>, <span class="st">"ALOX15"</span>, <span class="st">"GPLD1"</span>, <span class="st">"SPTLC3"</span>)</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>p_ad_volc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.01</span>,</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">1.5</span>,</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> ad_labels,</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette  =</span> <span class="st">"nature"</span>,</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"NCBI GEO GSE121212: Atopic Dermatitis vs. Healthy Skin"</span>,</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Bulk RNA-seq | FDR &lt; 0.01, |log2FC| &gt; 1.50"</span></span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>p_ad_volc</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>Biological observations:</span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Marked upregulation of Epidermal Differentiation Complex (EDC) genes (*LCE3A*, *SPRR2G*, *S100A7*) and Th2 chemokines (*CCL18*, *SERPINB4*).</span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Selective downregulation of ceramide biosynthesis enzymes (*SPTLC3*, $\log_2\text{FC} = -0.57$).</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 2: Psoriasis vs. Control Skin (GSE121212)</span></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>Evaluating Psoriasis (PSO) lesions from the same cohort captures the contrasting IL-23/Th17 antimicrobial signature:</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-pso-demo, fig.width=8.0, fig.height=5.5}</span></span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>pso_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"DEFB4A"</span>, <span class="st">"DEFB4B"</span>, <span class="st">"PI3"</span>, <span class="st">"S100A8"</span>, <span class="st">"S100A9"</span>, <span class="st">"SPRR2A"</span>, <span class="st">"KRT16"</span>, <span class="st">"NOS2"</span>)</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>p_pso_volc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.001</span>,</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">2.0</span>,</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">up_color     =</span> <span class="st">"#D73027"</span>,</span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">down_color   =</span> <span class="st">"#2B6CB0"</span>,</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">ns_color     =</span> <span class="st">"#C8CCD4"</span>,</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> pso_labels,</span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"NCBI GEO GSE121212: Psoriasis vs. Healthy Skin"</span>,</span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Bulk RNA-seq | FDR &lt; 0.001, |log2FC| &gt; 2.00"</span></span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>p_pso_volc</span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>Key features:</span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Massive induction of beta-defensins: *DEFB4A* ($\log_2\text{FC} = +10.00$, $P_{\text{adj}} = 2.02 \times 10^{-75}$) and *DEFB4B* ($\log_2\text{FC} = +9.49$).</span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Elevated calprotectin subunits (*S100A8*, *S100A9*) and elafin (*PI3*).</span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 3: Head-to-Head Divergence (AD vs. Psoriasis)</span></span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>Directly contrasting AD against Psoriasis isolates disease-specific markers:</span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-head-to-head, fig.width=8.0, fig.height=5.5}</span></span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>head_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ALOX15"</span>, <span class="st">"CCL18"</span>, <span class="st">"COL6A6"</span>, <span class="st">"COL4A4"</span>, <span class="st">"NOS2"</span>, <span class="st">"DEFB4A"</span>, <span class="st">"DEFB4B"</span>)</span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>p_head <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_pso,</span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.001</span>,</span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">1.5</span>,</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">up_color     =</span> <span class="st">"#E64B35"</span>,</span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">down_color   =</span> <span class="st">"#3C5488"</span>,</span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">ns_color     =</span> <span class="st">"#C8CCD4"</span>,</span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> head_labels,</span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"cell"</span>,</span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Head-to-Head Divergence: AD vs. Psoriasis"</span>,</span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"GSE121212 | Positive = AD Enriched, Negative = Psoriasis Enriched"</span></span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>p_head</span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>Selective discrimination:</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*ALOX15* ($\log_2\text{FC} = +2.72$) and *CCL18* show strong preference for AD.</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*NOS2* ($\log_2\text{FC} = -6.60$, inducible nitric oxide synthase) and *DEFB4A* are selectively enriched in psoriasis.</span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Contrast 4-Panel Grid</span></span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-grid, fig.width=9.0, fig.height=8.5}</span></span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>p_a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.01</span>, <span class="at">fc_cutoff =</span> <span class="fl">1.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"SERPINB4"</span>, <span class="st">"CCL18"</span>, <span class="st">"LCE3A"</span>, <span class="st">"SPTLC3"</span>),</span>
-<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
-<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"AD vs. Healthy"</span>)</span>
-<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a>p_b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.001</span>, <span class="at">fc_cutoff =</span> <span class="fl">2.0</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"DEFB4A"</span>, <span class="st">"PI3"</span>, <span class="st">"S100A8"</span>, <span class="st">"NOS2"</span>),</span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Psoriasis vs. Healthy"</span>)</span>
-<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>p_c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>ad_vs_pso,</span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.001</span>, <span class="at">fc_cutoff =</span> <span class="fl">1.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"ALOX15"</span>, <span class="st">"CCL18"</span>, <span class="st">"NOS2"</span>, <span class="st">"DEFB4A"</span>),</span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"AD vs. Psoriasis"</span>)</span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a>p_d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>treatment_meta,</span>
-<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.01</span>, <span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
-<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"TK1"</span>, <span class="st">"AQP3"</span>, <span class="st">"TOP2A"</span>, <span class="st">"ECT2"</span>),</span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Treatment Meta-Analysis"</span>)</span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>((p_a <span class="sc">|</span> p_b) <span class="sc">/</span> (p_c <span class="sc">|</span> p_d)) <span class="sc">+</span></span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>) <span class="sc">+</span></span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>)</span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(-log10(padj) ~ log2FC, ...)`</span> <span class="pp">|</span> Two-sided formula mapping statistical significance ($-\log_{10} P$) on y against effect size ($\log_2\text{FC}$) on x. <span class="pp">|</span> <span class="in">`data`</span>, <span class="in">`type = type_volcano(...)`</span>, <span class="in">`preset`</span> / <span class="in">`theme`</span> / <span class="in">`palette`</span>, <span class="in">`title`</span>, <span class="in">`subtitle`</span>, <span class="in">`xlab`</span>, <span class="in">`ylab`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> volcano plot object ready for <span class="in">`patchwork`</span> multi-contrast grids. <span class="pp">|</span></span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano()`</span> <span class="pp">|</span> Differential expression volcano plot with shaded significance quadrants and repelled gene labels. <span class="pp">|</span> <span class="in">`pval_cutoff = 0.05`</span>, <span class="in">`fc_cutoff = 1`</span>, <span class="in">`point_size = 2.2`</span>, <span class="in">`point_alpha = 0.72`</span>, <span class="in">`label_genes = NULL`</span> (<span class="in">`"significant"`</span> or character vector of gene names), <span class="in">`max_overlaps = 25`</span>, <span class="in">`up_color = NULL`</span>, <span class="in">`down_color = NULL`</span>, <span class="in">`ns_color = "#A8B0BA"`</span>, <span class="in">`cutoff_region_alpha = 0.045`</span>, <span class="in">`show_threshold_labels = TRUE`</span>, <span class="in">`force = 2`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; classifies features into <span class="in">`Up`</span>, <span class="in">`Down`</span>, and <span class="in">`NS`</span>, draws dashed cutoffs and shaded upper corners, and places non-overlapping <span class="in">`ggrepel`</span> labels. <span class="pp">|</span></span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass a curated character vector to <span class="in">`label_genes = c("CCL18", "LCE3A", "S100A7")`</span> to highlight verified biomarkers without crowding the plot; row names of <span class="in">`data`</span> must contain the matching gene symbols.</span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Leave <span class="in">`up_color = NULL`</span> and <span class="in">`down_color = NULL`</span> to inherit the active journal palette automatically when switching <span class="in">`preset`</span> (<span class="in">`"nature"`</span>, <span class="in">`"science"`</span>, <span class="in">`"cell"`</span>, <span class="in">`"lancet"`</span>).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Differential Expression: Volcano Plots and DEG Contrasts</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>High-throughput transcriptomics and proteomics evaluate thousands of features simultaneously. Volcano plots and contrast matrices map effect size ($\log_2\text{FC}$) against statistical significance ($-\log_{10}P$).</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Volcano Plots: `type = "volcano"`</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>A volcano plot places $\log_2(\text{Fold Change})$ on the horizontal axis and $-\log_{10}(P\text{-value})$ or $-\log_{10}(\text{FDR})$ on the vertical axis:</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>$$\text{Significance Quadrants}: \begin{cases}</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>\text{Up-regulated}: &amp; \log_2\text{FC} \ge \tau_{\text{FC}} \quad \text{and} \quad -\log_{10}(P) \ge \tau_P <span class="sc">\\</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>\text{Down-regulated}: &amp; \log_2\text{FC} \le -\tau_{\text{FC}} \quad \text{and} \quad -\log_{10}(P) \ge \tau_P <span class="sc">\\</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>\text{Non-significant}: &amp; \text{otherwise}</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>\end{cases}$$</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 1: Atopic Dermatitis vs. Control Skin (NCBI GEO GSE121212)</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>Using the bundled dermatology series dataset (<span class="in">`geo_dermatology_series_de.rds`</span>), we evaluate lesional skin from patients with Atopic Dermatitis (AD) against Healthy Controls (HC):</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-ad-demo, fig.width=8.0, fig.height=5.5}</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>data_file <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">"extdata"</span>, <span class="st">"geo_dermatology_series_de.rds"</span>, <span class="at">package =</span> <span class="st">"cliomicplot"</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>series <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(data_file)</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspect available contrasts</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(series)</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a><span class="co"># AD vs. Healthy Control volcano plot</span></span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>ad_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"SERPINB4"</span>, <span class="st">"CCL18"</span>, <span class="st">"S100A7"</span>, <span class="st">"LCE3A"</span>, <span class="st">"SPRR2G"</span>, <span class="st">"ALOX15"</span>, <span class="st">"GPLD1"</span>, <span class="st">"SPTLC3"</span>)</span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>p_ad_volc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.01</span>,</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">1.5</span>,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> ad_labels,</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette  =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"NCBI GEO GSE121212: Atopic Dermatitis vs. Healthy Skin"</span>,</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Bulk RNA-seq | FDR &lt; 0.01, |log2FC| &gt; 1.50"</span></span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>p_ad_volc</span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a>Biological observations:</span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Marked upregulation of Epidermal Differentiation Complex (EDC) genes (*LCE3A*, *SPRR2G*, *S100A7*) and Th2 chemokines (*CCL18*, *SERPINB4*).</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Selective downregulation of ceramide biosynthesis enzymes (*SPTLC3*, $\log_2\text{FC} = -0.57$).</span>
+<span id="cb9-54"><a href="#cb9-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-55"><a href="#cb9-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 2: Psoriasis vs. Control Skin (GSE121212)</span></span>
+<span id="cb9-56"><a href="#cb9-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-57"><a href="#cb9-57" aria-hidden="true" tabindex="-1"></a>Evaluating Psoriasis (PSO) lesions from the same cohort captures the contrasting IL-23/Th17 antimicrobial signature:</span>
+<span id="cb9-58"><a href="#cb9-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-59"><a href="#cb9-59" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-pso-demo, fig.width=8.0, fig.height=5.5}</span></span>
+<span id="cb9-60"><a href="#cb9-60" aria-hidden="true" tabindex="-1"></a>pso_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"DEFB4A"</span>, <span class="st">"DEFB4B"</span>, <span class="st">"PI3"</span>, <span class="st">"S100A8"</span>, <span class="st">"S100A9"</span>, <span class="st">"SPRR2A"</span>, <span class="st">"KRT16"</span>, <span class="st">"NOS2"</span>)</span>
+<span id="cb9-61"><a href="#cb9-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-62"><a href="#cb9-62" aria-hidden="true" tabindex="-1"></a>p_pso_volc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-63"><a href="#cb9-63" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb9-64"><a href="#cb9-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
+<span id="cb9-65"><a href="#cb9-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb9-66"><a href="#cb9-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.001</span>,</span>
+<span id="cb9-67"><a href="#cb9-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">2.0</span>,</span>
+<span id="cb9-68"><a href="#cb9-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
+<span id="cb9-69"><a href="#cb9-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
+<span id="cb9-70"><a href="#cb9-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">up_color     =</span> <span class="st">"#D73027"</span>,</span>
+<span id="cb9-71"><a href="#cb9-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">down_color   =</span> <span class="st">"#2B6CB0"</span>,</span>
+<span id="cb9-72"><a href="#cb9-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">ns_color     =</span> <span class="st">"#C8CCD4"</span>,</span>
+<span id="cb9-73"><a href="#cb9-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> pso_labels,</span>
+<span id="cb9-74"><a href="#cb9-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
+<span id="cb9-75"><a href="#cb9-75" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-76"><a href="#cb9-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-77"><a href="#cb9-77" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"NCBI GEO GSE121212: Psoriasis vs. Healthy Skin"</span>,</span>
+<span id="cb9-78"><a href="#cb9-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Bulk RNA-seq | FDR &lt; 0.001, |log2FC| &gt; 2.00"</span></span>
+<span id="cb9-79"><a href="#cb9-79" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-80"><a href="#cb9-80" aria-hidden="true" tabindex="-1"></a>p_pso_volc</span>
+<span id="cb9-81"><a href="#cb9-81" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-82"><a href="#cb9-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-83"><a href="#cb9-83" aria-hidden="true" tabindex="-1"></a>Key features:</span>
+<span id="cb9-84"><a href="#cb9-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Massive induction of beta-defensins: *DEFB4A* ($\log_2\text{FC} = +10.00$, $P_{\text{adj}} = 2.02 \times 10^{-75}$) and *DEFB4B* ($\log_2\text{FC} = +9.49$).</span>
+<span id="cb9-85"><a href="#cb9-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Elevated calprotectin subunits (*S100A8*, *S100A9*) and elafin (*PI3*).</span>
+<span id="cb9-86"><a href="#cb9-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-87"><a href="#cb9-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Contrast 3: Head-to-Head Divergence (AD vs. Psoriasis)</span></span>
+<span id="cb9-88"><a href="#cb9-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-89"><a href="#cb9-89" aria-hidden="true" tabindex="-1"></a>Directly contrasting AD against Psoriasis isolates disease-specific markers:</span>
+<span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-head-to-head, fig.width=8.0, fig.height=5.5}</span></span>
+<span id="cb9-92"><a href="#cb9-92" aria-hidden="true" tabindex="-1"></a>head_labels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ALOX15"</span>, <span class="st">"CCL18"</span>, <span class="st">"COL6A6"</span>, <span class="st">"COL4A4"</span>, <span class="st">"NOS2"</span>, <span class="st">"DEFB4A"</span>, <span class="st">"DEFB4B"</span>)</span>
+<span id="cb9-93"><a href="#cb9-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-94"><a href="#cb9-94" aria-hidden="true" tabindex="-1"></a>p_head <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-95"><a href="#cb9-95" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb9-96"><a href="#cb9-96" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_pso,</span>
+<span id="cb9-97"><a href="#cb9-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb9-98"><a href="#cb9-98" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff  =</span> <span class="fl">0.001</span>,</span>
+<span id="cb9-99"><a href="#cb9-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff    =</span> <span class="fl">1.5</span>,</span>
+<span id="cb9-100"><a href="#cb9-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size   =</span> <span class="fl">1.8</span>,</span>
+<span id="cb9-101"><a href="#cb9-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_alpha  =</span> <span class="fl">0.60</span>,</span>
+<span id="cb9-102"><a href="#cb9-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">up_color     =</span> <span class="st">"#E64B35"</span>,</span>
+<span id="cb9-103"><a href="#cb9-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">down_color   =</span> <span class="st">"#3C5488"</span>,</span>
+<span id="cb9-104"><a href="#cb9-104" aria-hidden="true" tabindex="-1"></a>    <span class="at">ns_color     =</span> <span class="st">"#C8CCD4"</span>,</span>
+<span id="cb9-105"><a href="#cb9-105" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_genes  =</span> head_labels,</span>
+<span id="cb9-106"><a href="#cb9-106" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_overlaps =</span> <span class="dv">25</span></span>
+<span id="cb9-107"><a href="#cb9-107" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-108"><a href="#cb9-108" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"cell"</span>,</span>
+<span id="cb9-109"><a href="#cb9-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Head-to-Head Divergence: AD vs. Psoriasis"</span>,</span>
+<span id="cb9-110"><a href="#cb9-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"GSE121212 | Positive = AD Enriched, Negative = Psoriasis Enriched"</span></span>
+<span id="cb9-111"><a href="#cb9-111" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-112"><a href="#cb9-112" aria-hidden="true" tabindex="-1"></a>p_head</span>
+<span id="cb9-113"><a href="#cb9-113" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-114"><a href="#cb9-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-115"><a href="#cb9-115" aria-hidden="true" tabindex="-1"></a>Selective discrimination:</span>
+<span id="cb9-116"><a href="#cb9-116" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*ALOX15* ($\log_2\text{FC} = +2.72$) and *CCL18* show strong preference for AD.</span>
+<span id="cb9-117"><a href="#cb9-117" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>*NOS2* ($\log_2\text{FC} = -6.60$, inducible nitric oxide synthase) and *DEFB4A* are selectively enriched in psoriasis.</span>
+<span id="cb9-118"><a href="#cb9-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-119"><a href="#cb9-119" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Contrast 4-Panel Grid</span></span>
+<span id="cb9-120"><a href="#cb9-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-121"><a href="#cb9-121" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano-grid, fig.width=9.0, fig.height=8.5}</span></span>
+<span id="cb9-122"><a href="#cb9-122" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb9-123"><a href="#cb9-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-124"><a href="#cb9-124" aria-hidden="true" tabindex="-1"></a>p_a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
+<span id="cb9-125"><a href="#cb9-125" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.01</span>, <span class="at">fc_cutoff =</span> <span class="fl">1.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
+<span id="cb9-126"><a href="#cb9-126" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"SERPINB4"</span>, <span class="st">"CCL18"</span>, <span class="st">"LCE3A"</span>, <span class="st">"SPTLC3"</span>),</span>
+<span id="cb9-127"><a href="#cb9-127" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
+<span id="cb9-128"><a href="#cb9-128" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"AD vs. Healthy"</span>)</span>
+<span id="cb9-129"><a href="#cb9-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-130"><a href="#cb9-130" aria-hidden="true" tabindex="-1"></a>p_b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
+<span id="cb9-131"><a href="#cb9-131" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.001</span>, <span class="at">fc_cutoff =</span> <span class="fl">2.0</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
+<span id="cb9-132"><a href="#cb9-132" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"DEFB4A"</span>, <span class="st">"PI3"</span>, <span class="st">"S100A8"</span>, <span class="st">"NOS2"</span>),</span>
+<span id="cb9-133"><a href="#cb9-133" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
+<span id="cb9-134"><a href="#cb9-134" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Psoriasis vs. Healthy"</span>)</span>
+<span id="cb9-135"><a href="#cb9-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-136"><a href="#cb9-136" aria-hidden="true" tabindex="-1"></a>p_c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>ad_vs_pso,</span>
+<span id="cb9-137"><a href="#cb9-137" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.001</span>, <span class="at">fc_cutoff =</span> <span class="fl">1.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
+<span id="cb9-138"><a href="#cb9-138" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"ALOX15"</span>, <span class="st">"CCL18"</span>, <span class="st">"NOS2"</span>, <span class="st">"DEFB4A"</span>),</span>
+<span id="cb9-139"><a href="#cb9-139" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
+<span id="cb9-140"><a href="#cb9-140" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"AD vs. Psoriasis"</span>)</span>
+<span id="cb9-141"><a href="#cb9-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-142"><a href="#cb9-142" aria-hidden="true" tabindex="-1"></a>p_d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(<span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC, <span class="at">data =</span> series<span class="sc">$</span>treatment_meta,</span>
+<span id="cb9-143"><a href="#cb9-143" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_volcano</span>(<span class="at">pval_cutoff =</span> <span class="fl">0.01</span>, <span class="at">fc_cutoff =</span> <span class="fl">0.5</span>, <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
+<span id="cb9-144"><a href="#cb9-144" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">label_genes =</span> <span class="fu">c</span>(<span class="st">"TK1"</span>, <span class="st">"AQP3"</span>, <span class="st">"TOP2A"</span>, <span class="st">"ECT2"</span>),</span>
+<span id="cb9-145"><a href="#cb9-145" aria-hidden="true" tabindex="-1"></a>                                  <span class="at">max_overlaps =</span> <span class="dv">15</span>),</span>
+<span id="cb9-146"><a href="#cb9-146" aria-hidden="true" tabindex="-1"></a>              <span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">title =</span> <span class="st">"Treatment Meta-Analysis"</span>)</span>
+<span id="cb9-147"><a href="#cb9-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-148"><a href="#cb9-148" aria-hidden="true" tabindex="-1"></a>((p_a <span class="sc">|</span> p_b) <span class="sc">/</span> (p_c <span class="sc">|</span> p_d)) <span class="sc">+</span></span>
+<span id="cb9-149"><a href="#cb9-149" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">guides =</span> <span class="st">"collect"</span>) <span class="sc">+</span></span>
+<span id="cb9-150"><a href="#cb9-150" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>)</span>
+<span id="cb9-151"><a href="#cb9-151" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-152"><a href="#cb9-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-153"><a href="#cb9-153" aria-hidden="true" tabindex="-1"></a><span class="fu">## Three-Way Polar and 3D Volcano Plots (`volcano3D` Color Concept)</span></span>
+<span id="cb9-154"><a href="#cb9-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-155"><a href="#cb9-155" aria-hidden="true" tabindex="-1"></a>Following the **volcano3D** framework (Goldmann &amp; Lewis, *volcano3D*; Lewis et al., *Cell Reports* 2019; <span class="in">`https://cloud.r-project.org/web/packages/volcano3D/vignettes/Vignette.html`</span>), <span class="in">`cliomicplot`</span> supports both:</span>
+<span id="cb9-156"><a href="#cb9-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-157"><a href="#cb9-157" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**The `volcano3D` color concept in `type_volcano()`**: <span class="in">`color_concept = "volcano3d"`</span> pairs high-contrast primary Red (<span class="in">`#E41A1C`</span>) and Dodger Blue (<span class="in">`#1E90FF`</span>) against muted <span class="in">`grey60`</span> non-significant features, while <span class="in">`color_concept = "significance"`</span> maps signed $-\log_{10}(P)$ across a continuous diverging Blue–Cyan–Grey–Gold–Red scale. Combined with <span class="in">`label_top`</span>, <span class="in">`show_counts = TRUE`</span>, and <span class="in">`size_by_sig = TRUE`</span>, key drivers stand out automatically.</span>
+<span id="cb9-158"><a href="#cb9-158" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Three-way radial polar &amp; 3D cylindrical projections (`cli_calc_polar()`, `type_volcano_polar()`, `cliplot_volcano3d()`)**: Instead of splitting **AD vs. Healthy**, **Psoriasis vs. Healthy**, and **AD vs. Psoriasis** into separate panels, all three classes are projected onto a unified 3-axis polar plane with the 7-sector RGB-CMY + <span class="in">`grey60`</span> color wheel (<span class="in">`NS`</span>, <span class="in">`AD+`</span>, <span class="in">`AD+PSO+`</span>, <span class="in">`PSO+`</span>, <span class="in">`PSO+Healthy+`</span>, <span class="in">`Healthy+`</span>, <span class="in">`AD+Healthy+`</span>).</span>
+<span id="cb9-159"><a href="#cb9-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-160"><a href="#cb9-160" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano3d-2d-upgrades, fig.width=11.0, fig.height=4.8}</span></span>
+<span id="cb9-161"><a href="#cb9-161" aria-hidden="true" tabindex="-1"></a>p_v3d_1 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-162"><a href="#cb9-162" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb9-163"><a href="#cb9-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>ad_vs_hc,</span>
+<span id="cb9-164"><a href="#cb9-164" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb9-165"><a href="#cb9-165" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff   =</span> <span class="fl">0.01</span>,</span>
+<span id="cb9-166"><a href="#cb9-166" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff     =</span> <span class="fl">1.5</span>,</span>
+<span id="cb9-167"><a href="#cb9-167" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_concept =</span> <span class="st">"volcano3d"</span>,</span>
+<span id="cb9-168"><a href="#cb9-168" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_top     =</span> <span class="dv">5</span>,</span>
+<span id="cb9-169"><a href="#cb9-169" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_counts   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-170"><a href="#cb9-170" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_by_sig   =</span> <span class="cn">TRUE</span></span>
+<span id="cb9-171"><a href="#cb9-171" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-172"><a href="#cb9-172" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-173"><a href="#cb9-173" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"AD vs. Healthy (volcano3D Color Concept)"</span>,</span>
+<span id="cb9-174"><a href="#cb9-174" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Primary Red/Blue vs. grey60 | Top 5 Up/Down + Counts"</span></span>
+<span id="cb9-175"><a href="#cb9-175" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-176"><a href="#cb9-176" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-177"><a href="#cb9-177" aria-hidden="true" tabindex="-1"></a>p_v3d_2 <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-178"><a href="#cb9-178" aria-hidden="true" tabindex="-1"></a>  <span class="sc">-</span><span class="fu">log10</span>(padj) <span class="sc">~</span> log2FC,</span>
+<span id="cb9-179"><a href="#cb9-179" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> series<span class="sc">$</span>pso_vs_hc,</span>
+<span id="cb9-180"><a href="#cb9-180" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_volcano</span>(</span>
+<span id="cb9-181"><a href="#cb9-181" aria-hidden="true" tabindex="-1"></a>    <span class="at">pval_cutoff   =</span> <span class="fl">0.001</span>,</span>
+<span id="cb9-182"><a href="#cb9-182" aria-hidden="true" tabindex="-1"></a>    <span class="at">fc_cutoff     =</span> <span class="fl">2.0</span>,</span>
+<span id="cb9-183"><a href="#cb9-183" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_concept =</span> <span class="st">"significance"</span>,</span>
+<span id="cb9-184"><a href="#cb9-184" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_top     =</span> <span class="dv">5</span>,</span>
+<span id="cb9-185"><a href="#cb9-185" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_counts   =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb9-186"><a href="#cb9-186" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_by_sig   =</span> <span class="cn">TRUE</span></span>
+<span id="cb9-187"><a href="#cb9-187" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb9-188"><a href="#cb9-188" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-189"><a href="#cb9-189" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Psoriasis vs. Healthy (Significance Gradient)"</span>,</span>
+<span id="cb9-190"><a href="#cb9-190" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Continuous signed -log10(P) diverging scale"</span></span>
+<span id="cb9-191"><a href="#cb9-191" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-192"><a href="#cb9-192" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-193"><a href="#cb9-193" aria-hidden="true" tabindex="-1"></a>p_v3d_1 <span class="sc">|</span> p_v3d_2</span>
+<span id="cb9-194"><a href="#cb9-194" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-195"><a href="#cb9-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-196"><a href="#cb9-196" aria-hidden="true" tabindex="-1"></a><span class="in">```{r volcano3d-polar-and-cylinder, fig.width=11.5, fig.height=5.6}</span></span>
+<span id="cb9-197"><a href="#cb9-197" aria-hidden="true" tabindex="-1"></a>pol <span class="ot">&lt;-</span> <span class="fu">cli_calc_polar</span>(</span>
+<span id="cb9-198"><a href="#cb9-198" aria-hidden="true" tabindex="-1"></a>  <span class="at">contrasts =</span> <span class="fu">list</span>(<span class="st">"AD"</span> <span class="ot">=</span> series<span class="sc">$</span>ad_vs_hc, <span class="st">"PSO"</span> <span class="ot">=</span> series<span class="sc">$</span>pso_vs_hc),</span>
+<span id="cb9-199"><a href="#cb9-199" aria-hidden="true" tabindex="-1"></a>  <span class="at">baseline  =</span> <span class="st">"Healthy"</span>,</span>
+<span id="cb9-200"><a href="#cb9-200" aria-hidden="true" tabindex="-1"></a>  <span class="at">pcutoff   =</span> <span class="fl">0.01</span>,</span>
+<span id="cb9-201"><a href="#cb9-201" aria-hidden="true" tabindex="-1"></a>  <span class="at">fc_cutoff =</span> <span class="fl">1.5</span></span>
+<span id="cb9-202"><a href="#cb9-202" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-203"><a href="#cb9-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-204"><a href="#cb9-204" aria-hidden="true" tabindex="-1"></a>p_polar <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-205"><a href="#cb9-205" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> pol,</span>
+<span id="cb9-206"><a href="#cb9-206" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">type_volcano_polar</span>(<span class="at">label_top =</span> <span class="dv">3</span>),</span>
+<span id="cb9-207"><a href="#cb9-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb9-208"><a href="#cb9-208" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Three-Way Radial Polar Volcano (GSE121212)"</span>,</span>
+<span id="cb9-209"><a href="#cb9-209" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"AD vs. Psoriasis vs. Healthy | 7-Sector volcano3D Palette"</span></span>
+<span id="cb9-210"><a href="#cb9-210" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-211"><a href="#cb9-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-212"><a href="#cb9-212" aria-hidden="true" tabindex="-1"></a>p_cyl <span class="ot">&lt;-</span> <span class="fu">cliplot_volcano3d</span>(</span>
+<span id="cb9-213"><a href="#cb9-213" aria-hidden="true" tabindex="-1"></a>  pol,</span>
+<span id="cb9-214"><a href="#cb9-214" aria-hidden="true" tabindex="-1"></a>  <span class="at">interactive =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb9-215"><a href="#cb9-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">label_top   =</span> <span class="dv">2</span>,</span>
+<span id="cb9-216"><a href="#cb9-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"3D Cylindrical Volcano Projection"</span></span>
+<span id="cb9-217"><a href="#cb9-217" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-218"><a href="#cb9-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-219"><a href="#cb9-219" aria-hidden="true" tabindex="-1"></a>p_polar <span class="sc">|</span> p_cyl</span>
+<span id="cb9-220"><a href="#cb9-220" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb9-221"><a href="#cb9-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-222"><a href="#cb9-222" aria-hidden="true" tabindex="-1"></a>An interactive 3D <span class="in">`plotly`</span> cylinder with gene hover tooltips can be rendered directly in HTML reports via <span class="in">`cliplot_volcano3d(pol, interactive = TRUE)`</span>.</span>
+<span id="cb9-223"><a href="#cb9-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-224"><a href="#cb9-224" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb9-225"><a href="#cb9-225" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-226"><a href="#cb9-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb9-227"><a href="#cb9-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-228"><a href="#cb9-228" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb9-229"><a href="#cb9-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-230"><a href="#cb9-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb9-231"><a href="#cb9-231" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb9-232"><a href="#cb9-232" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(-log10(padj) ~ log2FC, ...)`</span> <span class="pp">|</span> Two-sided formula mapping statistical significance ($-\log_{10} P$) on y against effect size ($\log_2\text{FC}$) on x. <span class="pp">|</span> <span class="in">`data`</span>, <span class="in">`type = type_volcano(...)`</span>, <span class="in">`preset`</span> / <span class="in">`theme`</span> / <span class="in">`palette`</span>, <span class="in">`title`</span>, <span class="in">`subtitle`</span>, <span class="in">`xlab`</span>, <span class="in">`ylab`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> volcano plot object ready for <span class="in">`patchwork`</span> multi-contrast grids. <span class="pp">|</span></span>
+<span id="cb9-233"><a href="#cb9-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano()`</span> <span class="pp">|</span> Differential expression volcano plot with shaded significance quadrants, <span class="in">`volcano3D`</span> color concepts, and repelled gene labels. <span class="pp">|</span> <span class="in">`pval_cutoff = 0.05`</span>, <span class="in">`fc_cutoff = 1`</span>, <span class="in">`point_size = 2.2`</span>, <span class="in">`point_alpha = 0.72`</span>, <span class="in">`label_genes = NULL`</span>, <span class="in">`label_top = NULL`</span>, <span class="in">`show_counts = FALSE`</span>, <span class="in">`size_by_sig = FALSE`</span>, <span class="in">`color_concept = c("preset", "volcano3d", "significance")`</span>, <span class="in">`max_overlaps = 25`</span>, <span class="in">`up_color = NULL`</span>, <span class="in">`down_color = NULL`</span>, <span class="in">`ns_color = "#A8B0BA"`</span>, <span class="in">`cutoff_region_alpha = 0.045`</span>, <span class="in">`show_threshold_labels = TRUE`</span>, <span class="in">`force = 2`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; classifies features into <span class="in">`Up`</span>, <span class="in">`Down`</span>, and <span class="in">`NS`</span>, optionally scales point size by significance and adds corner counts, and places non-overlapping <span class="in">`ggrepel`</span> labels. <span class="pp">|</span></span>
+<span id="cb9-234"><a href="#cb9-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cli_calc_polar()`</span> <span class="pp">|</span> Computes 3-class polar coordinates $(x, y, r, \theta)$ and omnibus $-\log_{10} P$ from either a 3-group sample matrix or 2 DEG contrasts sharing a baseline. <span class="pp">|</span> <span class="in">`data = NULL`</span>, <span class="in">`outcome = NULL`</span>, <span class="in">`contrasts = NULL`</span>, <span class="in">`baseline = "Control"`</span>, <span class="in">`pcutoff = 0.05`</span>, <span class="in">`fc_cutoff = 0.5`</span>, <span class="in">`method = c("anova", "kruskal")`</span>, <span class="in">`scheme = NULL`</span> (7-color <span class="in">`volcano3D`</span> RGB-CMY + <span class="in">`grey60`</span>), <span class="in">`labs = NULL`</span> <span class="pp">|</span> Returns a <span class="in">`cli_polar`</span> object containing <span class="in">`$df`</span>, <span class="in">`$levels`</span>, <span class="in">`$sector_levels`</span>, <span class="in">`$scheme`</span>, and <span class="in">`$axes_df`</span>. <span class="pp">|</span></span>
+<span id="cb9-235"><a href="#cb9-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_volcano_polar()`</span> <span class="pp">|</span> Renders a 2D 3-way radial polar volcano plot inside <span class="in">`cliplot(data = pol, type = ...)`</span>. <span class="pp">|</span> <span class="in">`point_size = 2.0`</span>, <span class="in">`point_alpha = 0.82`</span>, <span class="in">`size_by_sig = TRUE`</span>, <span class="in">`scheme = NULL`</span>, <span class="in">`label_genes = NULL`</span>, <span class="in">`label_top = 2`</span>, <span class="in">`max_overlaps = 25`</span>, <span class="in">`show_axis_labels = TRUE`</span>, <span class="in">`axis_color = "#6B7280"`</span>, <span class="in">`force = 2.5`</span>, <span class="in">`seed = 42`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object plotting concentric radial rings, 3 group spokes, 7-sector <span class="in">`volcano3D`</span> colors with sector counts, and <span class="in">`ggrepel`</span> labels. <span class="pp">|</span></span>
+<span id="cb9-236"><a href="#cb9-236" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_volcano3d()`</span> <span class="pp">|</span> Projects a <span class="in">`cli_polar`</span> object into a 3D cylindrical volcano plot (<span class="in">`plotly`</span> interactive widget or static 2.5D perspective <span class="in">`ggplot`</span>). <span class="pp">|</span> <span class="in">`polar_obj`</span>, <span class="in">`interactive = TRUE`</span>, <span class="in">`point_size = NULL`</span>, <span class="in">`z_cap = 45`</span>, <span class="in">`label_top = 2`</span>, <span class="in">`title = NULL`</span>, <span class="in">`preset = "nature"`</span> <span class="pp">|</span> Returns an interactive 3D <span class="in">`plotly`</span> widget (<span class="in">`interactive = TRUE`</span>) or a static <span class="in">`ggplot`</span> 2.5D cylindrical projection (<span class="in">`interactive = FALSE`</span>). <span class="pp">|</span></span>
+<span id="cb9-237"><a href="#cb9-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-238"><a href="#cb9-238" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb9-239"><a href="#cb9-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-240"><a href="#cb9-240" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pass a curated character vector to <span class="in">`label_genes = c("CCL18", "LCE3A", "S100A7")`</span> to highlight verified biomarkers without crowding the plot; row names of <span class="in">`data`</span> must contain the matching gene symbols.</span>
+<span id="cb9-241"><a href="#cb9-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Leave <span class="in">`up_color = NULL`</span> and <span class="in">`down_color = NULL`</span> to inherit the active journal palette automatically when switching <span class="in">`preset`</span> (<span class="in">`"nature"`</span>, <span class="in">`"science"`</span>, <span class="in">`"cell"`</span>, <span class="in">`"lancet"`</span>).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/07-differential-expression.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
