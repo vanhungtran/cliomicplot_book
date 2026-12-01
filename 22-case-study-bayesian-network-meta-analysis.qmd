@@ -27,94 +27,112 @@ Core efficacy endpoints evaluated at Weeks 12–16 include EASI-75, EASI-90, IGA
 
 ## 2. Figure 1: Evidence Network Topology Diagram
 
-The evidence network forms a star geometry anchored by the shared placebo control arm ($N = 2,501$), connecting 10 active regimens across 13 trials. Node sizes correspond to total patient enrollment, and connecting edge widths represent the number of randomized trials informing each direct comparison.
+The evidence network connects Placebo ($N = 2,501$) to 9 active systemic regimens across 13 randomized monotherapy trials, forming 12 direct comparisons: 9 placebo-controlled arms plus 3 closed within-drug dose-comparison loops (Baricitinib 4 mg vs 2 mg in BREEZE-AD1/2; Abrocitinib 200 mg vs 100 mg in JADE MONO-1/2; Upadacitinib 30 mg vs 15 mg in MEASURE UP 1/2).
 
-![Figure 1: Network meta-analysis diagram for moderate-to-severe atopic dermatitis monotherapy trials (Silverberg et al. 2023). Node sizes are proportional to sample sizes; connecting edges reflect direct randomized comparisons informing the Bayesian network.](images/meta_analysis/p9_img0_1885x1483.png){width=100%}
+![Figure 1: Reference evidence network topology diagram for moderate-to-severe atopic dermatitis monotherapy trials (Silverberg et al. 2023). Each edge is labeled with the Phase 3 trials informing that direct comparison.](images/meta_analysis/p9_img0_1885x1483.png){width=100%}
 
-### Reproducible R Code
+### Reproducible R Code (Exact Network Topology Diagram)
 
-```{r}
-#| eval: false
+The chunk below executes directly to reproduce the 10-node circular geometry, all 12 direct comparison edges (including the 3 closed dose-comparison loops), and rotated trial labels aligned along each edge:
+
+```{r nma-evidence-network-topology}
+#| eval: true
 #| echo: true
-#| code-fold: true
-#| code-summary: "Show R code: Network Topology Diagram"
+#| code-fold: false
+#| fig-width: 8.5
+#| fig-height: 6.6
+#| fig-cap: "Reproduced Evidence Network Topology Diagram generated directly in R with ggplot2 and cliomicplot::theme_cli_nature()."
 library(ggplot2)
 library(dplyr)
+library(tibble)
 library(cliomicplot)
 
-# 1. Define nodes (treatments, patient counts, class colors)
-nodes_df <- data.frame(
-  id = c("Placebo", "UPA_30", "UPA_15", "ABRO_200", "ABRO_100", 
-         "BARI_4", "BARI_2", "DUPI_300", "LEBRI_250", "TRALO_300"),
-  label = c("Placebo\n(n=2,501)", "Upadacitinib\n30 mg (n=567)", "Upadacitinib\n15 mg (n=557)",
-            "Abrocitinib\n200 mg (n=309)", "Abrocitinib\n100 mg (n=314)", "Baricitinib\n4 mg (n=248)",
-            "Baricitinib\n2 mg (n=392)", "Dupilumab\n300 mg (n=457)", "Lebrikizumab\n250 mg (n=564)",
-            "Tralokinumab\n300 mg (n=1,196)"),
-  n = c(2501, 567, 557, 309, 314, 248, 392, 457, 564, 1196),
-  class = c("Placebo", "JAK1i", "JAK1i", "JAK1i", "JAK1i", 
-            "JAK1/2i", "JAK1/2i", "anti-IL4R", "anti-IL13", "anti-IL13"),
-  angle = c(0, 40, 80, 120, 160, 200, 240, 280, 320, 360) * pi / 180,
-  radius = c(0, rep(1.0, 9))
+# 1. Exact 10-node circular layout (Silverberg et al. 2023, Figure 1)
+nodes_df <- tribble(
+  ~id,          ~label,                 ~angle_deg, ~hjust, ~vjust, ~dx,    ~dy,
+  "BARI_4",     "Baricitinib 4 mg",        108,      0.85,   0.0,   -0.06,  0.12,
+  "BARI_2",     "Baricitinib 2 mg",         72,      0.15,   0.0,    0.06,  0.12,
+  "ABRO_200",   "Abrocitinib 200 mg",       36,      0.0,    0.3,    0.10,  0.07,
+  "ABRO_100",   "Abrocitinib 100 mg",        0,      0.0,    0.5,    0.13,  0.00,
+  "UPA_30",     "Upadacitinib 30 mg",      -36,      0.0,    0.7,    0.10, -0.07,
+  "UPA_15",     "Upadacitinib 15 mg",      -72,      0.15,   1.0,    0.05, -0.12,
+  "TRALO_300",  "Tralokinumab 300 mg",    -108,      0.85,   1.0,   -0.05, -0.12,
+  "Placebo",    "Placebo",                -144,      0.95,   1.0,   -0.07, -0.11,
+  "LEBRI_250",  "Lebrikizumab 250 mg",     180,      1.0,    0.5,   -0.13,  0.00,
+  "DUPI_300",   "Dupilumab 300 mg",        144,      1.0,    0.3,   -0.10,  0.07
+) %>%
+  mutate(
+    rad = angle_deg * pi / 180,
+    x   = cos(rad),
+    y   = sin(rad),
+    lx  = x + dx,
+    ly  = y + dy
+  )
+
+# 2. All 12 direct comparison edges (9 vs Placebo + 3 closed within-drug dose loops)
+edges_df <- tribble(
+  ~from,       ~to,         ~trials,                                ~pos, ~nudge_perp,
+  "Placebo",   "DUPI_300",  "SOLO 1,\nSOLO 2",                       0.60, -0.065,
+  "Placebo",   "LEBRI_250", "ADVOCATE 1,\nADVOCATE 2",               0.50,  0.075,
+  "Placebo",   "BARI_4",    "BREEZE-AD1,\nBREEZE-AD2",               0.58,  0.068,
+  "Placebo",   "BARI_2",    "BREEZE-AD1,\nBREEZE-AD2,\nBREEZE-AD5",  0.57, -0.095,
+  "Placebo",   "ABRO_200",  "JADE MONO-1,\nJADE MONO-2",             0.56,  0.062,
+  "Placebo",   "ABRO_100",  "JADE MONO-1,\nJADE MONO-2",             0.62,  0.058,
+  "Placebo",   "UPA_30",    "MEASURE UP 1,\nMEASURE UP 2",           0.43,  0.058,
+  "Placebo",   "UPA_15",    "MEASURE UP 1,\nMEASURE UP 2",           0.44, -0.060,
+  "Placebo",   "TRALO_300", "ECZTRA 1,\nECZTRA 2",                   0.48, -0.070,
+  "BARI_4",    "BARI_2",    "BREEZE-AD1,\nBREEZE-AD2",               0.50,  0.062,
+  "ABRO_200",  "ABRO_100",  "JADE MONO-1,\nJADE MONO-2",             0.50,  0.068,
+  "UPA_30",    "UPA_15",    "MEASURE UP 1,\nMEASURE UP 2",           0.50,  0.062
 )
 
-nodes_df$x <- nodes_df$radius * cos(nodes_df$angle)
-nodes_df$y <- nodes_df$radius * sin(nodes_df$angle)
-nodes_df$x[1] <- 0; nodes_df$y[1] <- 0
-
-# 2. Define edges connecting each active therapy to Placebo
-edges_df <- data.frame(
-  from = rep("Placebo", 9),
-  to = c("UPA_30", "UPA_15", "ABRO_200", "ABRO_100", "BARI_4", "BARI_2", "DUPI_300", "LEBRI_250", "TRALO_300"),
-  n_trials = c(2, 2, 2, 2, 2, 3, 2, 2, 2)
-)
-
+# 3. Compute edge midpoints, perpendicular label offsets, and upright label angles
 edges_coords <- edges_df %>%
   left_join(nodes_df %>% select(id, x0 = x, y0 = y), by = c("from" = "id")) %>%
-  left_join(nodes_df %>% select(id, x1 = x, y1 = y), by = c("to" = "id"))
+  left_join(nodes_df %>% select(id, x1 = x, y1 = y), by = c("to"   = "id")) %>%
+  mutate(
+    dx_e = x1 - x0,
+    dy_e = y1 - y0,
+    len  = sqrt(dx_e^2 + dy_e^2),
+    px   = -dy_e / len,
+    py   =  dx_e / len,
+    mx   = x0 + pos * dx_e + nudge_perp * px,
+    my   = y0 + pos * dy_e + nudge_perp * py,
+    ang  = atan2(dy_e, dx_e) * 180 / pi,
+    ang  = ifelse(ang > 90, ang - 180, ifelse(ang < -90, ang + 180, ang))
+  )
 
-# 3. Class palette
-class_colors <- c(
-  "Placebo"   = "#95A5A6",
-  "JAK1i"     = "#E74C3C",
-  "JAK1/2i"   = "#F39C12",
-  "anti-IL4R" = "#1ABC9C",
-  "anti-IL13" = "#2980B9"
-)
-
-# 4. Render network graph with ggplot2
+# 4. Render evidence network topology diagram
 p_net <- ggplot() +
   geom_segment(
     data = edges_coords,
-    aes(x = x0, y = y0, xend = x1, yend = y1, linewidth = n_trials),
-    color = "#BDC3C7", alpha = 0.85
+    aes(x = x0, y = y0, xend = x1, yend = y1),
+    color = "#8C8C8C", linewidth = 0.75
+  ) +
+  geom_text(
+    data = edges_coords,
+    aes(x = mx, y = my, label = trials, angle = ang),
+    size = 2.6, color = "#1A1A1A", lineheight = 0.95
   ) +
   geom_point(
     data = nodes_df,
-    aes(x = x, y = y, size = n, fill = class),
-    shape = 21, color = "black", stroke = 1.0
+    aes(x = x, y = y),
+    shape = 21, size = 7.5, fill = "#2E6DA4", color = "#111111", stroke = 1.2
   ) +
   geom_text(
     data = nodes_df,
-    aes(x = x, y = y, label = label),
-    size = 2.8, fontface = "bold", vjust = -1.2, lineheight = 0.9
+    aes(x = lx, y = ly, label = label, hjust = hjust, vjust = vjust),
+    size = 3.2, fontface = "bold", color = "#111111"
   ) +
-  scale_linewidth_continuous(range = c(1.2, 3.5), guide = "none") +
-  scale_size_continuous(range = c(6, 18), guide = "none") +
-  scale_fill_manual(values = class_colors, name = "Drug Class") +
-  scale_x_continuous(limits = c(-1.45, 1.45), expand = c(0, 0)) +
-  scale_y_continuous(limits = c(-1.35, 1.45), expand = c(0, 0)) +
-  coord_fixed() +
-  labs(
-    title = "Network Meta-Analysis Diagram: Targeted Systemic Therapies for AD",
-    subtitle = "13 Phase 3 randomized monotherapy trials, 7,105 patients across 32 treatment arms"
-  ) +
-  clitheme(preset = "nature", base_size = 11) +
+  coord_fixed(xlim = c(-1.62, 1.62), ylim = c(-1.26, 1.28), clip = "off") +
+  theme_cli_nature(base_size = 11) +
   theme(
-    axis.line = element_blank(),
-    axis.text = element_blank(),
-    axis.ticks = element_blank(),
-    panel.grid = element_blank(),
-    legend.position = "bottom"
+    axis.title  = element_blank(),
+    axis.text   = element_blank(),
+    axis.ticks  = element_blank(),
+    axis.line   = element_blank(),
+    panel.grid  = element_blank(),
+    plot.margin = margin(10, 16, 10, 16)
   )
 
 p_net
