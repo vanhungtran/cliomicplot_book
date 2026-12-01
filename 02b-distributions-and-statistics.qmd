@@ -1,0 +1,261 @@
+# Distributions and Statistical Visualizations
+
+Selecting the right distribution geometry depends on sample size, multimodality, skewness, and whether comparisons require omnibus or post-hoc multiple-testing control. `cliomicplot` provides 14 distribution and statistical plot types under the formula interface `cliplot(y ~ x | group, data = ...)`:
+
+| Plot Type | Constructor | Primary Use Case |
+|:---|:---|:---|
+| Boxplot + Stats | `type_boxplot()` | Quartiles, jitter, and built-in Kruskal-Wallis / Wilcoxon tests |
+| Pathology Boxplot | `type_pathology_boxplot()` | Zero-baseline open L-frame with bold median and mean diamond (*Nature Aging*) |
+| Scatter-Box-Violin | `type_scatter_box_violin()` | Layered density, notched IQR, and individual observations (Baranger 2025) |
+| Violin Anatomy | `type_violin()` | Density shape paired with `"boxplot"`, `"quartiles"`, `"mean_se"`, or `"median_iqr"` |
+| Split Violin | `type_split_violin()` | Back-to-back 2-arm comparisons (Biologic vs Placebo) within subgroups |
+| CLD Violin-Boxplot | `type_cld_violin()` | Multi-group Kruskal-Wallis + Dunn BH-FDR Compact Letter Display badges |
+| Raincloud | `type_raincloud()` | Half-density slab + boxplot + raw raindrops |
+| Ecology Half-Boxed | `type_ecology_raincloud()` | 4-sided black frame with mean dot, 95% CI annotations, and threshold line |
+| Ridgeline (Joy) | `type_ridge()` | Ordered distributions across 4–10 cohorts, regions, or time points |
+| Kernel Density | `type_density()` | Smooth overlapping probability density curves |
+| Histogram | `type_histogram()` | Binned frequency distributions across groups |
+| Quantile-Quantile | `type_qq()` | Normality and heavy-tail diagnostics prior to parametric testing |
+| Beeswarm & Jitter | `type_beeswarm()`, `type_jitter()` | Full single-observation visibility for small and medium cohorts |
+| 2D Kernel Density | `type_density2d()` | Joint bivariate density contours for large omics cohorts |
+
+```{r dist-setup}
+library(cliomicplot)
+library(ggplot2)
+library(patchwork)
+
+set.seed(42)
+
+# Clinical biomarker cohort (n = 180 across 3 disease stages and 2 treatment arms)
+df_clin <- data.frame(
+  Group = factor(rep(c("Healthy", "Moderate AD", "Severe AD"), each = 60),
+                 levels = c("Healthy", "Moderate AD", "Severe AD")),
+  Arm   = factor(rep(c("Placebo", "Biologic"), times = 90),
+                 levels = c("Placebo", "Biologic")),
+  CCL17 = c(
+    rnorm(60, 5.2, 0.7),
+    c(rnorm(30, 7.8, 0.9), rnorm(30, 6.0, 0.8)),
+    c(rnorm(30, 9.5, 1.0), rnorm(30, 6.7, 0.9))
+  ),
+  IgE = c(
+    rlnorm(60, 3.0, 0.5),
+    rlnorm(60, 4.3, 0.6),
+    rlnorm(60, 5.4, 0.7)
+  )
+)
+
+# Real 5,217-sample gut microbiome alpha diversity dataset bundled with cliomicplot
+alpha_obj <- readRDS(system.file("extdata", "microbiome_alpha_diversity.rds", package = "cliomicplot"))
+d_alpha   <- alpha_obj$samples
+d_alpha   <- d_alpha[!is.na(d_alpha$region) & !is.na(d_alpha$shannon_entropy), ]
+```
+
+---
+
+## Boxplot Variants: Standard, Pathology, and Scatter-Box-Violin
+
+Boxplots summarize medians and interquartile ranges cleanly, while specialized variants add mean diamonds (`type_pathology_boxplot()`) or density envelopes behind notched quartiles (`type_scatter_box_violin()`).
+
+```{r dist-fig1-boxplots, fig.width=11.0, fig.height=4.4}
+p_box <- cliplot(
+  CCL17 ~ Group, data = df_clin, by = "Group",
+  type = "boxplot", palette = "nature", theme = "nature",
+  legend = "none", stat.test = "kruskal.test",
+  title = "Boxplot + Kruskal-Wallis", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_path <- cliplot(
+  CCL17 ~ Group, data = df_clin,
+  type = type_pathology_boxplot(),
+  title = "Pathology Boxplot", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_sbv <- cliplot(
+  CCL17 ~ Group, data = df_clin,
+  type = type_scatter_box_violin(),
+  palette = "nature", theme = "nature", legend = "none",
+  title = "Scatter-Box-Violin (Baranger 2025)", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+(p_box | p_path | p_sbv) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```
+
+---
+
+## Violin Interior Anatomies: `type_violin()`
+
+Passing `inner = "boxplot"`, `"quartiles"`, `"mean_se"`, or `"median_iqr"` controls the summary glyph inside each violin polygon.
+
+```{r dist-fig2-violin-anatomy, fig.width=9.2, fig.height=6.8}
+v1 <- cliplot(CCL17 ~ Group, data = df_clin,
+              type = type_violin(inner = "boxplot", add_jitter = TRUE),
+              palette = "nature", theme = "nature", legend = "none",
+              title = 'inner = "boxplot" + jitter', ylab = "CCL17 (log2)")
+
+v2 <- cliplot(CCL17 ~ Group, data = df_clin,
+              type = type_violin(inner = "quartiles", add_jitter = FALSE),
+              palette = "science", theme = "nature", legend = "none",
+              title = 'inner = "quartiles" (25 / 50 / 75%)', ylab = "CCL17 (log2)")
+
+v3 <- cliplot(CCL17 ~ Group, data = df_clin,
+              type = type_violin(inner = "mean_se", add_jitter = FALSE),
+              palette = "lancet", theme = "nature", legend = "none",
+              title = 'inner = "mean_se" (Mean diamond + SE)', ylab = "CCL17 (log2)")
+
+v4 <- cliplot(CCL17 ~ Group, data = df_clin,
+              type = type_violin(inner = "median_iqr", add_jitter = FALSE),
+              palette = "jco", theme = "nature", legend = "none",
+              title = 'inner = "median_iqr" (Median + IQR bar)', ylab = "CCL17 (log2)")
+
+((v1 | v2) / (v3 | v4)) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```
+
+---
+
+## Split Violins and Dunn CLD Violins
+
+`type_split_violin()` contrasts two treatment arms side-by-side within each stratum. For comparisons across three or more independent cohorts, `type_cld_violin()` runs Kruskal-Wallis and Dunn's BH-FDR post-hoc tests and renders Compact Letter Display pill badges above each group.
+
+```{r dist-fig3-split-cld, fig.width=10.6, fig.height=4.8}
+p_split <- cliplot(
+  CCL17 ~ Group | Arm, data = df_clin,
+  type = type_split_violin(inner = "boxplot", box_fill = "white"),
+  palette = "nature", theme = "nature",
+  title = "Split Violin: Placebo vs Biologic",
+  ylab  = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_cld <- cliplot(
+  shannon_entropy ~ region, data = d_alpha,
+  type = type_cld_violin(
+    group_colors = c("V1-V3" = "#CC79A7", "V3-V4" = "#009E73", "V4" = "#0072B2",
+                     "V5-V6" = "#E69F00", "V6-V8" = "#D55E00"),
+    max_points_per_group = 100L,
+    cld_y = 7.6
+  ),
+  theme = "nature",
+  title = "CLD Violin: 16S Primer Regions (n = 5,217)",
+  xlab  = "16S rRNA Region", ylab = "Shannon Entropy (bits)"
+)
+
+(p_split | p_cld) +
+  plot_layout(widths = c(1, 1.25)) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```
+
+---
+
+## Raincloud and Ecology Half-Boxed Distributions
+
+`type_raincloud()` combines jittered data points, IQR boxplots, and right-aligned density slabs. `type_ecology_raincloud()` frames the plot in a 4-sided black box with mean dots, a dashed reference threshold, and per-group 95% confidence interval text.
+
+```{r dist-fig4-rainclouds, fig.width=10.4, fig.height=4.8}
+p_rain <- cliplot(
+  CCL17 ~ Group, data = df_clin,
+  type = type_raincloud(),
+  palette = "nature", theme = "nature", legend = "none",
+  title = "Raincloud Distribution", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_eco <- cliplot(
+  CCL17 ~ Group, data = df_clin,
+  type = type_ecology_raincloud(
+    ref_line = 7.0, stat_param = "\u03bc",
+    stat_digits = 2, stat_text_size = 2.7
+  ),
+  palette = "ecology", theme = "ecology", legend = "none",
+  title = "Ecology Half-Boxed Raincloud (95% CI)", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+(p_rain | p_eco) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```
+
+---
+
+## Ridgeline, Kernel Density, Histogram, and 2D Bivariate Density
+
+Univariate smooth densities (`type_ridge()`, `type_density()`), binned counts (`type_histogram()`), and bivariate contour landscapes (`type_density2d()`) expose skewness, bimodal subgroups, and joint covariate structure.
+
+```{r dist-fig5-densities, fig.width=10.2, fig.height=7.6}
+p_ridge <- cliplot(
+  shannon_entropy ~ region, data = d_alpha,
+  type = type_ridge(scale = 1.4, alpha = 0.75, quantile_lines = TRUE, quantiles = 2),
+  palette = "nature", theme = "nature", legend = "none",
+  title = "Ridgeline Plot (Quantile Medians)",
+  xlab  = "Shannon Entropy (bits)", ylab = "16S Region"
+)
+
+p_dens <- cliplot(
+  ~ CCL17 | Group, data = df_clin,
+  type = type_density(alpha = 0.35),
+  palette = "nature", theme = "nature",
+  title = "Overlapping Kernel Density", xlab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_hist <- cliplot(
+  ~ CCL17 | Group, data = df_clin,
+  type = type_histogram(bins = 24),
+  palette = "nature", theme = "nature",
+  title = "Grouped Frequency Histogram", xlab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_d2d <- cliplot(
+  shannon_entropy ~ observed_features, data = d_alpha[seq_len(1500), ],
+  type = type_density2d(bins = 12, alpha = 0.78, show_points = TRUE,
+                        point_size = 0.6, point_alpha = 0.20),
+  theme = "nature",
+  title = "2D Bivariate Kernel Density",
+  xlab  = "Observed ASVs", ylab = "Shannon Entropy (bits)"
+) + labs(fill = "Density")
+
+((p_ridge | p_dens) / (p_hist | p_d2d)) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```
+
+---
+
+## Normality Diagnostics (Q-Q) and Point Clouds (Beeswarm & Jitter)
+
+`type_qq()` inspects departures from Gaussian normality (compare near-normal $\log_2$ CCL17 against right-skewed raw serum IgE), guiding the choice between parametric and nonparametric tests. `type_beeswarm()` and `type_jitter()` display every raw observation without summary smoothing.
+
+```{r dist-fig6-qq-beeswarm, fig.width=10.2, fig.height=7.4}
+p_qq1 <- cliplot(
+  ~ CCL17, data = df_clin,
+  type  = type_qq(), theme = "nature",
+  title = "Q-Q Diagnostic: Near-Normal (log2 CCL17)",
+  xlab  = "Theoretical Normal Quantiles", ylab = "Observed CCL17"
+)
+
+p_qq2 <- cliplot(
+  ~ IgE, data = df_clin,
+  type  = type_qq(), theme = "nature",
+  title = "Q-Q Diagnostic: Right-Skewed (Raw IgE)",
+  xlab  = "Theoretical Normal Quantiles", ylab = "Observed Total IgE (kU/L)"
+)
+
+p_bee <- cliplot(
+  CCL17 ~ Group, data = df_clin,
+  type = type_beeswarm(point_size = 1.8, point_alpha = 0.80),
+  palette = "nature", theme = "nature", legend = "none",
+  title = "Beeswarm Point Cloud", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+p_jit <- cliplot(
+  CCL17 ~ Group, data = df_clin, by = "Group",
+  type = type_jitter(width = 0.18, alpha = 0.75, size = 2.0),
+  palette = "nature", theme = "nature", legend = "none",
+  title = "Jitter Strip Plot", ylab = "Serum CCL17 (log2 pg/mL)"
+)
+
+((p_qq1 | p_qq2) / (p_bee | p_jit)) +
+  plot_annotation(tag_levels = "a") &
+  theme(plot.tag = element_text(face = "bold", size = 10))
+```

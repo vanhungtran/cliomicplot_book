@@ -22,6 +22,7 @@ book:
       chapters:
         - 01-grammar-and-api.qmd
         - 02-journal-themes-and-scifig.qmd
+        - 02b-distributions-and-statistics.qmd
 
     - part: "Part II — Clinical Trials and Survival Analysis"
       chapters:
