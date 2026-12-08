@@ -437,19 +437,19 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed" id="toc-deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed" class="nav-link active" data-scroll-target="#deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed"><span class="header-section-number">22.1</span> 1. Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</a>
+  <li><a href="#deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed" id="toc-deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed" class="nav-link active" data-scroll-target="#deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed"><span class="header-section-number">22.1</span> Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code" id="toc-reproducible-r-code" class="nav-link" data-scroll-target="#reproducible-r-code"><span class="header-section-number">22.1.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#reference-compatibility-blood-vs.-skin-deconvolution" id="toc-reference-compatibility-blood-vs.-skin-deconvolution" class="nav-link" data-scroll-target="#reference-compatibility-blood-vs.-skin-deconvolution"><span class="header-section-number">22.2</span> 2. Reference Compatibility: Blood vs.&nbsp;Skin Deconvolution</a>
+  <li><a href="#reference-compatibility-blood-vs.-skin-deconvolution" id="toc-reference-compatibility-blood-vs.-skin-deconvolution" class="nav-link" data-scroll-target="#reference-compatibility-blood-vs.-skin-deconvolution"><span class="header-section-number">22.2</span> Reference Compatibility: Blood vs.&nbsp;Skin Deconvolution</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code-1" id="toc-reproducible-r-code-1" class="nav-link" data-scroll-target="#reproducible-r-code-1"><span class="header-section-number">22.2.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#donor-level-predicted-proportions-across-clinical-samples" id="toc-donor-level-predicted-proportions-across-clinical-samples" class="nav-link" data-scroll-target="#donor-level-predicted-proportions-across-clinical-samples"><span class="header-section-number">22.3</span> 3. Donor-Level Predicted Proportions Across Clinical Samples</a>
+  <li><a href="#donor-level-predicted-proportions-across-clinical-samples" id="toc-donor-level-predicted-proportions-across-clinical-samples" class="nav-link" data-scroll-target="#donor-level-predicted-proportions-across-clinical-samples"><span class="header-section-number">22.3</span> Donor-Level Predicted Proportions Across Clinical Samples</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code-2" id="toc-reproducible-r-code-2" class="nav-link" data-scroll-target="#reproducible-r-code-2"><span class="header-section-number">22.3.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#summary-of-deconvolution-visualizations" id="toc-summary-of-deconvolution-visualizations" class="nav-link" data-scroll-target="#summary-of-deconvolution-visualizations"><span class="header-section-number">22.4</span> 4. Summary of Deconvolution Visualizations</a></li>
+  <li><a href="#summary-of-deconvolution-visualizations" id="toc-summary-of-deconvolution-visualizations" class="nav-link" data-scroll-target="#summary-of-deconvolution-visualizations"><span class="header-section-number">22.4</span> Summary of Deconvolution Visualizations</a></li>
   <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">22.5</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
   <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">22.5.1</span> Core Functions and Key Options</a></li>
@@ -489,7 +489,7 @@ window.Quarto = {
 </ol>
 <hr>
 <section id="deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed" class="level2" data-number="22.1">
-<h2 data-number="22.1" class="anchored" data-anchor-id="deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed"><span class="header-section-number">22.1</span> 1. Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</h2>
+<h2 data-number="22.1" class="anchored" data-anchor-id="deconvolution-identifiability-diagnostic-why-cell-types-get-zeroed"><span class="header-section-number">22.1</span> Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</h2>
 <p>Deconvolution algorithms (e.g., non-negative least squares, Scaden, or dampened robust regression) fail to identify a cell type when two conditions coincide:</p>
 <ol type="1">
 <li><strong>Marker Gene Scarcity</strong>: The cell type possesses few uniquely distinguishing marker genes (<span class="math inline">n \le 5</span>).</li>
@@ -597,7 +597,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="reference-compatibility-blood-vs.-skin-deconvolution" class="level2" data-number="22.2">
-<h2 data-number="22.2" class="anchored" data-anchor-id="reference-compatibility-blood-vs.-skin-deconvolution"><span class="header-section-number">22.2</span> 2. Reference Compatibility: Blood vs.&nbsp;Skin Deconvolution</h2>
+<h2 data-number="22.2" class="anchored" data-anchor-id="reference-compatibility-blood-vs.-skin-deconvolution"><span class="header-section-number">22.2</span> Reference Compatibility: Blood vs.&nbsp;Skin Deconvolution</h2>
 <p>When deconvolving GSE147339 psoriasis blood with skin-derived single-cell references (Atopic Dermatitis skin vs.&nbsp;Psoriasis skin), non-immune epidermal cell types (keratinocytes, melanocytes, sweat glands, fibroblasts) are absent from blood, leaving <strong>81% to 89% of the bulk transcriptome unexplained (“Unknown”)</strong>.</p>
 <p>Applying a true peripheral blood reference (PBMC 6-type signature: B cells, CD4 T cells, CD8 T cells, Monocytes, NK cells, other immune) reduces the unexplained fraction to <strong>44%</strong>, resolving canonical circulating immune compartments.</p>
 <div class="quarto-figure quarto-figure-center">
@@ -684,7 +684,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="donor-level-predicted-proportions-across-clinical-samples" class="level2" data-number="22.3">
-<h2 data-number="22.3" class="anchored" data-anchor-id="donor-level-predicted-proportions-across-clinical-samples"><span class="header-section-number">22.3</span> 3. Donor-Level Predicted Proportions Across Clinical Samples</h2>
+<h2 data-number="22.3" class="anchored" data-anchor-id="donor-level-predicted-proportions-across-clinical-samples"><span class="header-section-number">22.3</span> Donor-Level Predicted Proportions Across Clinical Samples</h2>
 <p>Deconvolution of the 20 GSE147339 clinical blood samples illustrates donor-level variation and consistency across biological replicates:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -748,7 +748,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="summary-of-deconvolution-visualizations" class="level2" data-number="22.4">
-<h2 data-number="22.4" class="anchored" data-anchor-id="summary-of-deconvolution-visualizations"><span class="header-section-number">22.4</span> 4. Summary of Deconvolution Visualizations</h2>
+<h2 data-number="22.4" class="anchored" data-anchor-id="summary-of-deconvolution-visualizations"><span class="header-section-number">22.4</span> Summary of Deconvolution Visualizations</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1362,7 +1362,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>Deconvolution algorithms (e.g., non-negative least squares, Scaden, or dampened robust regression) fail to identify a cell type when two conditions coincide:</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
@@ -1468,7 +1468,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Reference Compatibility: Blood vs. Skin Deconvolution</span></span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference Compatibility: Blood vs. Skin Deconvolution</span></span>
 <span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a>When deconvolving GSE147339 psoriasis blood with skin-derived single-cell references (Atopic Dermatitis skin vs. Psoriasis skin), non-immune epidermal cell types (keratinocytes, melanocytes, sweat glands, fibroblasts) are absent from blood, leaving **81% to 89% of the bulk transcriptome unexplained ("Unknown")**.</span>
 <span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
@@ -1554,7 +1554,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Donor-Level Predicted Proportions Across Clinical Samples</span></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a><span class="fu">## Donor-Level Predicted Proportions Across Clinical Samples</span></span>
 <span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>Deconvolution of the 20 GSE147339 clinical blood samples illustrates donor-level variation and consistency across biological replicates:</span>
 <span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a></span>
@@ -1616,7 +1616,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Summary of Deconvolution Visualizations</span></span>
+<span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of Deconvolution Visualizations</span></span>
 <span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-275"><a href="#cb4-275" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Figure File <span class="pp">|</span> Biological Question <span class="pp">|</span> Primary Aesthetics &amp; Geometries <span class="pp">|</span> Key Theme Elements <span class="pp">|</span></span>
 <span id="cb4-276"><a href="#cb4-276" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>

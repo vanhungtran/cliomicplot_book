@@ -6,7 +6,7 @@ Using Source Data from `41467_2024_54685_MOESM4_ESM.xlsx`, we implement the figu
 
 ---
 
-## 1. Study Architecture and Multi-Modal Datasets
+## Study Architecture and Multi-Modal Datasets
 
 The study investigates how non-cytotoxic Granzyme K⁺ (`GZMK⁺`) CD8⁺ T cells drive neutrophilic pathology rather than classic Type 2 eosinophilic inflammation in chronic rhinosinusitis with nasal polyps (CRSwNP):
 
@@ -19,7 +19,7 @@ The study investigates how non-cytotoxic Granzyme K⁺ (`GZMK⁺`) CD8⁺ T cell
 
 ---
 
-## 2. Figure 2: Single-Cell Phenotype and Transcriptional Signature
+## Figure 2: Single-Cell Phenotype and Transcriptional Signature
 
 Figure 2 resolves 81,202 CD8⁺ T cells into 9 subclusters, identifying a preferential expansion of `GZMK⁺CD8⁺` T cells in nasal polyp tissue with a non-cytotoxic inflammatory signature.
 
@@ -76,7 +76,7 @@ p_fig2i <- ggplot(df_kegg, aes(x = GeneRatio, y = Description)) +
 
 ---
 
-## 3. Figure 3: Clinical Flow Cytometry Validation (95 Donors)
+## Figure 3: Clinical Flow Cytometry Validation (95 Donors)
 
 To validate single-cell transcriptomic predictions, 95 clinical donors were analyzed by multi-parameter flow cytometry and functional cytotoxicity assays.
 
@@ -137,7 +137,7 @@ p_fig3n <- cliplot(
 
 ---
 
-## 4. Figure 4 & 5: Visium HD Spatial Deconvolution
+## Figure 4 & 5: Visium HD Spatial Deconvolution
 
 Visium HD resolves single-cell neighborhoods across 10 intact clinical tissue sections.
 
@@ -180,7 +180,7 @@ p_fig5h <- cliplot(
 
 ---
 
-## 5. Figure 6: Spatial Neighborhood and Fibroblast Activation Assays
+## Figure 6: Spatial Neighborhood and Fibroblast Activation Assays
 
 Figure 6 demonstrates the central biological discovery: `GZMK⁺CD8⁺` T cells physically co-localize with fibroblasts (< 25 μm) and trigger high-level secretion of neutrophil-recruiting chemokines (*CXCL1*, *CXCL2*, *CXCL6*, *CXCL8*).
 
@@ -232,7 +232,7 @@ p_fig6n <- cliplot(
 
 ---
 
-## 6. Figure 7: Single-Cell TCR Repertoire Diversity and Clonal Expansion
+## Figure 7: Single-Cell TCR Repertoire Diversity and Clonal Expansion
 
 T cell receptor (TCR) sequencing of 25 donors tracks clonal development and transition states.
 
@@ -275,7 +275,7 @@ p_fig7c <- ggplot(df_7c, aes(x = Sample, y = Share, fill = Clone_Tier)) +
 
 ---
 
-## 7. Figure 8: Pan-Tissue Cross-Condition Atlas (10 Diseases, 159 Donors)
+## Figure 8: Pan-Tissue Cross-Condition Atlas (10 Diseases, 159 Donors)
 
 To test whether the `GZMK⁺CD8⁺` T cell-fibroblast interaction represents a general mechanism of chronic tissue inflammation, the authors integrated 108,969 CD8⁺ T cells from 9 public scRNA-seq datasets across 10 disease conditions.
 
@@ -322,7 +322,7 @@ p_fig8e_atlas <- cliplot(
 
 ---
 
-## 8. Summary of Replicated Assets
+## Summary of Replicated Assets
 
 All 37 figure files and underlying R scripts are available in the `cliomicplot` package under [`inst/examples/nature_communications/`](https://github.com/vanhungtran/cliomicplot/tree/master/inst/examples/nature_communications):
 

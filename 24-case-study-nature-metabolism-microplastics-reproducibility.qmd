@@ -11,7 +11,7 @@ This case study demonstrates the visual grammar, statistical verification, and p
 
 ---
 
-## 1. Figure R1: Liver Lipidomics Remodeling
+## Figure R1: Liver Lipidomics Remodeling
 
 Figure R1 re-analyzes Metabolomics Workbench ST003776 (Ctrl $n = 9$, NP $n = 9$, MP $n = 10$). Panels A and B display class amounts (log2FC vs Ctrl) and double-bond index (DBI) differences across Neutral lipids, Glycerophospholipids, Lyso lipids, and Sphingolipids. Panel C highlights individual liver concentrations for LPC, LPE, and SM. Panel D shows species-level log2FC, and Panel E tests the published Extended Data Fig. 6h–j statements.
 
@@ -78,7 +78,7 @@ p1_composite
 
 ---
 
-## 2. Figure R2: Single-Nucleus RNA-seq Atlas of 35,151 Liver Nuclei
+## Figure R2: Single-Nucleus RNA-seq Atlas of 35,151 Liver Nuclei
 
 Figure R2 reproduces the 10x Chromium snRNA-seq atlas (GSE291616; 6 livers, 2 per group). From raw Cell Ranger 7.1.0 matrices, 35,151 nuclei were retained after UMI filtering ($\ge 500$), mitochondrial QC ($\le 30\%$), and DoubletFinder singlets.
 
@@ -139,7 +139,7 @@ p2_dotplot
 
 ---
 
-## 3. Figure R3: snRNA Differential Expression & Pathway Enrichment
+## Figure R3: snRNA Differential Expression & Pathway Enrichment
 
 Figure R3 evaluates differential expression (Wilcoxon test, NP/MP vs Ctrl per cell type, genes in $\ge 1\%$ nuclei) against published Supplementary Tables 1 and 2:
 
@@ -193,7 +193,7 @@ p3_concordance
 
 ---
 
-## 4. Figure R4: Hepatocyte Lipid Modules & Kupffer-Cell States
+## Figure R4: Hepatocyte Lipid Modules & Kupffer-Cell States
 
 Figure R4 tests mechanistic programs:
 
@@ -205,7 +205,7 @@ Figure R4 tests mechanistic programs:
 
 ---
 
-## 5. Figure R5: Macrophage Proteomics Audit
+## Figure R5: Macrophage Proteomics Audit
 
 Figure R5 audits the PRIDE PXD072158 proteomics dataset (15 timsTOF diaPASEF runs):
 
@@ -217,7 +217,7 @@ Figure R5 audits the PRIDE PXD072158 proteomics dataset (15 timsTOF diaPASEF run
 
 ---
 
-## 6. Figure R7: Re-Quantified Liver Histology
+## Figure R7: Re-Quantified Liver Histology
 
 Figure R7 re-analyzes 721 raw microscopy images (426 Oil Red O Zeiss CZI images and 295 PAS glycogen images):
 
@@ -228,7 +228,7 @@ Figure R7 re-analyzes 721 raw microscopy images (426 Oil Red O Zeiss CZI images 
 
 ---
 
-## 7. Figure R8: CellChat Cell-Cell Communication
+## Figure R8: CellChat Cell-Cell Communication
 
 Figure R8 re-runs CellChat 2.2.0 across the 9 cell types:
 
@@ -240,7 +240,7 @@ Figure R8 re-runs CellChat 2.2.0 across the 9 cell types:
 
 ---
 
-## 8. Figure R9: Pancreas Insulin IHC & Liver Iba1 Immunofluorescence
+## Figure R9: Pancreas Insulin IHC & Liver Iba1 Immunofluorescence
 
 Figure R9 verifies endocrine and tissue macrophage responses:
 
@@ -251,7 +251,7 @@ Figure R9 verifies endocrine and tissue macrophage responses:
 
 ---
 
-## 9. Figure R10: Epididymal Adipose Tissue (gWAT) Adipocyte Sizing
+## Figure R10: Epididymal Adipose Tissue (gWAT) Adipocyte Sizing
 
 Figure R10 re-quantifies 703,735 adipocytes across 28 Axioscan whole-slide images (10x, $0.44\,\mu\text{m}/\text{px}$) using `type_binned_shift()`:
 
@@ -325,7 +325,7 @@ p10_composite
 
 ---
 
-## 10. Multi-Omics Reproduction & Audit Taxonomy
+## Multi-Omics Reproduction & Audit Taxonomy
 
 | Figure | Source Modality | Key Re-Analysis Result | Method / Function | Scientific Verdict |
 |:---|:---|:---|:---|:---|

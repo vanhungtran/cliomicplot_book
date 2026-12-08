@@ -28,7 +28,7 @@ Each journal preset in `cliomicplot` applies a distinct aesthetic architecture a
 | **Cell** | Authoritative heavy L-axes (0.85 pt) | Zero grid lines | Vivid fuchsia (`#D81B60`) & Electric cyan (`#00B4D8`) | Heavy uppercase/bold headers |
 | **The Lancet** | Thin editorial axes (0.35 pt) | Horizontal rules (`#E2E6EA`), no vertical grid | Scarlet (`#ED0000`) & Classic navy (`#00468B`) | Clean editorial styling |
 
-### 1. Differential Abundance Volcano Plots Across Journal Styles
+### Differential Abundance Volcano Plots Across Journal Styles
 
 Using the bundled cortex proteomics dataset (`ADPD_cortex_Maxquant.RData`), we compare the Alzheimer's vs Control differential abundance contrast across the four presets:
 
@@ -76,7 +76,7 @@ p_lan <- cliplot(-log10(pValue) ~ logFC, data = sub_res,
 > - **Cell** uses thicker, heavier black axis spines and ticks (0.85 pt) compared to **Lancet** (0.35 pt) and **Nature** (0.5 pt).
 > - **Palettes**: Nature uses coral/teal; Science uses jewel ruby/navy; Cell uses vivid fuchsia/cyan; Lancet uses classic scarlet/navy.
 
-### 2. Multi-Group Proteomics Abundance Across Journal Presets
+### Multi-Group Proteomics Abundance Across Journal Presets
 
 On categorical and multi-group clinical distributions, the differences in fill palettes, panel backgrounds, and grid structures are immediately visible across the entire canvas:
 
@@ -101,7 +101,7 @@ b_lan <- cliplot(Abundance ~ Cohort, data = df_cohort, type = "boxplot", preset 
 (b_nat | b_sci) / (b_cel | b_lan)
 ```
 
-### 3. High-Contrast Publication Archetypes: Canvas & Grid Architecture
+### High-Contrast Publication Archetypes: Canvas & Grid Architecture
 
 Beyond traditional journals, `cliomicplot` provides four structurally distinct publication archetypes spanning white, cream, full-box, and dark keynote layouts:
 

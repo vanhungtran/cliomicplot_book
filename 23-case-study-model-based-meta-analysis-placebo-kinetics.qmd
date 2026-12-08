@@ -12,7 +12,7 @@ We replicate the core publication figures using `cliomicplot`:
 
 ---
 
-## 1. Pharmacometric Model Architecture & Longitudinal Rate Equations
+## Pharmacometric Model Architecture & Longitudinal Rate Equations
 
 The MBMA framework specifies a logit non-linear model for the probability $P_{ij}$ of placebo EASI-75 response in trial arm $i$ at week $t_j$:
 
@@ -32,7 +32,7 @@ $$\text{EASI-75 Placebo Rate (\%)} = \frac{100}{1 + e^{-\text{logit}(P_{ij})}}$$
 
 ---
 
-## 2. Figure 1: Concomitant TCS Therapy and Placebo Response Doubling
+## Figure 1: Concomitant TCS Therapy and Placebo Response Doubling
 
 Figure 1 illustrates how concomitant TCS therapy nearly doubles placebo response rates relative to monotherapy ($RR = 1.85$). At Week 16, projected EASI-75 placebo rates are 14.3% (95% CI: 12.7%–16.0%) for monotherapy versus 26.4% (95% CI: 23.4%–29.3%) for +TCS study arms under mean baseline EASI conditions (EASI = 29).
 
@@ -134,7 +134,7 @@ p1_composite
 
 ---
 
-## 3. Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement
+## Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement
 
 Figure 2 demonstrates that enrolled patient disease severity is a major determinant of placebo response: study arms enrolling milder populations (low baseline EASI) achieve higher placebo rates, whereas severe populations exhibit low placebo response.
 
@@ -264,7 +264,7 @@ p2_composite
 
 ---
 
-## 4. Figure 3: MBMA Trial Design Grid and Benchmark Validation
+## Figure 3: MBMA Trial Design Grid and Benchmark Validation
 
 Figure 3 demonstrates how the MBMA framework enables clinical trial simulation, protocol exploration, and virtual placebo cohort benchmarking:
 
@@ -399,7 +399,7 @@ p3_composite
 
 ---
 
-## 5. Summary of MBMA Visualizations and Clinical Implications
+## Summary of MBMA Visualizations and Clinical Implications
 
 | Figure | Source File | Clinical Question | Grammar & Function | Key Findings & Recommendations |
 |:---|:---|:---|:---|:---|

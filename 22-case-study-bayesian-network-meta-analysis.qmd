@@ -9,9 +9,9 @@ This case study presents the reproducible visual grammar for 12 publication figu
 
 ---
 
-# Part I: Landmark Monotherapy Bayesian NMA (Silverberg et al. 2023)
+## Part I: Landmark Monotherapy Bayesian NMA (Silverberg et al. 2023)
 
-## 1. Study Cohort and Trial Architecture
+### Study Cohort and Trial Architecture
 
 The monotherapy network synthesized 13 Phase 3/4 trials without concomitant topical corticosteroids (TCS) or calcineurin inhibitors (TCI):
 
@@ -25,7 +25,7 @@ Core efficacy endpoints evaluated at Weeks 12–16 include EASI-75, EASI-90, IGA
 
 ---
 
-## 2. Figure 1: Evidence Network Topology Diagram
+### Figure 1: Evidence Network Topology Diagram
 
 The evidence network connects Placebo ($N = 2,501$) to 9 active systemic regimens across 13 randomized monotherapy trials, forming 12 direct comparisons: 9 placebo-controlled arms plus 3 closed within-drug dose-comparison loops (Baricitinib 4 mg vs 2 mg in BREEZE-AD1/2; Abrocitinib 200 mg vs 100 mg in JADE MONO-1/2; Upadacitinib 30 mg vs 15 mg in MEASURE UP 1/2).
 
@@ -140,7 +140,7 @@ p_net
 
 ---
 
-## 3. Figure 2: EASI-75 and EASI-90 Response Rates
+### Figure 2: EASI-75 and EASI-90 Response Rates
 
 Figure 2 presents Bayesian NMA absolute response rate estimates and 95% Credible Intervals (CrI) for EASI-75 and EASI-90 at Weeks 12–16:
 
@@ -223,7 +223,7 @@ p_easi
 
 ---
 
-## 4. Figure 3: Multi-Domain Efficacy (Skin Clearance vs. Pruritus Relief)
+### Figure 3: Multi-Domain Efficacy (Skin Clearance vs. Pruritus Relief)
 
 Figure 3 maps the bivariate trade-off between skin clearance (IGA 0/1) and rapid pruritus relief ($\Delta\text{NRS} \ge 4$):
 
@@ -295,9 +295,9 @@ p_bivariate
 
 ---
 
-# Part II: Comparative Effectiveness & Placebo Modeling Suite (`figures_combined/`)
+## Part II: Comparative Effectiveness & Placebo Modeling Suite (`figures_combined/`)
 
-## 5. Figure 4: Network Geometry with Trial and NCT Identifiers
+### Figure 4: Network Geometry with Trial and NCT Identifiers
 
 `Fig1_network.png` maps the star network layout centered on Placebo, labeling each radiating edge with trial names and ClinicalTrials.gov NCT identifiers. Line widths reflect the number of direct studies, and node diameters scale with total enrolled sample sizes.
 
@@ -389,7 +389,7 @@ p_fig1
 
 ---
 
-## 6. Figure 5: EASI-75 Odds Ratios vs. Placebo
+### Figure 5: EASI-75 Odds Ratios vs. Placebo
 
 `Fig2_forest.png` displays odds ratios (OR) and 95% confidence intervals on a logarithmic scale from random-effects network meta-analysis. Therapies are ordered by point estimates, with colors distinguishing mechanisms of action.
 
@@ -445,7 +445,7 @@ p_fig2
 
 ---
 
-## 7. Figure 6: Treatment Rankings Across Outcomes (P-Score)
+### Figure 6: Treatment Rankings Across Outcomes (P-Score)
 
 `Fig3_rankings.png` compares treatment hierarchy across EASI-75 and IGA 0/1 using frequentist P-scores (equivalent to Bayesian SUCRA scores). Higher P-scores indicate greater probability of being the most effective regimen.
 
@@ -498,7 +498,7 @@ p_fig3
 
 ---
 
-## 8. Figure 7: Pairwise Comparative Effectiveness League Table
+### Figure 7: Pairwise Comparative Effectiveness League Table
 
 `Fig4_league_heatmap.png` presents the full symmetric league table of pairwise odds ratios across all treatments. Red cells denote superior efficacy for the column treatment; blue cells indicate lower efficacy.
 
@@ -564,7 +564,7 @@ p_fig4
 
 ---
 
-## 9. Figure 8: Placebo EASI-75 Rates Across Trials
+### Figure 8: Placebo EASI-75 Rates Across Trials
 
 `Fig5_placebo_analysis.png` evaluates trial-level heterogeneity in placebo response rates. Dashed horizontal reference lines plot predictions from the Serrano et al. (2025) Model-Based Meta-Analysis (MBMA), demonstrating that concomitant topical corticosteroids (+TCS) double placebo response rates relative to monotherapy ($RR = 1.85$).
 
@@ -617,7 +617,7 @@ p_fig5
 
 ---
 
-## 10. Figure 9: Longitudinal Placebo Time Course
+### Figure 9: Longitudinal Placebo Time Course
 
 `Fig6_placebo_timecourse.png` maps longitudinal placebo response dynamics from the Serrano et al. (2025) model-based differential equation:
 
@@ -673,7 +673,7 @@ p_fig6
 
 ---
 
-## 11. Figure 10: Expanded Network Meta-Analysis (+BREEZE-AD5)
+### Figure 10: Expanded Network Meta-Analysis (+BREEZE-AD5)
 
 `Fig7_expanded_nma.png` demonstrates evidence network expansion by integrating the BREEZE-AD5 Phase 3 monotherapy trial ($N = 440$, baricitinib 2 mg daily vs. placebo; Simpson et al. 2021). The highlighted point estimate validates baricitinib's consistent odds ratio without disrupting the overall hierarchy.
 
@@ -722,7 +722,7 @@ p_fig7
 
 ---
 
-## 12. Figure 11: Stratified NMA (Monotherapy vs. Combotherapy)
+### Figure 11: Stratified NMA (Monotherapy vs. Combotherapy)
 
 `FigS1_stratified_nma.png` contrasts treatment effects across trial design strata (monotherapy vs. background TCS). While baseline placebo responses differ substantially, relative odds ratios remain concordant across both strata.
 
@@ -773,7 +773,7 @@ p_figS1
 
 ---
 
-## 13. Figure 12: Funnel Plot for Small-Study Effects
+### Figure 12: Funnel Plot for Small-Study Effects
 
 `FigS2_funnel.png` examines publication bias and small-study asymmetry for dupilumab 300 mg q2w versus placebo across 5 randomized trials (SOLO 1, SOLO 2, CHRONOS, CAFÉ, Ph2b). The points distribute symmetrically within the pseudo 95% confidence interval boundaries.
 
@@ -840,7 +840,7 @@ p_funnel
 
 ---
 
-## 14. Meta-Analysis Visualization Taxonomy
+### Meta-Analysis Visualization Taxonomy
 
 | Figure | Source File | Analysis Objective | Visual Grammar & Elements |
 |:---|:---|:---|:---|

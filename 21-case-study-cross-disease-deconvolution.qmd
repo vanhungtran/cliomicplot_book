@@ -10,7 +10,7 @@ This case study presents the clinical and mathematical rationale for deconvoluti
 
 ---
 
-## 1. Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed
+## Deconvolution Identifiability Diagnostic: Why Cell Types Get Zeroed
 
 Deconvolution algorithms (e.g., non-negative least squares, Scaden, or dampened robust regression) fail to identify a cell type when two conditions coincide:
 
@@ -116,7 +116,7 @@ p_ident_custom
 
 ---
 
-## 2. Reference Compatibility: Blood vs. Skin Deconvolution
+## Reference Compatibility: Blood vs. Skin Deconvolution
 
 When deconvolving GSE147339 psoriasis blood with skin-derived single-cell references (Atopic Dermatitis skin vs. Psoriasis skin), non-immune epidermal cell types (keratinocytes, melanocytes, sweat glands, fibroblasts) are absent from blood, leaving **81% to 89% of the bulk transcriptome unexplained ("Unknown")**.
 
@@ -202,7 +202,7 @@ p_combined
 
 ---
 
-## 3. Donor-Level Predicted Proportions Across Clinical Samples
+## Donor-Level Predicted Proportions Across Clinical Samples
 
 Deconvolution of the 20 GSE147339 clinical blood samples illustrates donor-level variation and consistency across biological replicates:
 
@@ -264,7 +264,7 @@ p_donor
 
 ---
 
-## 4. Summary of Deconvolution Visualizations
+## Summary of Deconvolution Visualizations
 
 | Figure File | Biological Question | Primary Aesthetics & Geometries | Key Theme Elements |
 |:---|:---|:---|:---|

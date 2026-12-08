@@ -6,7 +6,7 @@ Using the 5-tier data governance architecture, 20,097 protein-coding gene univer
 
 ---
 
-## 1. Study Architecture & 5-Tier Data Governance
+## Study Architecture & 5-Tier Data Governance
 
 Machine learning models for drug target prioritization frequently suffer from data leakage and literature confounding:
 
@@ -75,7 +75,7 @@ p_fig1c <- cliplot(
 
 ---
 
-## 2. Leakage Decomposition & Exact Shapley Attribution
+## Leakage Decomposition & Exact Shapley Attribution
 
 To isolate how much predictive performance arises from true biology versus leakage mechanisms, the benchmark evaluates the full factorial of 7 mechanisms ($2^7 = 128$ distinct model configurations):
 
@@ -157,7 +157,7 @@ p_fig2d <- cliplot(
 
 ---
 
-## 3. Multi-Tier AD Benchmark & Null Bands
+## Multi-Tier AD Benchmark & Null Bands
 
 Figure 3 presents the primary benchmark of models trained across governance tiers under 5-fold grouped cross-validation:
 
@@ -235,7 +235,7 @@ p_fig3c <- ggplot(df_budget, aes(x = k, y = targets, color = model)) +
 
 ---
 
-## 4. Attention Confounding & Matched Controls
+## Attention Confounding & Matched Controls
 
 Figure 4 examines how literature attention inflates apparent model performance:
 
@@ -285,7 +285,7 @@ p_fig4b <- ggplot(df_strata, aes(x = quintile, y = targets)) +
 
 ---
 
-## 5. Historical Time-Splits & Pan-Disease Generalizability
+## Historical Time-Splits & Pan-Disease Generalizability
 
 ### Partially Retrospective Time-Split (Figure 5)
 
@@ -301,7 +301,7 @@ The multiomics benchmark was extended across 15 distinct human diseases (spannin
 
 ---
 
-## 6. Summary of Figures and Reproducibility
+## Summary of Figures and Reproducibility
 
 | Benchmark Figure | Concept & Clinical Question | `cliomicplot` Implementation | Key Theme Elements |
 |:---|:---|:---|:---|

@@ -437,20 +437,20 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#pharmacometric-model-architecture-longitudinal-rate-equations" id="toc-pharmacometric-model-architecture-longitudinal-rate-equations" class="nav-link active" data-scroll-target="#pharmacometric-model-architecture-longitudinal-rate-equations"><span class="header-section-number">24.1</span> 1. Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</a></li>
-  <li><a href="#figure-1-concomitant-tcs-therapy-and-placebo-response-doubling" id="toc-figure-1-concomitant-tcs-therapy-and-placebo-response-doubling" class="nav-link" data-scroll-target="#figure-1-concomitant-tcs-therapy-and-placebo-response-doubling"><span class="header-section-number">24.2</span> 2. Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</a>
+  <li><a href="#pharmacometric-model-architecture-longitudinal-rate-equations" id="toc-pharmacometric-model-architecture-longitudinal-rate-equations" class="nav-link active" data-scroll-target="#pharmacometric-model-architecture-longitudinal-rate-equations"><span class="header-section-number">24.1</span> Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</a></li>
+  <li><a href="#figure-1-concomitant-tcs-therapy-and-placebo-response-doubling" id="toc-figure-1-concomitant-tcs-therapy-and-placebo-response-doubling" class="nav-link" data-scroll-target="#figure-1-concomitant-tcs-therapy-and-placebo-response-doubling"><span class="header-section-number">24.2</span> Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code" id="toc-reproducible-r-code" class="nav-link" data-scroll-target="#reproducible-r-code"><span class="header-section-number">24.2.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement" id="toc-figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement" class="nav-link" data-scroll-target="#figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement"><span class="header-section-number">24.3</span> 3. Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</a>
+  <li><a href="#figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement" id="toc-figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement" class="nav-link" data-scroll-target="#figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement"><span class="header-section-number">24.3</span> Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code-1" id="toc-reproducible-r-code-1" class="nav-link" data-scroll-target="#reproducible-r-code-1"><span class="header-section-number">24.3.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#figure-3-mbma-trial-design-grid-and-benchmark-validation" id="toc-figure-3-mbma-trial-design-grid-and-benchmark-validation" class="nav-link" data-scroll-target="#figure-3-mbma-trial-design-grid-and-benchmark-validation"><span class="header-section-number">24.4</span> 4. Figure 3: MBMA Trial Design Grid and Benchmark Validation</a>
+  <li><a href="#figure-3-mbma-trial-design-grid-and-benchmark-validation" id="toc-figure-3-mbma-trial-design-grid-and-benchmark-validation" class="nav-link" data-scroll-target="#figure-3-mbma-trial-design-grid-and-benchmark-validation"><span class="header-section-number">24.4</span> Figure 3: MBMA Trial Design Grid and Benchmark Validation</a>
   <ul class="collapse">
   <li><a href="#reproducible-r-code-2" id="toc-reproducible-r-code-2" class="nav-link" data-scroll-target="#reproducible-r-code-2"><span class="header-section-number">24.4.1</span> Reproducible R Code</a></li>
   </ul></li>
-  <li><a href="#summary-of-mbma-visualizations-and-clinical-implications" id="toc-summary-of-mbma-visualizations-and-clinical-implications" class="nav-link" data-scroll-target="#summary-of-mbma-visualizations-and-clinical-implications"><span class="header-section-number">24.5</span> 5. Summary of MBMA Visualizations and Clinical Implications</a></li>
+  <li><a href="#summary-of-mbma-visualizations-and-clinical-implications" id="toc-summary-of-mbma-visualizations-and-clinical-implications" class="nav-link" data-scroll-target="#summary-of-mbma-visualizations-and-clinical-implications"><span class="header-section-number">24.5</span> Summary of MBMA Visualizations and Clinical Implications</a></li>
   <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">24.6</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
   <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">24.6.1</span> Core Functions and Key Options</a></li>
@@ -491,7 +491,7 @@ window.Quarto = {
 </ol>
 <hr>
 <section id="pharmacometric-model-architecture-longitudinal-rate-equations" class="level2" data-number="24.1">
-<h2 data-number="24.1" class="anchored" data-anchor-id="pharmacometric-model-architecture-longitudinal-rate-equations"><span class="header-section-number">24.1</span> 1. Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</h2>
+<h2 data-number="24.1" class="anchored" data-anchor-id="pharmacometric-model-architecture-longitudinal-rate-equations"><span class="header-section-number">24.1</span> Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</h2>
 <p>The MBMA framework specifies a logit non-linear model for the probability <span class="math inline">P_{ij}</span> of placebo EASI-75 response in trial arm <span class="math inline">i</span> at week <span class="math inline">t_j</span>:</p>
 <p><span class="math display">\text{logit}(P_{ij}) = E_{\text{base}} + \Big(E_{\text{max}} + \theta_{\text{TCS}} \cdot I_{\text{TCS}} + \theta_{\text{EASI}} \cdot (\text{EASI}_i - 29)\Big) \cdot \big(1 - e^{-k \cdot t_j}\big)</span></p>
 <p><span class="math display">\text{EASI-75 Placebo Rate (\%)} = \frac{100}{1 + e^{-\text{logit}(P_{ij})}}</span></p>
@@ -558,7 +558,7 @@ window.Quarto = {
 <hr>
 </section>
 <section id="figure-1-concomitant-tcs-therapy-and-placebo-response-doubling" class="level2" data-number="24.2">
-<h2 data-number="24.2" class="anchored" data-anchor-id="figure-1-concomitant-tcs-therapy-and-placebo-response-doubling"><span class="header-section-number">24.2</span> 2. Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</h2>
+<h2 data-number="24.2" class="anchored" data-anchor-id="figure-1-concomitant-tcs-therapy-and-placebo-response-doubling"><span class="header-section-number">24.2</span> Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</h2>
 <p>Figure 1 illustrates how concomitant TCS therapy nearly doubles placebo response rates relative to monotherapy (<span class="math inline">RR = 1.85</span>). At Week 16, projected EASI-75 placebo rates are 14.3% (95% CI: 12.7%–16.0%) for monotherapy versus 26.4% (95% CI: 23.4%–29.3%) for +TCS study arms under mean baseline EASI conditions (EASI = 29).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -662,7 +662,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement" class="level2" data-number="24.3">
-<h2 data-number="24.3" class="anchored" data-anchor-id="figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement"><span class="header-section-number">24.3</span> 3. Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</h2>
+<h2 data-number="24.3" class="anchored" data-anchor-id="figure-2-baseline-disease-severity-tertiles-and-continuous-easi-decrement"><span class="header-section-number">24.3</span> Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</h2>
 <p>Figure 2 demonstrates that enrolled patient disease severity is a major determinant of placebo response: study arms enrolling milder populations (low baseline EASI) achieve higher placebo rates, whereas severe populations exhibit low placebo response.</p>
 <ul>
 <li><strong>Panel A (Raw Data by Tertiles)</strong>: Trials without concomitant therapy grouped into baseline EASI tertiles: Low (EASI <span class="math inline">pprox 19</span>, green), Medium (EASI <span class="math inline">pprox 29</span>, amber), and High (EASI <span class="math inline">pprox 34</span>, purple).</li>
@@ -795,7 +795,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="figure-3-mbma-trial-design-grid-and-benchmark-validation" class="level2" data-number="24.4">
-<h2 data-number="24.4" class="anchored" data-anchor-id="figure-3-mbma-trial-design-grid-and-benchmark-validation"><span class="header-section-number">24.4</span> 4. Figure 3: MBMA Trial Design Grid and Benchmark Validation</h2>
+<h2 data-number="24.4" class="anchored" data-anchor-id="figure-3-mbma-trial-design-grid-and-benchmark-validation"><span class="header-section-number">24.4</span> Figure 3: MBMA Trial Design Grid and Benchmark Validation</h2>
 <p>Figure 3 demonstrates how the MBMA framework enables clinical trial simulation, protocol exploration, and virtual placebo cohort benchmarking:</p>
 <ul>
 <li><strong>Panel A (Trial Design Grid Heatmap)</strong>: Comprehensive simulation matrix of model-estimated placebo response rates across baseline EASI scores (20, 24, 28, 32, 36, 40), assessment timepoints (Week 8, Week 12, Week 16), and design policies (No Concomitant vs.&nbsp;TCS Concomitant). Each tile shows the central estimate in bold with its <span class="math inline">\pm 95\%</span> CI margin underneath.</li>
@@ -933,7 +933,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="summary-of-mbma-visualizations-and-clinical-implications" class="level2" data-number="24.5">
-<h2 data-number="24.5" class="anchored" data-anchor-id="summary-of-mbma-visualizations-and-clinical-implications"><span class="header-section-number">24.5</span> 5. Summary of MBMA Visualizations and Clinical Implications</h2>
+<h2 data-number="24.5" class="anchored" data-anchor-id="summary-of-mbma-visualizations-and-clinical-implications"><span class="header-section-number">24.5</span> Summary of MBMA Visualizations and Clinical Implications</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -1568,7 +1568,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pharmacometric Model Architecture &amp; Longitudinal Rate Equations</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>The MBMA framework specifies a logit non-linear model for the probability $P_{ij}$ of placebo EASI-75 response in trial arm $i$ at week $t_j$:</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
@@ -1588,7 +1588,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 1: Concomitant TCS Therapy and Placebo Response Doubling</span></span>
 <span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>Figure 1 illustrates how concomitant TCS therapy nearly doubles placebo response rates relative to monotherapy ($RR = 1.85$). At Week 16, projected EASI-75 placebo rates are 14.3% (95% CI: 12.7%–16.0%) for monotherapy versus 26.4% (95% CI: 23.4%–29.3%) for +TCS study arms under mean baseline EASI conditions (EASI = 29).</span>
 <span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a></span>
@@ -1690,7 +1690,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</span></span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 2: Baseline Disease Severity Tertiles and Continuous EASI Decrement</span></span>
 <span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a>Figure 2 demonstrates that enrolled patient disease severity is a major determinant of placebo response: study arms enrolling milder populations (low baseline EASI) achieve higher placebo rates, whereas severe populations exhibit low placebo response.</span>
 <span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a></span>
@@ -1820,7 +1820,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-268"><a href="#cb4-268" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-269"><a href="#cb4-269" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-270"><a href="#cb4-270" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Figure 3: MBMA Trial Design Grid and Benchmark Validation</span></span>
+<span id="cb4-271"><a href="#cb4-271" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 3: MBMA Trial Design Grid and Benchmark Validation</span></span>
 <span id="cb4-272"><a href="#cb4-272" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-273"><a href="#cb4-273" aria-hidden="true" tabindex="-1"></a>Figure 3 demonstrates how the MBMA framework enables clinical trial simulation, protocol exploration, and virtual placebo cohort benchmarking:</span>
 <span id="cb4-274"><a href="#cb4-274" aria-hidden="true" tabindex="-1"></a></span>
@@ -1955,7 +1955,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb4-405"><a href="#cb4-405" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-406"><a href="#cb4-406" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb4-407"><a href="#cb4-407" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-408"><a href="#cb4-408" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Summary of MBMA Visualizations and Clinical Implications</span></span>
+<span id="cb4-408"><a href="#cb4-408" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of MBMA Visualizations and Clinical Implications</span></span>
 <span id="cb4-409"><a href="#cb4-409" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-410"><a href="#cb4-410" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Figure <span class="pp">|</span> Source File <span class="pp">|</span> Clinical Question <span class="pp">|</span> Grammar &amp; Function <span class="pp">|</span> Key Findings &amp; Recommendations <span class="pp">|</span></span>
 <span id="cb4-411"><a href="#cb4-411" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|:---|</span></span>
