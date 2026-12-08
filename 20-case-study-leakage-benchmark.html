@@ -437,25 +437,25 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#study-architecture-5-tier-data-governance" id="toc-study-architecture-5-tier-data-governance" class="nav-link active" data-scroll-target="#study-architecture-5-tier-data-governance"><span class="header-section-number">21.1</span> 1. Study Architecture &amp; 5-Tier Data Governance</a>
+  <li><a href="#study-architecture-5-tier-data-governance" id="toc-study-architecture-5-tier-data-governance" class="nav-link active" data-scroll-target="#study-architecture-5-tier-data-governance"><span class="header-section-number">21.1</span> Study Architecture &amp; 5-Tier Data Governance</a>
   <ul class="collapse">
   <li><a href="#grammar-assembly" id="toc-grammar-assembly" class="nav-link" data-scroll-target="#grammar-assembly"><span class="header-section-number">21.1.1</span> Grammar &amp; Assembly</a></li>
   </ul></li>
-  <li><a href="#leakage-decomposition-exact-shapley-attribution" id="toc-leakage-decomposition-exact-shapley-attribution" class="nav-link" data-scroll-target="#leakage-decomposition-exact-shapley-attribution"><span class="header-section-number">21.2</span> 2. Leakage Decomposition &amp; Exact Shapley Attribution</a>
+  <li><a href="#leakage-decomposition-exact-shapley-attribution" id="toc-leakage-decomposition-exact-shapley-attribution" class="nav-link" data-scroll-target="#leakage-decomposition-exact-shapley-attribution"><span class="header-section-number">21.2</span> Leakage Decomposition &amp; Exact Shapley Attribution</a>
   <ul class="collapse">
   <li><a href="#attribution-mechanics" id="toc-attribution-mechanics" class="nav-link" data-scroll-target="#attribution-mechanics"><span class="header-section-number">21.2.1</span> Attribution Mechanics</a></li>
   </ul></li>
-  <li><a href="#multi-tier-ad-benchmark-null-bands" id="toc-multi-tier-ad-benchmark-null-bands" class="nav-link" data-scroll-target="#multi-tier-ad-benchmark-null-bands"><span class="header-section-number">21.3</span> 3. Multi-Tier AD Benchmark &amp; Null Bands</a>
+  <li><a href="#multi-tier-ad-benchmark-null-bands" id="toc-multi-tier-ad-benchmark-null-bands" class="nav-link" data-scroll-target="#multi-tier-ad-benchmark-null-bands"><span class="header-section-number">21.3</span> Multi-Tier AD Benchmark &amp; Null Bands</a>
   <ul class="collapse">
   <li><a href="#key-visual-features" id="toc-key-visual-features" class="nav-link" data-scroll-target="#key-visual-features"><span class="header-section-number">21.3.1</span> Key Visual Features</a></li>
   </ul></li>
-  <li><a href="#attention-confounding-matched-controls" id="toc-attention-confounding-matched-controls" class="nav-link" data-scroll-target="#attention-confounding-matched-controls"><span class="header-section-number">21.4</span> 4. Attention Confounding &amp; Matched Controls</a></li>
-  <li><a href="#historical-time-splits-pan-disease-generalizability" id="toc-historical-time-splits-pan-disease-generalizability" class="nav-link" data-scroll-target="#historical-time-splits-pan-disease-generalizability"><span class="header-section-number">21.5</span> 5. Historical Time-Splits &amp; Pan-Disease Generalizability</a>
+  <li><a href="#attention-confounding-matched-controls" id="toc-attention-confounding-matched-controls" class="nav-link" data-scroll-target="#attention-confounding-matched-controls"><span class="header-section-number">21.4</span> Attention Confounding &amp; Matched Controls</a></li>
+  <li><a href="#historical-time-splits-pan-disease-generalizability" id="toc-historical-time-splits-pan-disease-generalizability" class="nav-link" data-scroll-target="#historical-time-splits-pan-disease-generalizability"><span class="header-section-number">21.5</span> Historical Time-Splits &amp; Pan-Disease Generalizability</a>
   <ul class="collapse">
   <li><a href="#partially-retrospective-time-split-figure-5" id="toc-partially-retrospective-time-split-figure-5" class="nav-link" data-scroll-target="#partially-retrospective-time-split-figure-5"><span class="header-section-number">21.5.1</span> Partially Retrospective Time-Split (Figure 5)</a></li>
   <li><a href="#pan-disease-generalizability-figure-6" id="toc-pan-disease-generalizability-figure-6" class="nav-link" data-scroll-target="#pan-disease-generalizability-figure-6"><span class="header-section-number">21.5.2</span> Pan-Disease Generalizability (Figure 6)</a></li>
   </ul></li>
-  <li><a href="#summary-of-figures-and-reproducibility" id="toc-summary-of-figures-and-reproducibility" class="nav-link" data-scroll-target="#summary-of-figures-and-reproducibility"><span class="header-section-number">21.6</span> 6. Summary of Figures and Reproducibility</a></li>
+  <li><a href="#summary-of-figures-and-reproducibility" id="toc-summary-of-figures-and-reproducibility" class="nav-link" data-scroll-target="#summary-of-figures-and-reproducibility"><span class="header-section-number">21.6</span> Summary of Figures and Reproducibility</a></li>
   <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">21.7</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
   <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">21.7.1</span> Core Functions and Key Options</a></li>
@@ -490,7 +490,7 @@ window.Quarto = {
 <p>Using the 5-tier data governance architecture, 20,097 protein-coding gene universe, and Open Targets clinical precedence labels, we demonstrate how <code>cliomicplot</code> implements attribution plots (<code>type_attribution()</code>, <code>type_shapley()</code>, <code>type_stepwise()</code>), multi-tier benchmark bar charts (<code>type_benchmark_bars()</code>), permutation null distribution reference bands, and the open L-frame publication theme (<code>theme_cli_benchmark()</code>).</p>
 <hr>
 <section id="study-architecture-5-tier-data-governance" class="level2" data-number="21.1">
-<h2 data-number="21.1" class="anchored" data-anchor-id="study-architecture-5-tier-data-governance"><span class="header-section-number">21.1</span> 1. Study Architecture &amp; 5-Tier Data Governance</h2>
+<h2 data-number="21.1" class="anchored" data-anchor-id="study-architecture-5-tier-data-governance"><span class="header-section-number">21.1</span> Study Architecture &amp; 5-Tier Data Governance</h2>
 <p>Machine learning models for drug target prioritization frequently suffer from data leakage and literature confounding:</p>
 <ol type="1">
 <li><strong>5-Tier Governance Architecture</strong>:
@@ -567,7 +567,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="leakage-decomposition-exact-shapley-attribution" class="level2" data-number="21.2">
-<h2 data-number="21.2" class="anchored" data-anchor-id="leakage-decomposition-exact-shapley-attribution"><span class="header-section-number">21.2</span> 2. Leakage Decomposition &amp; Exact Shapley Attribution</h2>
+<h2 data-number="21.2" class="anchored" data-anchor-id="leakage-decomposition-exact-shapley-attribution"><span class="header-section-number">21.2</span> Leakage Decomposition &amp; Exact Shapley Attribution</h2>
 <p>To isolate how much predictive performance arises from true biology versus leakage mechanisms, the benchmark evaluates the full factorial of 7 mechanisms (<span class="math inline">2^7 = 128</span> distinct model configurations):</p>
 <ul>
 <li><strong>L</strong>: Label-containing clinical evidence.</li>
@@ -655,7 +655,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="multi-tier-ad-benchmark-null-bands" class="level2" data-number="21.3">
-<h2 data-number="21.3" class="anchored" data-anchor-id="multi-tier-ad-benchmark-null-bands"><span class="header-section-number">21.3</span> 3. Multi-Tier AD Benchmark &amp; Null Bands</h2>
+<h2 data-number="21.3" class="anchored" data-anchor-id="multi-tier-ad-benchmark-null-bands"><span class="header-section-number">21.3</span> Multi-Tier AD Benchmark &amp; Null Bands</h2>
 <p>Figure 3 presents the primary benchmark of models trained across governance tiers under 5-fold grouped cross-validation:</p>
 <ul>
 <li><strong>M-B</strong>: Biology features only.</li>
@@ -739,7 +739,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="attention-confounding-matched-controls" class="level2" data-number="21.4">
-<h2 data-number="21.4" class="anchored" data-anchor-id="attention-confounding-matched-controls"><span class="header-section-number">21.4</span> 4. Attention Confounding &amp; Matched Controls</h2>
+<h2 data-number="21.4" class="anchored" data-anchor-id="attention-confounding-matched-controls"><span class="header-section-number">21.4</span> Attention Confounding &amp; Matched Controls</h2>
 <p>Figure 4 examines how literature attention inflates apparent model performance:</p>
 <ul>
 <li><strong>Panel 4a</strong>: Target discrimination evaluated against matched negative controls (unmatched controls vs.&nbsp;controls matched on PubMed paper volume vs.&nbsp;controls matched on attention-model scores).</li>
@@ -793,7 +793,7 @@ window.Quarto = {
 <hr>
 </section>
 <section id="historical-time-splits-pan-disease-generalizability" class="level2" data-number="21.5">
-<h2 data-number="21.5" class="anchored" data-anchor-id="historical-time-splits-pan-disease-generalizability"><span class="header-section-number">21.5</span> 5. Historical Time-Splits &amp; Pan-Disease Generalizability</h2>
+<h2 data-number="21.5" class="anchored" data-anchor-id="historical-time-splits-pan-disease-generalizability"><span class="header-section-number">21.5</span> Historical Time-Splits &amp; Pan-Disease Generalizability</h2>
 <section id="partially-retrospective-time-split-figure-5" class="level3" data-number="21.5.1">
 <h3 data-number="21.5.1" class="anchored" data-anchor-id="partially-retrospective-time-split-figure-5"><span class="header-section-number">21.5.1</span> Partially Retrospective Time-Split (Figure 5)</h3>
 <p>To emulate prospective target discovery, models were trained on evidence accumulated up to 2014 and tested on drugs advancing to Phase 3 trials between 2015 and 2024:</p>
@@ -817,7 +817,7 @@ window.Quarto = {
 </section>
 </section>
 <section id="summary-of-figures-and-reproducibility" class="level2" data-number="21.6">
-<h2 data-number="21.6" class="anchored" data-anchor-id="summary-of-figures-and-reproducibility"><span class="header-section-number">21.6</span> 6. Summary of Figures and Reproducibility</h2>
+<h2 data-number="21.6" class="anchored" data-anchor-id="summary-of-figures-and-reproducibility"><span class="header-section-number">21.6</span> Summary of Figures and Reproducibility</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -1451,7 +1451,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Study Architecture &amp; 5-Tier Data Governance</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Study Architecture &amp; 5-Tier Data Governance</span></span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>Machine learning models for drug target prioritization frequently suffer from data leakage and literature confounding:</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
@@ -1520,7 +1520,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. Leakage Decomposition &amp; Exact Shapley Attribution</span></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Leakage Decomposition &amp; Exact Shapley Attribution</span></span>
 <span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>To isolate how much predictive performance arises from true biology versus leakage mechanisms, the benchmark evaluates the full factorial of 7 mechanisms ($2^7 = 128$ distinct model configurations):</span>
 <span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
@@ -1602,7 +1602,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. Multi-Tier AD Benchmark &amp; Null Bands</span></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Tier AD Benchmark &amp; Null Bands</span></span>
 <span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>Figure 3 presents the primary benchmark of models trained across governance tiers under 5-fold grouped cross-validation:</span>
 <span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a></span>
@@ -1680,7 +1680,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Attention Confounding &amp; Matched Controls</span></span>
+<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a><span class="fu">## Attention Confounding &amp; Matched Controls</span></span>
 <span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>Figure 4 examines how literature attention inflates apparent model performance:</span>
 <span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a></span>
@@ -1730,7 +1730,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Historical Time-Splits &amp; Pan-Disease Generalizability</span></span>
+<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## Historical Time-Splits &amp; Pan-Disease Generalizability</span></span>
 <span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a><span class="fu">### Partially Retrospective Time-Split (Figure 5)</span></span>
 <span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a></span>
@@ -1746,7 +1746,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a>---</span>
 <span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Summary of Figures and Reproducibility</span></span>
+<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of Figures and Reproducibility</span></span>
 <span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Benchmark Figure <span class="pp">|</span> Concept &amp; Clinical Question <span class="pp">|</span> <span class="in">`cliomicplot`</span> Implementation <span class="pp">|</span> Key Theme Elements <span class="pp">|</span></span>
 <span id="cb5-315"><a href="#cb5-315" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
