@@ -107,6 +107,20 @@ p_bip_net <- cliplot(
 p_bip_net
 ```
 
+### Style 11: Multi-Level Isometric Hierarchical Networks (`cliplot_hierarchical_network()`)
+
+Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes with signed intra-layer correlation edges and dashed inter-layer projection links:
+
+```{r hierarchical-network-demo, fig.width=11.0, fig.height=12.5}
+demo_hier <- generate_demo_hierarchical_network(seed = 42L, domain = "multiomics")
+p_hier <- cliplot_hierarchical_network(
+  nodes  = demo_hier$nodes,
+  edges  = demo_hier$edges,
+  layers = demo_hier$layers
+)
+p_hier
+```
+
 ---
 
 ## Chapter Reference: Functions, Options, and Outputs
@@ -119,6 +133,8 @@ p_bip_net
 | `cliplot_cross_network_graph()` | Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets. | `nodes`, `edges`, `cross_edges`, `level = c("node", "module")`, `layout = c("triangle", "horizontal", "vertical", "grid", "concentric")`, `preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")`, `show_hulls = TRUE`, `hull_alpha = 0.18`, `node_size_range = c(1.2, 4.2)`, `scifig = FALSE` | Returns a `ggplot` network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links. |
 | `type_polygon_network()` | Polygon-ring modular topology (`PolygonRr`) arranging each module's taxa in a regular ring around a central hub badge. | `adaptive_radius = TRUE`, `macro_radius = 3.8`, `base_ring_radius = 1.15`, `show_module_hulls = TRUE`, `show_module_badges = TRUE`, `inter_edge_curved = TRUE`, `label_top = 2`, `nodes = NULL`, `edges = NULL` | `cliplot_type` object; draws circular module rings with curved inter-module edges and top-degree taxon labels. |
 | `type_bipartite()` | Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). | `domain_a = "Bacteria"`, `domain_b = "Fungi"`, `layout = c("bipolar", "concentric", "parallel")`, `edge_color_pos = "#4DBBD5"`, `edge_color_neg = "#E64B35"`, `cor_cutoff = 0.35`, `p_cutoff = 0.05`, `label_top = 5` | `cliplot_type` object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. |
+| `generate_demo_hierarchical_network()` | Generates a reproducible 3-level hierarchical network fixture (`DNA`, `RNA`, `Proteomics` or `personality`). | `seed = 42L`, `domain = c("multiomics", "personality")` | Named list containing `$nodes`, `$edges`, and `$layers` metadata. |
+| `cliplot_hierarchical_network()` | Stacked isometric perspective multi-level network with signed intra-layer edges, dashed inter-layer projection links, and per-level legends. | `nodes`, `edges`, `inter_edges = NULL`, `layers = NULL`, `pos_color = "#2E7D32"`, `neg_color = "#D32F2F"`, `show_legend = TRUE`, `seed = 42L` | Returns a `ggplot` / `patchwork` multi-level isometric network figure. |
 
 ### Working with the Output
 

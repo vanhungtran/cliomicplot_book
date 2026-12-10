@@ -445,6 +445,7 @@ window.Quarto = {
   <li><a href="#style-8-science-jewel-toned-palette" id="toc-style-8-science-jewel-toned-palette" class="nav-link" data-scroll-target="#style-8-science-jewel-toned-palette"><span class="header-section-number">13.2.3</span> Style 8: Science Jewel-Toned Palette</a></li>
   <li><a href="#style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network" id="toc-style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network" class="nav-link" data-scroll-target="#style-9-modular-polygon-ring-layout-polygonrrclusterg-type_polygon_network"><span class="header-section-number">13.2.4</span> Style 9: Modular Polygon Ring Layout (<code>PolygonRrClusterG</code>, <code>type_polygon_network()</code>)</a></li>
   <li><a href="#style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite" id="toc-style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite" class="nav-link" data-scroll-target="#style-10-transkingdom-multi-omics-bipartite-networks-type_bipartite"><span class="header-section-number">13.2.5</span> Style 10: Transkingdom &amp; Multi-Omics Bipartite Networks (<code>type_bipartite()</code>)</a></li>
+  <li><a href="#style-11-multi-level-isometric-hierarchical-networks-cliplot_hierarchical_network" id="toc-style-11-multi-level-isometric-hierarchical-networks-cliplot_hierarchical_network" class="nav-link" data-scroll-target="#style-11-multi-level-isometric-hierarchical-networks-cliplot_hierarchical_network"><span class="header-section-number">13.2.6</span> Style 11: Multi-Level Isometric Hierarchical Networks (<code>cliplot_hierarchical_network()</code>)</a></li>
   </ul></li>
   <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">13.3</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
@@ -693,6 +694,29 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="style-11-multi-level-isometric-hierarchical-networks-cliplot_hierarchical_network" class="level3" data-number="13.2.6">
+<h3 data-number="13.2.6" class="anchored" data-anchor-id="style-11-multi-level-isometric-hierarchical-networks-cliplot_hierarchical_network"><span class="header-section-number">13.2.6</span> Style 11: Multi-Level Isometric Hierarchical Networks (<code>cliplot_hierarchical_network()</code>)</h3>
+<p>Multi-omics regulatory hierarchies—stacking <strong>DNA</strong> (28 genomic/epigenomic loci), <strong>RNA</strong> (6 transcriptomic co-expression modules), and <strong>Proteomics</strong> (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes with signed intra-layer correlation edges and dashed inter-layer projection links:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>demo_hier <span class="ot">&lt;-</span> <span class="fu">generate_demo_hierarchical_network</span>(<span class="at">seed =</span> <span class="dv">42</span>L, <span class="at">domain =</span> <span class="st">"multiomics"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>p_hier <span class="ot">&lt;-</span> <span class="fu">cliplot_hierarchical_network</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes  =</span> demo_hier<span class="sc">$</span>nodes,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges  =</span> demo_hier<span class="sc">$</span>edges,</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">layers =</span> demo_hier<span class="sc">$</span>layers</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>p_hier</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="12-topological-network-styles_files/figure-html/hierarchical-network-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="12-topological-network-styles_files/figure-html/hierarchical-network-demo-1.png" class="img-fluid figure-img" width="3300"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <hr>
 </section>
 </section>
@@ -739,6 +763,18 @@ window.Quarto = {
 <td style="text-align: left;">Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe).</td>
 <td style="text-align: left;"><code>domain_a = "Bacteria"</code>, <code>domain_b = "Fungi"</code>, <code>layout = c("bipolar", "concentric", "parallel")</code>, <code>edge_color_pos = "#4DBBD5"</code>, <code>edge_color_neg = "#E64B35"</code>, <code>cor_cutoff = 0.35</code>, <code>p_cutoff = 0.05</code>, <code>label_top = 5</code></td>
 <td style="text-align: left;"><code>cliplot_type</code> object; renders two-domain node sets connected by sign-colored positive/negative interaction edges.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>generate_demo_hierarchical_network()</code></td>
+<td style="text-align: left;">Generates a reproducible 3-level hierarchical network fixture (<code>DNA</code>, <code>RNA</code>, <code>Proteomics</code> or <code>personality</code>).</td>
+<td style="text-align: left;"><code>seed = 42L</code>, <code>domain = c("multiomics", "personality")</code></td>
+<td style="text-align: left;">Named list containing <code>$nodes</code>, <code>$edges</code>, and <code>$layers</code> metadata.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>cliplot_hierarchical_network()</code></td>
+<td style="text-align: left;">Stacked isometric perspective multi-level network with signed intra-layer edges, dashed inter-layer projection links, and per-level legends.</td>
+<td style="text-align: left;"><code>nodes</code>, <code>edges</code>, <code>inter_edges = NULL</code>, <code>layers = NULL</code>, <code>pos_color = "#2E7D32"</code>, <code>neg_color = "#D32F2F"</code>, <code>show_legend = TRUE</code>, <code>seed = 42L</code></td>
+<td style="text-align: left;">Returns a <code>ggplot</code> / <code>patchwork</code> multi-level isometric network figure.</td>
 </tr>
 </tbody>
 </table>
@@ -1265,132 +1301,148 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multi-Group Comparative Networks Across 8 Journal Styles</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Visualizing topological differences across multiple conditions requires layout algorithms that distinguish intra-network connections from cross-network alignments. <span class="in">`cliplot_cross_network_graph()`</span> implements 8 distinct journal layout presets.</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## The 8 Topological Layout Styles</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preset <span class="pp">|</span> Layout Architecture <span class="pp">|</span> Target Application <span class="pp">|</span> Visual Characteristics <span class="pp">|</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`force`</span> <span class="pp">|</span> Force-directed Fruchterman-Reingold <span class="pp">|</span> Organic community clustering <span class="pp">|</span> Spring-embedded repulsion, edge-weighted bundling <span class="pp">|</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`hierarchical`</span><span class="pp">|</span> Stratified flow / tree <span class="pp">|</span> Upstream/downstream causal pathways <span class="pp">|</span> Linear vertical/horizontal flow across tiers <span class="pp">|</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`bipartite`</span> <span class="pp">|</span> Dual parallel vertical axes <span class="pp">|</span> Host-microbe or Drug-target pairing <span class="pp">|</span> Two opposing columns with cross-links between them <span class="pp">|</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`radial`</span> <span class="pp">|</span> Central hub-and-spoke <span class="pp">|</span> Keystone taxa / master regulator analysis<span class="pp">|</span> Central keystone circle with peripheral satellites <span class="pp">|</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lancet`</span> <span class="pp">|</span> Lancet minimal editorial <span class="pp">|</span> High-impact clinical journals <span class="pp">|</span> Muted grey palette, ultra-clean monochrome framing <span class="pp">|</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`concentric`</span> <span class="pp">|</span> Concentric circular orbital rings <span class="pp">|</span> Multi-layered molecular hierarchy <span class="pp">|</span> Dashed orbital guide tracks, radial alignment <span class="pp">|</span></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`bipolar`</span> <span class="pp">|</span> Opposing magnetic dipolar fields <span class="pp">|</span> Case vs Control topological rewiring <span class="pp">|</span> Polar coordinate layout with divergent magnetic poles <span class="pp">|</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`science`</span> <span class="pp">|</span> Jewel-toned Science palette <span class="pp">|</span> *Science*, *Science Advances* <span class="pp">|</span> Sapphire Navy, Ruby Crimson, Emerald, Amethyst <span class="pp">|</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Node-Level Cross-Network Graph</span></span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cross-network-styles-demo, fig.width=8.0, fig.height=7.2}</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate reproducible cross-network graph data</span></span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>demo_net <span class="ot">&lt;-</span> <span class="fu">generate_demo_cross_network</span>()</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Style 1: Force-directed Nature style</span></span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>p_force <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"nature"</span>,</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Cross-Network Topological Architecture (Nature Style)"</span></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>p_force</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 6: Concentric Orbital Ring Architecture</span></span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a><span class="in">```{r concentric-demo, fig.width=8.0, fig.height=7.2}</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>p_conc <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"concentric"</span>,</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Concentric Circular Multi-Ring Architecture"</span></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>p_conc</span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 7: Bipolar Magnetic Dipole Layout</span></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bipolar-demo, fig.width=8.0, fig.height=7.2}</span></span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>p_bip <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"bipolar"</span>,</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Bipolar Differential Co-Occurrence Network"</span></span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>p_bip</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 8: Science Jewel-Toned Palette</span></span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{r science-jewel-demo, fig.width=8.0, fig.height=7.2}</span></span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>p_sci <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"science"</span>,</span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Jewel-Toned Comparative Network Architecture (Science Style)"</span></span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>p_sci</span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 9: Modular Polygon Ring Layout (`PolygonRrClusterG`, `type_polygon_network()`)</span></span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>Community co-occurrence networks frequently partition into distinct functional modules. Placing module members along circular rings positioned at the vertices of a macro-polygon (<span class="in">`PolygonClusterG`</span> and <span class="in">`PolygonRrClusterG`</span> in <span class="in">`ggClusterNet 2`</span>, Wen et al. *iMeta* 2025) cleanly separates dense intra-module edges from inter-cluster links.</span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>In <span class="in">`type_polygon_network(adaptive_radius = TRUE)`</span>, module ring radii scale with $\sqrt{N_k / \bar{N}}$, allocating area proportional to module richness:</span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="in">```{r polygon-ring-demo, fig.width=7.5, fig.height=7.5}</span></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>p_poly <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>  <span class="at">type  =</span> <span class="fu">type_polygon_network</span>(<span class="at">adaptive_radius =</span> <span class="cn">TRUE</span>, <span class="at">label_size =</span> <span class="fl">2.4</span>),</span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Modular Polygon Ring Co-Occurrence Topology (PolygonRrClusterG)"</span></span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>p_poly</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 10: Transkingdom &amp; Multi-Omics Bipartite Networks (`type_bipartite()`)</span></span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a>Cross-domain associations—such as interactions between bacterial and fungal communities, or gut microbiota coupled with serum metabolomics—require bipartite layouts with signed correlation edges:</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bipartite-style-demo, fig.width=8.0, fig.height=6.2}</span></span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a>p_bip_net <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a>  <span class="at">type  =</span> <span class="fu">type_bipartite</span>(<span class="at">domain_a =</span> <span class="st">"Gut Microbiota"</span>, <span class="at">domain_b =</span> <span class="st">"Serum Metabolites"</span>, <span class="at">layout =</span> <span class="st">"bipolar"</span>),</span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Transkingdom Cross-Domain Network (Microbiota vs Metabolites)"</span></span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>p_bip_net</span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`generate_demo_cross_network()`</span> <span class="pp">|</span> Generates a reproducible multi-condition microbial co-occurrence network fixture (<span class="in">`KO`</span>, <span class="in">`WT`</span>, <span class="in">`OE`</span>) with module assignments and cross-links. <span class="pp">|</span> None (deterministic demo generator) <span class="pp">|</span> Named list containing <span class="in">`$nodes`</span>, <span class="in">`$edges`</span>, and <span class="in">`$cross_edges`</span> data frames ready for <span class="in">`cliplot_cross_network_graph()`</span>. <span class="pp">|</span></span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_cross_network_graph()`</span> <span class="pp">|</span> Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets. <span class="pp">|</span> <span class="in">`nodes`</span>, <span class="in">`edges`</span>, <span class="in">`cross_edges`</span>, <span class="in">`level = c("node", "module")`</span>, <span class="in">`layout = c("triangle", "horizontal", "vertical", "grid", "concentric")`</span>, <span class="in">`preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")`</span>, <span class="in">`show_hulls = TRUE`</span>, <span class="in">`hull_alpha = 0.18`</span>, <span class="in">`node_size_range = c(1.2, 4.2)`</span>, <span class="in">`scifig = FALSE`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links. <span class="pp">|</span></span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_polygon_network()`</span> <span class="pp">|</span> Polygon-ring modular topology (<span class="in">`PolygonRr`</span>) arranging each module's taxa in a regular ring around a central hub badge. <span class="pp">|</span> <span class="in">`adaptive_radius = TRUE`</span>, <span class="in">`macro_radius = 3.8`</span>, <span class="in">`base_ring_radius = 1.15`</span>, <span class="in">`show_module_hulls = TRUE`</span>, <span class="in">`show_module_badges = TRUE`</span>, <span class="in">`inter_edge_curved = TRUE`</span>, <span class="in">`label_top = 2`</span>, <span class="in">`nodes = NULL`</span>, <span class="in">`edges = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws circular module rings with curved inter-module edges and top-degree taxon labels. <span class="pp">|</span></span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bipartite()`</span> <span class="pp">|</span> Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). <span class="pp">|</span> <span class="in">`domain_a = "Bacteria"`</span>, <span class="in">`domain_b = "Fungi"`</span>, <span class="in">`layout = c("bipolar", "concentric", "parallel")`</span>, <span class="in">`edge_color_pos = "#4DBBD5"`</span>, <span class="in">`edge_color_neg = "#E64B35"`</span>, <span class="in">`cor_cutoff = 0.35`</span>, <span class="in">`p_cutoff = 0.05`</span>, <span class="in">`label_top = 5`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. <span class="pp">|</span></span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Switch <span class="in">`level = "module"`</span> in <span class="in">`cliplot_cross_network_graph()`</span> to collapse hundreds of taxa into clean summary meta-nodes scaled by module membership count.</span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All network functions return standard <span class="in">`ggplot`</span> objects that compose directly with <span class="in">`patchwork`</span> and export via <span class="in">`cli_save()`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multi-Group Comparative Networks Across 8 Journal Styles</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Visualizing topological differences across multiple conditions requires layout algorithms that distinguish intra-network connections from cross-network alignments. <span class="in">`cliplot_cross_network_graph()`</span> implements 8 distinct journal layout presets.</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## The 8 Topological Layout Styles</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Preset <span class="pp">|</span> Layout Architecture <span class="pp">|</span> Target Application <span class="pp">|</span> Visual Characteristics <span class="pp">|</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`force`</span> <span class="pp">|</span> Force-directed Fruchterman-Reingold <span class="pp">|</span> Organic community clustering <span class="pp">|</span> Spring-embedded repulsion, edge-weighted bundling <span class="pp">|</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`hierarchical`</span><span class="pp">|</span> Stratified flow / tree <span class="pp">|</span> Upstream/downstream causal pathways <span class="pp">|</span> Linear vertical/horizontal flow across tiers <span class="pp">|</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`bipartite`</span> <span class="pp">|</span> Dual parallel vertical axes <span class="pp">|</span> Host-microbe or Drug-target pairing <span class="pp">|</span> Two opposing columns with cross-links between them <span class="pp">|</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`radial`</span> <span class="pp">|</span> Central hub-and-spoke <span class="pp">|</span> Keystone taxa / master regulator analysis<span class="pp">|</span> Central keystone circle with peripheral satellites <span class="pp">|</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lancet`</span> <span class="pp">|</span> Lancet minimal editorial <span class="pp">|</span> High-impact clinical journals <span class="pp">|</span> Muted grey palette, ultra-clean monochrome framing <span class="pp">|</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`concentric`</span> <span class="pp">|</span> Concentric circular orbital rings <span class="pp">|</span> Multi-layered molecular hierarchy <span class="pp">|</span> Dashed orbital guide tracks, radial alignment <span class="pp">|</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`bipolar`</span> <span class="pp">|</span> Opposing magnetic dipolar fields <span class="pp">|</span> Case vs Control topological rewiring <span class="pp">|</span> Polar coordinate layout with divergent magnetic poles <span class="pp">|</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`science`</span> <span class="pp">|</span> Jewel-toned Science palette <span class="pp">|</span> *Science*, *Science Advances* <span class="pp">|</span> Sapphire Navy, Ruby Crimson, Emerald, Amethyst <span class="pp">|</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Node-Level Cross-Network Graph</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cross-network-styles-demo, fig.width=8.0, fig.height=7.2}</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate reproducible cross-network graph data</span></span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>demo_net <span class="ot">&lt;-</span> <span class="fu">generate_demo_cross_network</span>()</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Style 1: Force-directed Nature style</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>p_force <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"nature"</span>,</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Cross-Network Topological Architecture (Nature Style)"</span></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>p_force</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 6: Concentric Orbital Ring Architecture</span></span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a><span class="in">```{r concentric-demo, fig.width=8.0, fig.height=7.2}</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>p_conc <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"concentric"</span>,</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Concentric Circular Multi-Ring Architecture"</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a>p_conc</span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 7: Bipolar Magnetic Dipole Layout</span></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bipolar-demo, fig.width=8.0, fig.height=7.2}</span></span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>p_bip <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"bipolar"</span>,</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Bipolar Differential Co-Occurrence Network"</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>p_bip</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 8: Science Jewel-Toned Palette</span></span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{r science-jewel-demo, fig.width=8.0, fig.height=7.2}</span></span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>p_sci <span class="ot">&lt;-</span> <span class="fu">cliplot_cross_network_graph</span>(</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes       =</span> demo_net<span class="sc">$</span>nodes,</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges       =</span> demo_net<span class="sc">$</span>edges,</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">cross_edges =</span> demo_net<span class="sc">$</span>cross_edges,</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>  <span class="at">level       =</span> <span class="st">"node"</span>,</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset      =</span> <span class="st">"science"</span>,</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>  <span class="at">scifig      =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">title       =</span> <span class="st">"Jewel-Toned Comparative Network Architecture (Science Style)"</span></span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>p_sci</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 9: Modular Polygon Ring Layout (`PolygonRrClusterG`, `type_polygon_network()`)</span></span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a>Community co-occurrence networks frequently partition into distinct functional modules. Placing module members along circular rings positioned at the vertices of a macro-polygon (<span class="in">`PolygonClusterG`</span> and <span class="in">`PolygonRrClusterG`</span> in <span class="in">`ggClusterNet 2`</span>, Wen et al. *iMeta* 2025) cleanly separates dense intra-module edges from inter-cluster links.</span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a>In <span class="in">`type_polygon_network(adaptive_radius = TRUE)`</span>, module ring radii scale with $\sqrt{N_k / \bar{N}}$, allocating area proportional to module richness:</span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a><span class="in">```{r polygon-ring-demo, fig.width=7.5, fig.height=7.5}</span></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>p_poly <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a>  <span class="at">type  =</span> <span class="fu">type_polygon_network</span>(<span class="at">adaptive_radius =</span> <span class="cn">TRUE</span>, <span class="at">label_size =</span> <span class="fl">2.4</span>),</span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Modular Polygon Ring Co-Occurrence Topology (PolygonRrClusterG)"</span></span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>p_poly</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 10: Transkingdom &amp; Multi-Omics Bipartite Networks (`type_bipartite()`)</span></span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a>Cross-domain associations—such as interactions between bacterial and fungal communities, or gut microbiota coupled with serum metabolomics—require bipartite layouts with signed correlation edges:</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bipartite-style-demo, fig.width=8.0, fig.height=6.2}</span></span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a>p_bip_net <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a>  <span class="at">type  =</span> <span class="fu">type_bipartite</span>(<span class="at">domain_a =</span> <span class="st">"Gut Microbiota"</span>, <span class="at">domain_b =</span> <span class="st">"Serum Metabolites"</span>, <span class="at">layout =</span> <span class="st">"bipolar"</span>),</span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Transkingdom Cross-Domain Network (Microbiota vs Metabolites)"</span></span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a>p_bip_net</span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a><span class="fu">### Style 11: Multi-Level Isometric Hierarchical Networks (`cliplot_hierarchical_network()`)</span></span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a>Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes with signed intra-layer correlation edges and dashed inter-layer projection links:</span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a><span class="in">```{r hierarchical-network-demo, fig.width=11.0, fig.height=12.5}</span></span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>demo_hier <span class="ot">&lt;-</span> <span class="fu">generate_demo_hierarchical_network</span>(<span class="at">seed =</span> <span class="dv">42</span>L, <span class="at">domain =</span> <span class="st">"multiomics"</span>)</span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>p_hier <span class="ot">&lt;-</span> <span class="fu">cliplot_hierarchical_network</span>(</span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>  <span class="at">nodes  =</span> demo_hier<span class="sc">$</span>nodes,</span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>  <span class="at">edges  =</span> demo_hier<span class="sc">$</span>edges,</span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>  <span class="at">layers =</span> demo_hier<span class="sc">$</span>layers</span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>p_hier</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`generate_demo_cross_network()`</span> <span class="pp">|</span> Generates a reproducible multi-condition microbial co-occurrence network fixture (<span class="in">`KO`</span>, <span class="in">`WT`</span>, <span class="in">`OE`</span>) with module assignments and cross-links. <span class="pp">|</span> None (deterministic demo generator) <span class="pp">|</span> Named list containing <span class="in">`$nodes`</span>, <span class="in">`$edges`</span>, and <span class="in">`$cross_edges`</span> data frames ready for <span class="in">`cliplot_cross_network_graph()`</span>. <span class="pp">|</span></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_cross_network_graph()`</span> <span class="pp">|</span> Multi-condition modular co-occurrence graph supporting node-level and module-level layouts across 10 journal/topological presets. <span class="pp">|</span> <span class="in">`nodes`</span>, <span class="in">`edges`</span>, <span class="in">`cross_edges`</span>, <span class="in">`level = c("node", "module")`</span>, <span class="in">`layout = c("triangle", "horizontal", "vertical", "grid", "concentric")`</span>, <span class="in">`preset = c("default", "nature", "cell", "science", "lancet", "dark", "horizontal_flow", "bipolar", "concentric", "minimal")`</span>, <span class="in">`show_hulls = TRUE`</span>, <span class="in">`hull_alpha = 0.18`</span>, <span class="in">`node_size_range = c(1.2, 4.2)`</span>, <span class="in">`scifig = FALSE`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> network diagram with convex/elliptical module hulls, intra-module edges, and cross-condition links. <span class="pp">|</span></span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_polygon_network()`</span> <span class="pp">|</span> Polygon-ring modular topology (<span class="in">`PolygonRr`</span>) arranging each module's taxa in a regular ring around a central hub badge. <span class="pp">|</span> <span class="in">`adaptive_radius = TRUE`</span>, <span class="in">`macro_radius = 3.8`</span>, <span class="in">`base_ring_radius = 1.15`</span>, <span class="in">`show_module_hulls = TRUE`</span>, <span class="in">`show_module_badges = TRUE`</span>, <span class="in">`inter_edge_curved = TRUE`</span>, <span class="in">`label_top = 2`</span>, <span class="in">`nodes = NULL`</span>, <span class="in">`edges = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws circular module rings with curved inter-module edges and top-degree taxon labels. <span class="pp">|</span></span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bipartite()`</span> <span class="pp">|</span> Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). <span class="pp">|</span> <span class="in">`domain_a = "Bacteria"`</span>, <span class="in">`domain_b = "Fungi"`</span>, <span class="in">`layout = c("bipolar", "concentric", "parallel")`</span>, <span class="in">`edge_color_pos = "#4DBBD5"`</span>, <span class="in">`edge_color_neg = "#E64B35"`</span>, <span class="in">`cor_cutoff = 0.35`</span>, <span class="in">`p_cutoff = 0.05`</span>, <span class="in">`label_top = 5`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. <span class="pp">|</span></span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`generate_demo_hierarchical_network()`</span> <span class="pp">|</span> Generates a reproducible 3-level hierarchical network fixture (<span class="in">`DNA`</span>, <span class="in">`RNA`</span>, <span class="in">`Proteomics`</span> or <span class="in">`personality`</span>). <span class="pp">|</span> <span class="in">`seed = 42L`</span>, <span class="in">`domain = c("multiomics", "personality")`</span> <span class="pp">|</span> Named list containing <span class="in">`$nodes`</span>, <span class="in">`$edges`</span>, and <span class="in">`$layers`</span> metadata. <span class="pp">|</span></span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot_hierarchical_network()`</span> <span class="pp">|</span> Stacked isometric perspective multi-level network with signed intra-layer edges, dashed inter-layer projection links, and per-level legends. <span class="pp">|</span> <span class="in">`nodes`</span>, <span class="in">`edges`</span>, <span class="in">`inter_edges = NULL`</span>, <span class="in">`layers = NULL`</span>, <span class="in">`pos_color = "#2E7D32"`</span>, <span class="in">`neg_color = "#D32F2F"`</span>, <span class="in">`show_legend = TRUE`</span>, <span class="in">`seed = 42L`</span> <span class="pp">|</span> Returns a <span class="in">`ggplot`</span> / <span class="in">`patchwork`</span> multi-level isometric network figure. <span class="pp">|</span></span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Switch <span class="in">`level = "module"`</span> in <span class="in">`cliplot_cross_network_graph()`</span> to collapse hundreds of taxa into clean summary meta-nodes scaled by module membership count.</span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>All network functions return standard <span class="in">`ggplot`</span> objects that compose directly with <span class="in">`patchwork`</span> and export via <span class="in">`cli_save()`</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/12-topological-network-styles.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
