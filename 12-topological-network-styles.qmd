@@ -109,7 +109,7 @@ p_bip_net
 
 ### Style 11: Multi-Level Isometric & 3D Hierarchical Networks (`cliplot_hierarchical_network()`)
 
-Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes (`view = "isometric"`), shaded horizontal bands (`view = "banded"`), an interactive 3D Plotly widget (`cliplot_hierarchical_network_3d()`), or a 360-degree rotating 3D turntable GIF (`cliplot_hierarchical_network_gif()`):
+Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes (`view = "isometric"`), shaded horizontal bands (`view = "banded"`), or a 360-degree rotating 3D turntable GIF (`cliplot_hierarchical_network_gif()`):
 
 ```{r hierarchical-network-demo, fig.width=11.0, fig.height=12.5}
 demo_hier <- generate_demo_hierarchical_network(seed = 42L, domain = "multiomics")
@@ -131,15 +131,6 @@ p_hier_band <- cliplot_hierarchical_network(
   title  = "2D Layered Multi-Omics Network: DNA -> RNA -> Proteomics"
 )
 p_hier_band
-```
-
-```{r hierarchical-network-3d-demo, fig.width=9.5, fig.height=7.5}
-cliplot_hierarchical_network_3d(
-  nodes  = demo_hier$nodes,
-  edges  = demo_hier$edges,
-  layers = demo_hier$layers,
-  title  = "Interactive 3D Multi-Omics Network (DNA -> RNA -> Proteomics)"
-)
 ```
 
 ```{r hierarchical-network-gif-demo}
