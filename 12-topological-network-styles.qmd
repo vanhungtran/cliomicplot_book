@@ -107,19 +107,54 @@ p_bip_net <- cliplot(
 p_bip_net
 ```
 
-### Style 11: Multi-Level Isometric Hierarchical Networks (`cliplot_hierarchical_network()`)
+### Style 11: Multi-Level Isometric & 3D Hierarchical Networks (`cliplot_hierarchical_network()`)
 
-Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes with signed intra-layer correlation edges and dashed inter-layer projection links:
+Multi-omics regulatory hierarchies—stacking **DNA** (28 genomic/epigenomic loci), **RNA** (6 transcriptomic co-expression modules), and **Proteomics** (3 functional protein signaling axes)—can be rendered as vertically compressed isometric planes (`view = "isometric"`), shaded horizontal bands (`view = "banded"`), an interactive 3D Plotly widget (`cliplot_hierarchical_network_3d()`), or a 360-degree rotating 3D turntable GIF (`cliplot_hierarchical_network_gif()`):
 
 ```{r hierarchical-network-demo, fig.width=11.0, fig.height=12.5}
 demo_hier <- generate_demo_hierarchical_network(seed = 42L, domain = "multiomics")
 p_hier <- cliplot_hierarchical_network(
   nodes  = demo_hier$nodes,
   edges  = demo_hier$edges,
-  layers = demo_hier$layers
+  layers = demo_hier$layers,
+  view   = "isometric"
 )
 p_hier
 ```
+
+```{r hierarchical-network-banded-demo, fig.width=12.0, fig.height=10.0}
+p_hier_band <- cliplot_hierarchical_network(
+  nodes  = demo_hier$nodes,
+  edges  = demo_hier$edges,
+  layers = demo_hier$layers,
+  view   = "banded",
+  title  = "2D Layered Multi-Omics Network: DNA -> RNA -> Proteomics"
+)
+p_hier_band
+```
+
+```{r hierarchical-network-3d-demo, fig.width=9.5, fig.height=7.5}
+cliplot_hierarchical_network_3d(
+  nodes  = demo_hier$nodes,
+  edges  = demo_hier$edges,
+  layers = demo_hier$layers,
+  title  = "Interactive 3D Multi-Omics Network (DNA -> RNA -> Proteomics)"
+)
+```
+
+```{r hierarchical-network-gif-demo}
+dir.create("images", showWarnings = FALSE)
+cliplot_hierarchical_network_gif(
+  nodes   = demo_hier$nodes,
+  edges   = demo_hier$edges,
+  layers  = demo_hier$layers,
+  out_gif = "images/multiomics_3d_turntable.gif",
+  n_frames = 36L,
+  dpi     = 100L
+)
+```
+
+![360-degree rotating 3D turntable multi-omics network (DNA, RNA, Proteomics)](images/multiomics_3d_turntable.gif)
 
 ---
 
@@ -134,7 +169,9 @@ p_hier
 | `type_polygon_network()` | Polygon-ring modular topology (`PolygonRr`) arranging each module's taxa in a regular ring around a central hub badge. | `adaptive_radius = TRUE`, `macro_radius = 3.8`, `base_ring_radius = 1.15`, `show_module_hulls = TRUE`, `show_module_badges = TRUE`, `inter_edge_curved = TRUE`, `label_top = 2`, `nodes = NULL`, `edges = NULL` | `cliplot_type` object; draws circular module rings with curved inter-module edges and top-degree taxon labels. |
 | `type_bipartite()` | Trans-kingdom bipartite interaction network (e.g., Bacteria vs Fungi or Host vs Microbe). | `domain_a = "Bacteria"`, `domain_b = "Fungi"`, `layout = c("bipolar", "concentric", "parallel")`, `edge_color_pos = "#4DBBD5"`, `edge_color_neg = "#E64B35"`, `cor_cutoff = 0.35`, `p_cutoff = 0.05`, `label_top = 5` | `cliplot_type` object; renders two-domain node sets connected by sign-colored positive/negative interaction edges. |
 | `generate_demo_hierarchical_network()` | Generates a reproducible 3-level hierarchical network fixture (`DNA`, `RNA`, `Proteomics` or `personality`). | `seed = 42L`, `domain = c("multiomics", "personality")` | Named list containing `$nodes`, `$edges`, and `$layers` metadata. |
-| `cliplot_hierarchical_network()` | Stacked isometric perspective multi-level network with signed intra-layer edges, dashed inter-layer projection links, and per-level legends. | `nodes`, `edges`, `inter_edges = NULL`, `layers = NULL`, `pos_color = "#2E7D32"`, `neg_color = "#D32F2F"`, `show_legend = TRUE`, `seed = 42L` | Returns a `ggplot` / `patchwork` multi-level isometric network figure. |
+| `cliplot_hierarchical_network()` | Stacked isometric or banded 2D multi-level network with signed intra-layer edges, dashed inter-layer projection links, and per-level legends. | `nodes`, `edges`, `inter_edges = NULL`, `layers = NULL`, `view = c("isometric", "banded")`, `pos_color = "#2E7D32"`, `neg_color = "#D32F2F"`, `show_legend = TRUE`, `seed = 42L` | Returns a `ggplot` / `patchwork` multi-level 2D network figure. |
+| `cliplot_hierarchical_network_3d()` | Interactive 3D Plotly visualization of stacked omics layers along the z-axis. | `nodes`, `edges`, `layers = NULL`, `out_html = NULL`, `selfcontained = FALSE`, `seed = 42L` | Returns a `plotly` htmlwidget (and optionally writes HTML). |
+| `cliplot_hierarchical_network_gif()` | Renders a 360-degree rotating 3D turntable GIF with tilted translucent layer planes and painter's depth sort. | `nodes`, `edges`, `layers = NULL`, `out_gif`, `n_frames = 36L`, `tilt_deg = 22`, `fps = 10L`, `dpi = 120L` | Writes the animated `.gif` and invisibly returns `out_gif`. |
 
 ### Working with the Output
 
