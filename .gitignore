@@ -7,3 +7,14 @@
 Thumbs.db
 
 **/*.quarto_ipynb
+
+# Keep book source & build config local only; deploy pre-rendered docs/
+*.qmd
+_quarto.yml
+_common.R
+_freeze/
+custom.scss
+custom.html
+deploy.ps1
+references.bib
+images/

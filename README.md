@@ -4,9 +4,9 @@
 [![Online Handbook](https://img.shields.io/badge/Book-Online_Read-success.svg)](https://vanhungtran.github.io/cliomicplot_book/)
 [![R Package](https://img.shields.io/badge/Package-cliomicplot-purple.svg)](https://github.com/vanhungtran/cliomicplot)
 
-This repository hosts the source code for the online handbook **"Clinical and Omics Data Visualization in R: A Practical Handbook for Publication-Ready Figures with cliomicplot"**, authored by Van Hưng Trần.
+This repository hosts the source code for the online handbook **"Clinical and Omics Data Visualization in R: A Practical Handbook for Publication-Ready Figures with cliomicplot"**, authored by Van Hung Huynh-Tran.
 
-Modeled after Zuguang Gu's *Circular Visualization in R* (`circlize_book`), this book provides a complete, chapter-by-chapter guide to high-impact clinical trial reporting, high-throughput omics profiling, systems biology network coupling, and journal composite figure assembly conforming to Nature, Science, Cell, Lancet, and NEJM standards.
+This book provides a complete, chapter-by-chapter guide to high-impact clinical trial reporting, high-throughput omics profiling, systems biology network coupling, and journal composite figure assembly conforming to Nature, Science, Cell, Lancet, and NEJM standards.
 
 ## Online Reading
 
