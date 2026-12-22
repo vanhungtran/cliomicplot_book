@@ -1126,11 +1126,33 @@
     ]
   },
   {
+    "objectID": "16-assembling-composites.html#example-3-compositional-pie-scatter-comparison-type_pie_scatter",
+    "href": "16-assembling-composites.html#example-3-compositional-pie-scatter-comparison-type_pie_scatter",
+    "title": "17  Assembling Multi-Panel Publication Composites",
+    "section": "17.4 Example 3: Compositional Pie-Scatter Comparison (type_pie_scatter())",
+    "text": "17.4 Example 3: Compositional Pie-Scatter Comparison (type_pie_scatter())\ntype_pie_scatter() pairs scatter regression panels (LM R2, Spearman R, GLM R2, 95% CI ribbon, square-root transformed axes) with two embedded compositional pie charts per cohort (upper-left = Y-axis composition, lower-right = X-axis composition) and a shared multi-column family legend:\n\n\nShow R code\ndf_ps &lt;- generate_demo_pie_scatter()\n\np_ps &lt;- cliplot(\n  fresh ~ ffpe | cohort,\n  data  = df_ps,\n  type  = type_pie_scatter(\n    xlab = \"FFPE Biopsy (% of Proteome)\",\n    ylab = \"Fresh Biopsy (% of Proteome)\"\n  ),\n  title = \"FFPE Biopsy vs Fresh Biopsy Proteomic Composition Across 5 Cohorts\"\n)\np_ps",
+    "crumbs": [
+      "Part V — Publication Composites and Applied Case Studies",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
+    ]
+  },
+  {
+    "objectID": "16-assembling-composites.html#example-4-pca-ordination-with-compositional-pie-callouts-type_pca_pie",
+    "href": "16-assembling-composites.html#example-4-pca-ordination-with-compositional-pie-callouts-type_pca_pie",
+    "title": "17  Assembling Multi-Panel Publication Composites",
+    "section": "17.5 Example 4: PCA Ordination with Compositional Pie Callouts (type_pca_pie())",
+    "text": "17.5 Example 4: PCA Ordination with Compositional Pie Callouts (type_pca_pie())\ntype_pca_pie() overlays L-shaped PCA ordination axes, group fill colors, and study-source shapes (Published, Fresh Biopsy, FFPE Biopsy) with surrounding compositional pie charts linked to sample coordinates via dashed leader lines:\n\n\nShow R code\ndemo_pp &lt;- generate_demo_pca_pie()\n\np_pp &lt;- cliplot(\n  pc2 ~ pc1 | group,\n  data  = demo_pp$samples,\n  type  = type_pca_pie(callouts = demo_pp$callouts),\n  title = \"Proteomic Ordination with Representative Compositional Profiles\"\n)\np_pp",
+    "crumbs": [
+      "Part V — Publication Composites and Applied Case Studies",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
+    ]
+  },
+  {
     "objectID": "16-assembling-composites.html#publication-export-with-cli_save-and-cli_journal_size",
     "href": "16-assembling-composites.html#publication-export-with-cli_save-and-cli_journal_size",
     "title": "17  Assembling Multi-Panel Publication Composites",
-    "section": "17.4 Publication Export with cli_save() and cli_journal_size()",
-    "text": "17.4 Publication Export with cli_save() and cli_journal_size()\n# Export directly to Nature 2-column specifications (183 mm width at 600 DPI)\ncli_save(\n  p_composite,\n  filename   = \"Figure_1_Nature.pdf\",\n  journal    = \"nature\",\n  columns    = \"double\",\n  height_mm  = 180,\n  dpi        = 600\n)",
+    "section": "17.6 Publication Export with cli_save() and cli_journal_size()",
+    "text": "17.6 Publication Export with cli_save() and cli_journal_size()\n# Export directly to Nature 2-column specifications (183 mm width at 600 DPI)\ncli_save(\n  p_composite,\n  filename   = \"Figure_1_Nature.pdf\",\n  journal    = \"nature\",\n  columns    = \"double\",\n  height_mm  = 180,\n  dpi        = 600\n)",
     "crumbs": [
       "Part V — Publication Composites and Applied Case Studies",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
@@ -1140,8 +1162,8 @@
     "objectID": "16-assembling-composites.html#chapter-reference-functions-options-and-outputs",
     "href": "16-assembling-composites.html#chapter-reference-functions-options-and-outputs",
     "title": "17  Assembling Multi-Panel Publication Composites",
-    "section": "17.5 Chapter Reference: Functions, Options, and Outputs",
-    "text": "17.5 Chapter Reference: Functions, Options, and Outputs\n\n17.5.1 Core Functions and Key Options\n\n\n\n\n\n\n\n\n\nFunction\nPurpose\nKey Options & Defaults\nOutput\n\n\n\n\ncli_journal_size()\nSupplies exact publisher trim widths and maximum heights for multi-panel layout planning.\njournal = c(\"nature\", \"natcomms\", \"science\", \"cell\", \"jama\", \"nejm\", \"lancet\", \"plos\", \"ieee\"), column = c(\"single\", \"one_half\", \"double\", \"full\")\nNamed list ($width_mm, $height_mm, $width_in, $height_in, $max_height_mm).\n\n\ncli_save()\nSaves single plots or patchwork composites at exact journal dimensions and DPI, with optional SciFig QA verification.\nplot = ggplot2::last_plot(), file = \"figure.png\", journal, column, width = NULL, height = NULL, dpi = 300, units = \"in\", qa = FALSE, ...\nWrites publication image (.png, .pdf, .svg, .tiff) to disk and returns the output path invisibly.\n\n\npatchwork::plot_layout() / plot_annotation()\nControls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (a, b, c).\nwidths, heights, guides = \"collect\", tag_levels = \"a\" \\| \"A\", title, subtitle, caption\nReturns a patchwork object ready for cli_save().\n\n\nComposite plot types (type_waterfall(), type_swimmer(), type_module_compare(), cliplot_cross_network_graph(), cliplot_env_network())\nIndividual domain panels assembled side-by-side (|) or stacked (/) into manuscript figures.\nEach type’s domain arguments plus theme = \"nature\" / preset = \"nature\"\nHarmonized multi-panel patchwork figure sharing consistent typography and line weights.\n\n\n\n\n\n17.5.2 Working with the Output\n\nAlways set qa = TRUE inside cli_save() for final journal submissions to trigger an automatic cli_scifig_qa() font-floor and physical-dimension audit during export.\nUse theme(plot.tag = element_text(face = \"bold\", size = 10)) via & on the outer patchwork object so panel tags stay uniform across heterogeneous plot types.",
+    "section": "17.7 Chapter Reference: Functions, Options, and Outputs",
+    "text": "17.7 Chapter Reference: Functions, Options, and Outputs\n\n17.7.1 Core Functions and Key Options\n\n\n\n\n\n\n\n\n\nFunction\nPurpose\nKey Options & Defaults\nOutput\n\n\n\n\ncli_journal_size()\nSupplies exact publisher trim widths and maximum heights for multi-panel layout planning.\njournal = c(\"nature\", \"natcomms\", \"science\", \"cell\", \"jama\", \"nejm\", \"lancet\", \"plos\", \"ieee\"), column = c(\"single\", \"one_half\", \"double\", \"full\")\nNamed list ($width_mm, $height_mm, $width_in, $height_in, $max_height_mm).\n\n\ncli_save()\nSaves single plots or patchwork composites at exact journal dimensions and DPI, with optional SciFig QA verification.\nplot = ggplot2::last_plot(), file = \"figure.png\", journal, column, width = NULL, height = NULL, dpi = 300, units = \"in\", qa = FALSE, ...\nWrites publication image (.png, .pdf, .svg, .tiff) to disk and returns the output path invisibly.\n\n\npatchwork::plot_layout() / plot_annotation()\nControls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (a, b, c).\nwidths, heights, guides = \"collect\", tag_levels = \"a\" \\| \"A\", title, subtitle, caption\nReturns a patchwork object ready for cli_save().\n\n\nComposite plot types (type_waterfall(), type_swimmer(), type_module_compare(), cliplot_cross_network_graph(), cliplot_env_network())\nIndividual domain panels assembled side-by-side (|) or stacked (/) into manuscript figures.\nEach type’s domain arguments plus theme = \"nature\" / preset = \"nature\"\nHarmonized multi-panel patchwork figure sharing consistent typography and line weights.\n\n\n\n\n\n17.7.2 Working with the Output\n\nAlways set qa = TRUE inside cli_save() for final journal submissions to trigger an automatic cli_scifig_qa() font-floor and physical-dimension audit during export.\nUse theme(plot.tag = element_text(face = \"bold\", size = 10)) via & on the outer patchwork object so panel tags stay uniform across heterogeneous plot types.",
     "crumbs": [
       "Part V — Publication Composites and Applied Case Studies",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
