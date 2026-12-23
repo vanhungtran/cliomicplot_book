@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://vanhungtran.github.io/cliomicplot_book/index.html</loc>
-    <lastmod>2026-11-26T21:19:51.618Z</lastmod>
+    <lastmod>2026-12-23T10:27:34.835Z</lastmod>
   </url>
   <url>
     <loc>https://vanhungtran.github.io/cliomicplot_book/01-grammar-and-api.html</loc>
@@ -107,6 +107,10 @@
   <url>
     <loc>https://vanhungtran.github.io/cliomicplot_book/25-case-study-microbiome-alpha-diversity.html</loc>
     <lastmod>2026-12-01T11:37:16.041Z</lastmod>
+  </url>
+  <url>
+    <loc>https://vanhungtran.github.io/cliomicplot_book/26-case-study-ignn-spatial-heterogeneity.html</loc>
+    <lastmod>2026-12-23T10:22:47.707Z</lastmod>
   </url>
   <url>
     <loc>https://vanhungtran.github.io/cliomicplot_book/references.html</loc>

@@ -17,8 +17,9 @@ Read the book online at: **[https://vanhungtran.github.io/cliomicplot_book/](htt
 - **Part I — Graphic Grammar and Design System**
   - Chapter 1: Graphic Grammar and Core API (`cliplot()`, `clipar()`, typed constructors)
   - Chapter 2: Journal Themes and Publication Quality Gates (SciFig AI validator)
+  - Chapter 2b: Distributions and Statistical Visualizations (14 plot types)
 - **Part II — Clinical Trials and Survival Analysis**
-  - Chapter 3: Survival Analysis (Kaplan-Meier with risk tables, Competing Risks cumulative incidence)
+  - Chapter 3: Survival Analysis (Kaplan-Meier with risk tables, Competing Risks Aalen-Johansen CIF, Multi-State Cox)
   - Chapter 4: Treatment Effects and Subgroup Forest Plots
   - Chapter 5: Oncology Trajectories (RECIST 1.1 Waterfall and Swimmer plots)
   - Chapter 6: Longitudinal Biomarkers and Clinical Meaningfulness (MCID)
@@ -37,6 +38,14 @@ Read the book online at: **[https://vanhungtran.github.io/cliomicplot_book/](htt
   - Chapter 16: Assembling Multi-Panel Publication Composites with `patchwork`
   - Chapter 17: Case Study: Biomarker Stratification and Dysbiosis in Atopic Dermatitis
   - Chapter 18: Case Study: Immuno-Oncology Biomarkers and Trial Endpoints
+  - Chapter 19: Case Study: *Nature Communications* Nasal Polyps Multi-Omics
+  - Chapter 20: Case Study: Leakage Benchmark Audit
+  - Chapter 21: Case Study: Cross-Disease Deconvolution Identifiability
+  - Chapter 22: Case Study: Bayesian Network Meta-Analysis
+  - Chapter 23: Case Study: Model-Based Meta-Analysis Placebo Kinetics
+  - Chapter 24: Case Study: *Nature Metabolism* Nanoplastics Reproducibility Audit
+  - Chapter 25: Case Study: Microbiome Alpha Diversity Meta-Analysis
+  - Chapter 26: Case Study: iGNN Spatial Heterogeneity
 
 ## Building Locally
 

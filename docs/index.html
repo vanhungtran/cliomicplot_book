@@ -417,6 +417,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Microbiome Alpha Diversity Meta-Analysis: Publication Figure Suite</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-case-study-ignn-spatial-heterogeneity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Intratumor Graph Neural Network and Spatial Heterogeneity</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -445,7 +451,7 @@ window.Quarto = {
   <li><a href="#reproducibility-setup" id="toc-reproducibility-setup" class="nav-link" data-scroll-target="#reproducibility-setup">Reproducibility Setup</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -524,10 +530,10 @@ window.Quarto = {
 <p>The handbook is organized into five thematic parts:</p>
 <ul>
 <li><strong>Part I — Graphic Grammar and Design System (Chapters 1–2):</strong> The unified <code>cliplot()</code> formula syntax, theme resolvers, and journal styling presets conforming to AI4SciFig publication gates.</li>
-<li><strong>Part II — Clinical Trials and Survival Analysis (Chapters 3–6):</strong> Time-to-event curves with risk tables, subgroup treatment effects, oncology response tracking (RECIST waterfall and swimmer plots), and minimally clinically important difference (MCID) modeling.</li>
+<li><strong>Part II — Clinical Trials and Survival Analysis (Chapters 3–6):</strong> Time-to-event curves with aligned risk tables, competing-risks Aalen-Johansen cumulative incidence with Gray’s test, multi-state Cox models, subgroup treatment effects, oncology response tracking (RECIST waterfall and swimmer plots), and minimally clinically important difference (MCID) modeling.</li>
 <li><strong>Part III — High-Dimensional Omics Visualizations (Chapters 7–10):</strong> Volcano plots with biomarker callout boxes, pathway enrichment running scores, microbiome GWAS Manhattan architectures, and taxonomic dyad sharing.</li>
 <li><strong>Part IV — Systems Biology and Coupled Multi-Network Architectures (Chapters 11–15):</strong> Cross-network module overlap (<span class="math inline">RF</span>, Jaccard), multi-group network layouts across 10 journal styles, modular polygon rings (<code>PolygonRrClusterG</code>), transkingdom bipartite networks, triangular environmental Mantel links, Zi-Pi keystone hub classification, ecological edge-sign dynamics, module preservation, and permutation testing.</li>
-<li><strong>Part V — Publication Composites and Applied Case Studies (Chapters 16–24):</strong> Figure assembly with <code>patchwork</code> and full-scale reproducible workflows for atopic dermatitis, immuno-oncology, nasal polyps (<em>Nature Communications</em>), deconvolution identifiability, network meta-analysis, and nanoplastics multi-omics audit (<em>Nature Metabolism</em>).</li>
+<li><strong>Part V — Publication Composites and Applied Case Studies (Chapters 16–26):</strong> Figure assembly with <code>patchwork</code> and full-scale reproducible workflows for atopic dermatitis, immuno-oncology, nasal polyps (<em>Nature Communications</em>), leakage benchmarks, deconvolution identifiability, network meta-analysis, nanoplastics multi-omics audit (<em>Nature Metabolism</em>), microbiome alpha diversity, and iGNN spatial heterogeneity.</li>
 </ul>
 </section>
 <section id="installation" class="level2">
@@ -543,7 +549,7 @@ window.Quarto = {
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"cliomicplot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] '0.1.7'</code></pre>
+<pre><code>[1] '0.1.9'</code></pre>
 </div>
 </div>
 </section>
@@ -1120,10 +1126,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>The handbook is organized into five thematic parts:</span>
 <span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part I — Graphic Grammar and Design System (Chapters 1–2):** The unified <span class="in">`cliplot()`</span> formula syntax, theme resolvers, and journal styling presets conforming to AI4SciFig publication gates.</span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part II — Clinical Trials and Survival Analysis (Chapters 3–6):** Time-to-event curves with risk tables, subgroup treatment effects, oncology response tracking (RECIST waterfall and swimmer plots), and minimally clinically important difference (MCID) modeling.</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part II — Clinical Trials and Survival Analysis (Chapters 3–6):** Time-to-event curves with aligned risk tables, competing-risks Aalen-Johansen cumulative incidence with Gray's test, multi-state Cox models, subgroup treatment effects, oncology response tracking (RECIST waterfall and swimmer plots), and minimally clinically important difference (MCID) modeling.</span>
 <span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part III — High-Dimensional Omics Visualizations (Chapters 7–10):** Volcano plots with biomarker callout boxes, pathway enrichment running scores, microbiome GWAS Manhattan architectures, and taxonomic dyad sharing.</span>
 <span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part IV — Systems Biology and Coupled Multi-Network Architectures (Chapters 11–15):** Cross-network module overlap ($RF$, Jaccard), multi-group network layouts across 10 journal styles, modular polygon rings (<span class="in">`PolygonRrClusterG`</span>), transkingdom bipartite networks, triangular environmental Mantel links, Zi-Pi keystone hub classification, ecological edge-sign dynamics, module preservation, and permutation testing.</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part V — Publication Composites and Applied Case Studies (Chapters 16–24):** Figure assembly with <span class="in">`patchwork`</span> and full-scale reproducible workflows for atopic dermatitis, immuno-oncology, nasal polyps (*Nature Communications*), deconvolution identifiability, network meta-analysis, and nanoplastics multi-omics audit (*Nature Metabolism*).</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Part V — Publication Composites and Applied Case Studies (Chapters 16–26):** Figure assembly with <span class="in">`patchwork`</span> and full-scale reproducible workflows for atopic dermatitis, immuno-oncology, nasal polyps (*Nature Communications*), leakage benchmarks, deconvolution identifiability, network meta-analysis, nanoplastics multi-omics audit (*Nature Metabolism*), microbiome alpha diversity, and iGNN spatial heterogeneity.</span>
 <span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Installation</span></span>
 <span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a></span>
@@ -1156,5 +1162,5 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/vanhungtran/cliomicplot_book/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/vanhungtran/cliomicplot_book/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer><script src="site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>
