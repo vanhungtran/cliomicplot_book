@@ -1181,11 +1181,44 @@
     ]
   },
   {
+    "objectID": "16-assembling-composites.html#example-8-circular-clade-collapsed-fan-tree-type_clade_tree",
+    "href": "16-assembling-composites.html#example-8-circular-clade-collapsed-fan-tree-type_clade_tree",
+    "title": "17  Assembling Multi-Panel Publication Composites",
+    "section": "17.9 Example 8: Circular Clade-Collapsed Fan Tree (type_clade_tree())",
+    "text": "17.9 Example 8: Circular Clade-Collapsed Fan Tree (type_clade_tree())\ntype_clade_tree() draws a circular phylogenetic/taxonomic fan tree with colored clade wedges, dashed radial guide lines, and outer metadata count badges:\n\n\nShow R code\ndf_ct &lt;- generate_demo_clade_tree()\n\np_ct &lt;- cliplot(\n  richness ~ taxon | badge,\n  data  = df_ct,\n  type  = \"clade_tree\",\n  title = \"Circular Clade-Collapsed Taxonomic Fan Tree\"\n)\np_ct",
+    "crumbs": [
+      "Part V — Publication Composites and Applied Case Studies",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
+    ]
+  },
+  {
+    "objectID": "16-assembling-composites.html#example-9-circular-hierarchical-edge-bundling-type_edge_bundling",
+    "href": "16-assembling-composites.html#example-9-circular-hierarchical-edge-bundling-type_edge_bundling",
+    "title": "17  Assembling Multi-Panel Publication Composites",
+    "section": "17.10 Example 9: Circular Hierarchical Edge-Bundling (type_edge_bundling())",
+    "text": "17.10 Example 9: Circular Hierarchical Edge-Bundling (type_edge_bundling())\ntype_edge_bundling() connects nodes across biological compartments using cubic Bezier bundled edges:\n\n\nShow R code\ndemo_eb &lt;- generate_demo_edge_bundling()\n\np_eb &lt;- cliplot(\n  to ~ from | compartment,\n  data  = demo_eb$edges,\n  type  = type_edge_bundling(nodes = demo_eb$nodes),\n  title = \"Hierarchical Edge-Bundling: Skin-to-Serum Cytokine & Barrier Network\"\n)\np_eb",
+    "crumbs": [
+      "Part V — Publication Composites and Applied Case Studies",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
+    ]
+  },
+  {
+    "objectID": "16-assembling-composites.html#example-10-multi-stage-clinical-sankey-flow-type_sankey",
+    "href": "16-assembling-composites.html#example-10-multi-stage-clinical-sankey-flow-type_sankey",
+    "title": "17  Assembling Multi-Panel Publication Composites",
+    "section": "17.11 Example 10: Multi-Stage Clinical Sankey Flow (type_sankey())",
+    "text": "17.11 Example 10: Multi-Stage Clinical Sankey Flow (type_sankey())\ntype_sankey() tracks proportional patient counts across clinical stages using smooth cubic Bezier ribbons:\n\n\nShow R code\ndf_sk &lt;- generate_demo_sankey()\n\np_sk &lt;- cliplot(\n  val ~ from | to,\n  data  = df_sk,\n  type  = \"sankey\",\n  title = \"Clinical Trial Patient Flow: Baseline Severity to Week-16 Response (n = 400)\"\n)\np_sk",
+    "crumbs": [
+      "Part V — Publication Composites and Applied Case Studies",
+      "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
+    ]
+  },
+  {
     "objectID": "16-assembling-composites.html#publication-export-with-cli_save-and-cli_journal_size",
     "href": "16-assembling-composites.html#publication-export-with-cli_save-and-cli_journal_size",
     "title": "17  Assembling Multi-Panel Publication Composites",
-    "section": "17.9 Publication Export with cli_save() and cli_journal_size()",
-    "text": "17.9 Publication Export with cli_save() and cli_journal_size()\n# Export directly to Nature 2-column specifications (183 mm width at 600 DPI)\ncli_save(\n  p_composite,\n  filename   = \"Figure_1_Nature.pdf\",\n  journal    = \"nature\",\n  columns    = \"double\",\n  height_mm  = 180,\n  dpi        = 600\n)",
+    "section": "17.12 Publication Export with cli_save() and cli_journal_size()",
+    "text": "17.12 Publication Export with cli_save() and cli_journal_size()\n# Export directly to Nature 2-column specifications (183 mm width at 600 DPI)\ncli_save(\n  p_composite,\n  filename   = \"Figure_1_Nature.pdf\",\n  journal    = \"nature\",\n  columns    = \"double\",\n  height_mm  = 180,\n  dpi        = 600\n)",
     "crumbs": [
       "Part V — Publication Composites and Applied Case Studies",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
@@ -1195,8 +1228,8 @@
     "objectID": "16-assembling-composites.html#chapter-reference-functions-options-and-outputs",
     "href": "16-assembling-composites.html#chapter-reference-functions-options-and-outputs",
     "title": "17  Assembling Multi-Panel Publication Composites",
-    "section": "17.10 Chapter Reference: Functions, Options, and Outputs",
-    "text": "17.10 Chapter Reference: Functions, Options, and Outputs\n\n17.10.1 Core Functions and Key Options\n\n\n\n\n\n\n\n\n\nFunction\nPurpose\nKey Options & Defaults\nOutput\n\n\n\n\ncli_journal_size()\nSupplies exact publisher trim widths and maximum heights for multi-panel layout planning.\njournal = c(\"nature\", \"natcomms\", \"science\", \"cell\", \"jama\", \"nejm\", \"lancet\", \"plos\", \"ieee\"), column = c(\"single\", \"one_half\", \"double\", \"full\")\nNamed list ($width_mm, $height_mm, $width_in, $height_in, $max_height_mm).\n\n\ncli_save()\nSaves single plots or patchwork composites at exact journal dimensions and DPI, with optional SciFig QA verification.\nplot = ggplot2::last_plot(), file = \"figure.png\", journal, column, width = NULL, height = NULL, dpi = 300, units = \"in\", qa = FALSE, ...\nWrites publication image (.png, .pdf, .svg, .tiff) to disk and returns the output path invisibly.\n\n\npatchwork::plot_layout() / plot_annotation()\nControls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (a, b, c).\nwidths, heights, guides = \"collect\", tag_levels = \"a\" \\| \"A\", title, subtitle, caption\nReturns a patchwork object ready for cli_save().\n\n\nComposite plot types (type_waterfall(), type_swimmer(), type_module_compare(), cliplot_cross_network_graph(), cliplot_env_network())\nIndividual domain panels assembled side-by-side (|) or stacked (/) into manuscript figures.\nEach type’s domain arguments plus theme = \"nature\" / preset = \"nature\"\nHarmonized multi-panel patchwork figure sharing consistent typography and line weights.\n\n\n\n\n\n17.10.2 Working with the Output\n\nAlways set qa = TRUE inside cli_save() for final journal submissions to trigger an automatic cli_scifig_qa() font-floor and physical-dimension audit during export.\nUse theme(plot.tag = element_text(face = \"bold\", size = 10)) via & on the outer patchwork object so panel tags stay uniform across heterogeneous plot types.",
+    "section": "17.13 Chapter Reference: Functions, Options, and Outputs",
+    "text": "17.13 Chapter Reference: Functions, Options, and Outputs\n\n17.13.1 Core Functions and Key Options\n\n\n\n\n\n\n\n\n\nFunction\nPurpose\nKey Options & Defaults\nOutput\n\n\n\n\ncli_journal_size()\nSupplies exact publisher trim widths and maximum heights for multi-panel layout planning.\njournal = c(\"nature\", \"natcomms\", \"science\", \"cell\", \"jama\", \"nejm\", \"lancet\", \"plos\", \"ieee\"), column = c(\"single\", \"one_half\", \"double\", \"full\")\nNamed list ($width_mm, $height_mm, $width_in, $height_in, $max_height_mm).\n\n\ncli_save()\nSaves single plots or patchwork composites at exact journal dimensions and DPI, with optional SciFig QA verification.\nplot = ggplot2::last_plot(), file = \"figure.png\", journal, column, width = NULL, height = NULL, dpi = 300, units = \"in\", qa = FALSE, ...\nWrites publication image (.png, .pdf, .svg, .tiff) to disk and returns the output path invisibly.\n\n\npatchwork::plot_layout() / plot_annotation()\nControls relative panel widths/heights, collects shared legends, and assigns lowercase/uppercase panel tags (a, b, c).\nwidths, heights, guides = \"collect\", tag_levels = \"a\" \\| \"A\", title, subtitle, caption\nReturns a patchwork object ready for cli_save().\n\n\nComposite plot types (type_waterfall(), type_swimmer(), type_module_compare(), cliplot_cross_network_graph(), cliplot_env_network())\nIndividual domain panels assembled side-by-side (|) or stacked (/) into manuscript figures.\nEach type’s domain arguments plus theme = \"nature\" / preset = \"nature\"\nHarmonized multi-panel patchwork figure sharing consistent typography and line weights.\n\n\n\n\n\n17.13.2 Working with the Output\n\nAlways set qa = TRUE inside cli_save() for final journal submissions to trigger an automatic cli_scifig_qa() font-floor and physical-dimension audit during export.\nUse theme(plot.tag = element_text(face = \"bold\", size = 10)) via & on the outer patchwork object so panel tags stay uniform across heterogeneous plot types.",
     "crumbs": [
       "Part V — Publication Composites and Applied Case Studies",
       "<span class='chapter-number'>17</span>  <span class='chapter-title'>Assembling Multi-Panel Publication Composites</span>"
