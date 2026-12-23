@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>27&nbsp; Intratumor Graph Neural Network and Spatial Heterogeneity – Clinical and Omics Data Visualization in R</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./25-case-study-microbiome-alpha-diversity.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-eb89a3e8467b0347e4822c73f939f1c7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-578431499295ea3befd07f5af3ac06eb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Clinical and Omics Data Visualization in R</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/vanhungtran/cliomicplot_book"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/vanhungtran/cliomicplot_book" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./16-assembling-composites.html">Part V — Publication Composites and Applied Case Studies</a></li><li class="breadcrumb-item"><a href="./26-case-study-ignn-spatial-heterogeneity.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Intratumor Graph Neural Network and Spatial Heterogeneity</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part I — Graphic Grammar and Design System</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-grammar-and-api.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Graphic Grammar and Core API</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-journal-themes-and-scifig.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Journal Themes and Publication Quality Gates</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02b-distributions-and-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Distributions and Statistical Visualizations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part II — Clinical Trials and Survival Analysis</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-survival-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Survival Analysis and Time-to-Event Graphics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-treatment-effects.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Treatment Effects and Subgroup Forest Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-oncology-trajectories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Oncology Trajectories: Waterfall and Swimmer Plots</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-biomarkers-and-mcid.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Longitudinal Biomarkers and Clinical Meaningfulness (MCID)</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part III — High-Dimensional Omics Visualizations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-differential-expression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Differential Expression: Volcano Plots and DEG Contrasts</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-pathway-enrichment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Pathway Enrichment and Multi-Omics Abundance Profiles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-genomics-and-mgwas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Statistical Genetics and Multi-Omics Functional Mapping</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-microbiome-and-dyad-sharing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Microbiome Abundance and Dyad Sharing Visualizations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part IV — Systems Biology and Coupled Multi-Network Architectures</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-cross-condition-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Cross-Condition Network Module Comparison and Trait Association</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-topological-network-styles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Multi-Group Comparative Networks Across 8 Journal Styles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-coupled-environmental-networks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Central Networks Coupled with Multi-Domain Environmental Heatmaps</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-preservation-and-robustness.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Module Preservation and Targeted Attack Robustness</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-empirical-linkage-and-permutations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Empirical Linkage Engines and Permutation Testing</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Part V — Publication Composites and Applied Case Studies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-assembling-composites.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Assembling Multi-Panel Publication Composites</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-case-study-atopic-dermatitis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Case Study: Biomarker Stratification and Dysbiosis in Atopic Dermatitis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-case-study-cancer-immunotherapy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Case Study: Immuno-Oncology Biomarkers and Trial Endpoints</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-case-study-nature-communications.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Replicating Multi-Modal Omics: Nature Communications Case Study</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-case-study-leakage-benchmark.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Leakage-Controlled Machine Learning &amp; Multi-Omics Target Prioritization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-case-study-cross-disease-deconvolution.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Cross-Disease Deconvolution &amp; Mathematical Identifiability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./22-case-study-bayesian-network-meta-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Bayesian Network Meta-Analysis of Targeted Systemic Therapies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./23-case-study-model-based-meta-analysis-placebo-kinetics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Model-Based Meta-Analysis (MBMA) and Placebo Kinetics in Clinical Trials</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./24-case-study-nature-metabolism-microplastics-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Multi-Omics Reproduction and Scientific Audit of Nanoplastics-Induced Metabolic Remodeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./25-case-study-microbiome-alpha-diversity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Microbiome Alpha Diversity Meta-Analysis: Publication Figure Suite</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./26-case-study-ignn-spatial-heterogeneity.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Intratumor Graph Neural Network and Spatial Heterogeneity</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#reproduced-benchmark-metrics" id="toc-reproduced-benchmark-metrics" class="nav-link active" data-scroll-target="#reproduced-benchmark-metrics"><span class="header-section-number">27.1</span> Reproduced Benchmark Metrics</a></li>
+  <li><a href="#figure-2a-training-and-validation-model-comparison" id="toc-figure-2a-training-and-validation-model-comparison" class="nav-link" data-scroll-target="#figure-2a-training-and-validation-model-comparison"><span class="header-section-number">27.2</span> Figure 2a: Training and Validation Model Comparison</a>
+  <ul class="collapse">
+  <li><a href="#reproducible-r-code-restyle_ignn_figures.r" id="toc-reproducible-r-code-restyle_ignn_figures.r" class="nav-link" data-scroll-target="#reproducible-r-code-restyle_ignn_figures.r"><span class="header-section-number">27.2.1</span> Reproducible R Code (<code>restyle_ignn_figures.R</code>)</a></li>
+  </ul></li>
+  <li><a href="#figure-2b-tumor-size-subgroup-comparison" id="toc-figure-2b-tumor-size-subgroup-comparison" class="nav-link" data-scroll-target="#figure-2b-tumor-size-subgroup-comparison"><span class="header-section-number">27.3</span> Figure 2b: Tumor-Size Subgroup Comparison</a></li>
+  <li><a href="#figure-3ac-kaplanmeier-risk-stratification" id="toc-figure-3ac-kaplanmeier-risk-stratification" class="nav-link" data-scroll-target="#figure-3ac-kaplanmeier-risk-stratification"><span class="header-section-number">27.4</span> Figure 3a–c: Kaplan–Meier Risk Stratification</a></li>
+  <li><a href="#figure-4-spatial-heterogeneity-anosim-and-layer-2-heatmaps" id="toc-figure-4-spatial-heterogeneity-anosim-and-layer-2-heatmaps" class="nav-link" data-scroll-target="#figure-4-spatial-heterogeneity-anosim-and-layer-2-heatmaps"><span class="header-section-number">27.5</span> Figure 4: Spatial Heterogeneity ANOSIM and Layer-2 Heatmaps</a>
+  <ul class="collapse">
+  <li><a href="#reproducible-r-code-restyle_ignn_figures.r-1" id="toc-reproducible-r-code-restyle_ignn_figures.r-1" class="nav-link" data-scroll-target="#reproducible-r-code-restyle_ignn_figures.r-1"><span class="header-section-number">27.5.1</span> Reproducible R Code (<code>restyle_ignn_figures.R</code>)</a></li>
+  </ul></li>
+  <li><a href="#figure-s7-20-subgroup-stratification-c-index-and-hazard-ratio" id="toc-figure-s7-20-subgroup-stratification-c-index-and-hazard-ratio" class="nav-link" data-scroll-target="#figure-s7-20-subgroup-stratification-c-index-and-hazard-ratio"><span class="header-section-number">27.6</span> Figure S7: 20-Subgroup Stratification (C-index and Hazard Ratio)</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./16-assembling-composites.html">Part V — Publication Composites and Applied Case Studies</a></li><li class="breadcrumb-item"><a href="./26-case-study-ignn-spatial-heterogeneity.html"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Intratumor Graph Neural Network and Spatial Heterogeneity</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-case-study-ignn" class="quarto-section-identifier"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Intratumor Graph Neural Network and Spatial Heterogeneity</span></span></h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Single-biomarker assays on homogenized tissue miss how extracellular matrix (ECM) features vary across regions of the same tumor. <span class="citation" data-cites="qiu2022intratumor">Qiu et al. (<a href="references.html#ref-qiu2022intratumor" role="doc-biblioref">2022</a>)</span> modeled eight tumor-associated collagen signatures (<code>TACS1-8</code>) from multiphoton microscopy across multiple regions of interest (ROIs) per patient using an Intratumor Graph Neural Network (<code>IGNN</code>) and an ensemble extension (<code>IGNN-E</code>) combining <code>IGNN</code> with clinical covariates in 995 breast cancer patients (Training FMU cohort <span class="math inline">n = 731</span>, Validation HMU cohort <span class="math inline">n = 264</span>).</p>
+<p>This case study documents the reproduction and Nature double-column (<code>183 mm</code>, <code>600 dpi</code>) restyling of seven figures from <code>ignn_natcomm_2022</code> using <code>ggplot2</code>, <code>patchwork</code>, <code>survival</code>, <code>timeROC</code>, <code>risksetROC</code>, <code>pec</code>, <code>vegan</code>, <code>corrplot</code>, and <code>ragg</code> (script: <code>restyle_ignn_figures.R</code>).</p>
+<hr>
+<section id="reproduced-benchmark-metrics" class="level2" data-number="27.1">
+<h2 data-number="27.1" class="anchored" data-anchor-id="reproduced-benchmark-metrics"><span class="header-section-number">27.1</span> Reproduced Benchmark Metrics</h2>
+<p>All four prognostic models (<code>TACS1-8</code>, <code>Nomogram</code>, <code>IGNN</code>, and <code>IGNN-E</code>) were evaluated for 5-year disease-free survival (DFS) discrimination (<code>C-index</code>, <code>iAUC</code>, <code>timeROC</code> AUC) and risk-group stratification (<code>HR</code> from Cox proportional hazards models) in <code>reproduced_fig2_3_4_metrics.tsv</code>, <code>reproduced_tables_S5_S7.tsv</code>, and Python PyTorch external runs (<code>metrics_summary.tsv</code>).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cohort / Subgroup</th>
+<th>Model</th>
+<th>HR (95% CI)</th>
+<th>Boot C-index (95% CI)</th>
+<th>Boot iAUC (95% CI)</th>
+<th>Cont. ROC AUC (Table S7)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Training (<span class="math inline">n = 731</span>)</td>
+<td><code>TACS1-8</code></td>
+<td>7.15 (5.35–9.57)</td>
+<td>0.772 (0.745–0.798)</td>
+<td>0.825 (0.802–0.847)</td>
+<td>0.834 (0.804–0.865)</td>
+</tr>
+<tr class="even">
+<td>Training (<span class="math inline">n = 731</span>)</td>
+<td><code>Nomogram</code></td>
+<td>8.43 (6.49–10.94)</td>
+<td>0.811 (0.786–0.835)</td>
+<td>0.870 (0.851–0.890)</td>
+<td>0.877 (0.850–0.904)</td>
+</tr>
+<tr class="odd">
+<td>Training (<span class="math inline">n = 731</span>)</td>
+<td><code>IGNN</code></td>
+<td>9.59 (7.25–12.67)</td>
+<td>0.801 (0.773–0.827)</td>
+<td>0.860 (0.839–0.880)</td>
+<td>0.869 (0.840–0.898)</td>
+</tr>
+<tr class="even">
+<td>Training (<span class="math inline">n = 731</span>)</td>
+<td><code>IGNN-E</code></td>
+<td>14.04 (10.40–18.96)</td>
+<td>0.851 (0.831–0.872)</td>
+<td>0.909 (0.892–0.927)</td>
+<td>0.913 (0.889–0.937)</td>
+</tr>
+<tr class="odd">
+<td>Validation (<span class="math inline">n = 264</span>)</td>
+<td><code>TACS1-8</code></td>
+<td>4.45 (2.91–6.80)</td>
+<td>0.740 (0.689–0.789)</td>
+<td>0.777 (0.731–0.821)</td>
+<td>0.803 (0.743–0.864)</td>
+</tr>
+<tr class="even">
+<td>Validation (<span class="math inline">n = 264</span>)</td>
+<td><code>Nomogram</code></td>
+<td>6.21 (4.19–9.20)</td>
+<td>0.792 (0.747–0.836)</td>
+<td>0.828 (0.786–0.869)</td>
+<td>0.850 (0.801–0.899)</td>
+</tr>
+<tr class="odd">
+<td>Validation (<span class="math inline">n = 264</span>)</td>
+<td><code>IGNN</code></td>
+<td>6.21 (4.10–9.42)</td>
+<td>0.761 (0.716–0.803)</td>
+<td>0.799 (0.756–0.841)</td>
+<td>0.826 (0.772–0.880)</td>
+</tr>
+<tr class="even">
+<td>Validation (<span class="math inline">n = 264</span>)</td>
+<td><code>IGNN-E</code></td>
+<td>8.40 (5.52–12.76)</td>
+<td>0.814 (0.773–0.851)</td>
+<td>0.850 (0.814–0.888)</td>
+<td>0.877 (0.834–0.921)</td>
+</tr>
+<tr class="odd">
+<td>Tumor <span class="math inline">&gt; 5\text{ cm}</span> (<span class="math inline">n = 62</span>)</td>
+<td><code>IGNN-E</code></td>
+<td>11.23 (4.23–29.86)</td>
+<td>0.809 (0.726–0.887)</td>
+<td>0.907 (0.855–0.960)</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Tumor <span class="math inline">2\text{--}5\text{ cm}</span> (<span class="math inline">n = 488</span>)</td>
+<td><code>IGNN-E</code></td>
+<td>12.74 (8.89–18.26)</td>
+<td>0.837 (0.811–0.860)</td>
+<td>0.900 (0.875–0.919)</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Tumor <span class="math inline">\le 2\text{ cm}</span> (<span class="math inline">n = 445</span>)</td>
+<td><code>IGNN-E</code></td>
+<td>10.36 (7.21–14.89)</td>
+<td>0.830 (0.792–0.866)</td>
+<td>0.860 (0.826–0.893)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>In pre-validation (Table S5, <span class="math inline">n = 731</span>, binary cutoff <span class="math inline">0.5</span>), <code>IGNN-E</code> reached AUC <code>0.8191</code> (<code>0.7905–0.8477</code>) compared with <code>0.7906</code> for <code>IGNN</code>, <code>0.7753</code> for <code>Nomogram</code>, and <code>0.7644</code> for <code>TACS1-8</code>. In the Python PyTorch external validation (<code>metrics_summary.tsv</code>), reproduced <code>IGNN-E</code> achieved Test AUC <code>0.877</code> (HR <code>8.40</code>, C-index <code>0.795</code>), and from-scratch retrained <code>IGNN-E</code> achieved Test AUC <code>0.868</code> (HR <code>6.61</code>, C-index <code>0.788</code>).</p>
+<hr>
+</section>
+<section id="figure-2a-training-and-validation-model-comparison" class="level2" data-number="27.2">
+<h2 data-number="27.2" class="anchored" data-anchor-id="figure-2a-training-and-validation-model-comparison"><span class="header-section-number">27.2</span> Figure 2a: Training and Validation Model Comparison</h2>
+<p>Figure 2a arranges four evaluation columns across the Training (FMU, <span class="math inline">n = 731</span>, panels <strong>a–d</strong>) and Validation (HMU, <span class="math inline">n = 264</span>, panels <strong>e–h</strong>) cohorts with a shared horizontal model legend and vertical cohort strip headers.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_2a_training_validation.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure 2a: Prognostic performance of TACS1-8, Nomogram, IGNN, and IGNN-E in the Training (n = 731, a–d) and Validation (n = 264, e–h) cohorts. Columns show Cox hazard ratios with 95% CIs, 1,000-bootstrap C-index distributions, 1,000-bootstrap iAUC distributions, and 5-year DFS ROC curves."><img src="images/ignn_natcomm_2022/Figure_2a_training_validation.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 2a: Prognostic performance of TACS1-8, Nomogram, IGNN, and IGNN-E in the Training (n = 731, a–d) and Validation (n = 264, e–h) cohorts. Columns show Cox hazard ratios with 95% CIs, 1,000-bootstrap C-index distributions, 1,000-bootstrap iAUC distributions, and 5-year DFS ROC curves."></a></p>
+<figcaption>Figure 2a: Prognostic performance of TACS1-8, Nomogram, IGNN, and IGNN-E in the Training (n = 731, a–d) and Validation (n = 264, e–h) cohorts. Columns show Cox hazard ratios with 95% CIs, 1,000-bootstrap C-index distributions, 1,000-bootstrap iAUC distributions, and 5-year DFS ROC curves.</figcaption>
+</figure>
+</div>
+<section id="reproducible-r-code-restyle_ignn_figures.r" class="level3" data-number="27.2.1">
+<h3 data-number="27.2.1" class="anchored" data-anchor-id="reproducible-r-code-restyle_ignn_figures.r"><span class="header-section-number">27.2.1</span> Reproducible R Code (<code>restyle_ignn_figures.R</code>)</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Nature double-column theme and Figure 2a assembly</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ragg)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>MODEL_LEVELS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"TACS1-8"</span>, <span class="st">"Nomogram"</span>, <span class="st">"IGNN"</span>, <span class="st">"IGNN-E"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>MODEL_COLS <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"TACS1-8"</span>  <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Nomogram"</span> <span class="ot">=</span> <span class="st">"#E18727"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IGNN"</span>     <span class="ot">=</span> <span class="st">"#0072B5"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IGNN-E"</span>   <span class="ot">=</span> <span class="st">"#BC3C29"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>theme_nature_pub <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">base_size =</span> <span class="fl">6.5</span>) {</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> base_size, <span class="at">base_family =</span> <span class="st">"sans"</span>) <span class="sc">+</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.background   =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="cn">NA</span>),</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.background  =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="cn">NA</span>),</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid        =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.line         =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.35</span>),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.ticks        =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.30</span>),</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.ticks.length =</span> <span class="fu">unit</span>(<span class="fl">1.0</span>, <span class="st">"mm"</span>),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.title        =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">6.5</span>, <span class="at">colour =</span> <span class="st">"black"</span>),</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.text         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">5.5</span>, <span class="at">colour =</span> <span class="st">"black"</span>),</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.title        =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">7.0</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.subtitle     =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">6.0</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.tag          =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.0</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.margin       =</span> <span class="fu">margin</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="at">unit =</span> <span class="st">"mm"</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>save_nature_png <span class="ot">&lt;-</span> <span class="cf">function</span>(plot_obj, filename, <span class="at">width_mm =</span> <span class="dv">183</span>, <span class="at">height_mm =</span> <span class="dv">94</span>, <span class="at">dpi =</span> <span class="dv">600</span>) {</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  ragg<span class="sc">::</span><span class="fu">agg_png</span>(filename, <span class="at">width =</span> width_mm, <span class="at">height =</span> height_mm, <span class="at">units =</span> <span class="st">"mm"</span>, <span class="at">res =</span> dpi, <span class="at">background =</span> <span class="st">"white"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(plot_obj)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dev.off</span>()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="co"># Composite assembly from restyle_ignn_figures.R (lines 351-368)</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>p2a_panels <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_row_header</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>label),</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_hr_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>hr, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"a"</span>),</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>cindex, <span class="st">"Cindex"</span>, <span class="st">"C-index"</span>, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"b"</span>),</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>iauc, <span class="st">"iAUC"</span>, <span class="st">"iAUC"</span>, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"c"</span>),</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_roc_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>roc, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"d"</span>),</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_row_header</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>label),</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_hr_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>hr, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"e"</span>),</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>cindex, <span class="st">"Cindex"</span>, <span class="st">"C-index"</span>, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"f"</span>),</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>iauc, <span class="st">"iAUC"</span>, <span class="st">"iAUC"</span>, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"g"</span>),</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_roc_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>roc, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"h"</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>fig2a <span class="ot">&lt;-</span> <span class="fu">wrap_elements</span>(leg_grob) <span class="sc">/</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wrap_plots</span>(p2a_panels, <span class="at">ncol =</span> <span class="dv">5</span>, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">widths =</span> <span class="fu">c</span>(<span class="fl">0.24</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="dv">1</span>))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="fu">save_nature_png</span>(fig2a, <span class="st">"Figure_2a_training_validation.png"</span>, <span class="at">width_mm =</span> <span class="dv">183</span>, <span class="at">height_mm =</span> <span class="dv">94</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<hr>
+</section>
+</section>
+<section id="figure-2b-tumor-size-subgroup-comparison" class="level2" data-number="27.3">
+<h2 data-number="27.3" class="anchored" data-anchor-id="figure-2b-tumor-size-subgroup-comparison"><span class="header-section-number">27.3</span> Figure 2b: Tumor-Size Subgroup Comparison</h2>
+<p>Figure 2b repeats the four-metric layout across three tumor-size strata pooled from both cohorts: <span class="math inline">&gt; 5\text{ cm}</span> (<span class="math inline">n = 62</span>, panels <strong>a–d</strong>), <span class="math inline">2\text{--}5\text{ cm}</span> (<span class="math inline">n = 488</span>, panels <strong>e–h</strong>), and <span class="math inline">\le 2\text{ cm}</span> (<span class="math inline">n = 445</span>, panels <strong>i–l</strong>). <code>IGNN-E</code> maintained the highest HR and bootstrap C-index/iAUC across all three size strata.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_2b_tumor_size_subgroups.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure 2b: Prognostic comparison across tumor-size subgroups: > 5 cm (n = 62, a–d), 2–5 cm (n = 488, e–h), and <= 2 cm (n = 445, i–l). Columns match Figure 2a (HR, bootstrap C-index, bootstrap iAUC, and 5-year DFS ROC)."><img src="images/ignn_natcomm_2022/Figure_2b_tumor_size_subgroups.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 2b: Prognostic comparison across tumor-size subgroups: > 5 cm (n = 62, a–d), 2–5 cm (n = 488, e–h), and <= 2 cm (n = 445, i–l). Columns match Figure 2a (HR, bootstrap C-index, bootstrap iAUC, and 5-year DFS ROC)."></a></p>
+<figcaption>Figure 2b: Prognostic comparison across tumor-size subgroups: &gt; 5 cm (n = 62, a–d), 2–5 cm (n = 488, e–h), and &lt;= 2 cm (n = 445, i–l). Columns match Figure 2a (HR, bootstrap C-index, bootstrap iAUC, and 5-year DFS ROC).</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="figure-3ac-kaplanmeier-risk-stratification" class="level2" data-number="27.4">
+<h2 data-number="27.4" class="anchored" data-anchor-id="figure-3ac-kaplanmeier-risk-stratification"><span class="header-section-number">27.4</span> Figure 3a–c: Kaplan–Meier Risk Stratification</h2>
+<p>Figure 3 compares <code>TACS1-8</code> (left column: panels <strong>a, c, e</strong>) against <code>IGNN</code> (right column: panels <strong>b, d, f</strong>) across three clinically relevant patient subsets: clinical guideline Low/Moderate risk (panels <strong>a–b</strong>), clinical guideline High risk (panels <strong>c–d</strong>), and small tumors <span class="math inline">\le 2\text{ cm}</span> (<span class="math inline">n = 445</span>, panels <strong>e–f</strong>). Each panel pairs step-ribbon 95% confidence bands with an aligned number-at-risk table.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_3_ac_KM_panels.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure 3: Kaplan–Meier disease-free survival curves with 95% step-ribbons and number-at-risk tables comparing TACS1-8 (a, c, e) and IGNN (b, d, f) within Guideline Low/Mod Risk, Guideline High Risk, and Tumor <= 2 cm (n = 445) subgroups."><img src="images/ignn_natcomm_2022/Figure_3_ac_KM_panels.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 3: Kaplan–Meier disease-free survival curves with 95% step-ribbons and number-at-risk tables comparing TACS1-8 (a, c, e) and IGNN (b, d, f) within Guideline Low/Mod Risk, Guideline High Risk, and Tumor <= 2 cm (n = 445) subgroups."></a></p>
+<figcaption>Figure 3: Kaplan–Meier disease-free survival curves with 95% step-ribbons and number-at-risk tables comparing TACS1-8 (a, c, e) and IGNN (b, d, f) within Guideline Low/Mod Risk, Guideline High Risk, and Tumor &lt;= 2 cm (n = 445) subgroups.</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="figure-4-spatial-heterogeneity-anosim-and-layer-2-heatmaps" class="level2" data-number="27.5">
+<h2 data-number="27.5" class="anchored" data-anchor-id="figure-4-spatial-heterogeneity-anosim-and-layer-2-heatmaps"><span class="header-section-number">27.5</span> Figure 4: Spatial Heterogeneity ANOSIM and Layer-2 Heatmaps</h2>
+<p>To test whether <code>IGNN</code> layer-2 embeddings capture distinct intratumoral spatial states, ROIs were grouped into three clusters (<code>Cluster 1</code>, <code>Cluster 2</code>, <code>Cluster 3</code>) and evaluated with Analysis of Similarities (<code>vegan::anosim</code>, Euclidean distance, 999 permutations).</p>
+<ul>
+<li><strong>Figure 4 ANOSIM</strong>: Within-cluster dissimilarity ranks are lower than between-cluster ranks across Training (<span class="math inline">n = 731</span>, <span class="math inline">R = 0.809, p = 0.001</span>), Validation (<span class="math inline">n = 264</span>, <span class="math inline">R = 0.912, p = 0.001</span>), and Tumor <span class="math inline">\le 2\text{ cm}</span> (<span class="math inline">n = 445</span>, <span class="math inline">R = 0.851, p = 0.001</span>).</li>
+<li><strong>Figure 4 Heatmap</strong>: Panel <strong>a</strong> displays the 8 layer-2 node states (<code>N1–N8</code>) across Training ROIs ordered by cluster; panel <strong>b</strong> shows the pairwise ROI<span class="math inline">\times</span>ROI Pearson correlation matrix ordered by angular order of eigenvectors (<code>corrplot::corrMatOrder(..., order = "AOE")</code>).</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_4_abc_ANOSIM.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure 4 (ANOSIM): Analysis of Similarities across IGNN layer-2 clusters in Training (n = 731, R = 0.809, p = 0.001), Validation (n = 264, R = 0.912, p = 0.001), and Tumor <= 2 cm (n = 445, R = 0.851, p = 0.001)."><img src="images/ignn_natcomm_2022/Figure_4_abc_ANOSIM.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 4 (ANOSIM): Analysis of Similarities across IGNN layer-2 clusters in Training (n = 731, R = 0.809, p = 0.001), Validation (n = 264, R = 0.912, p = 0.001), and Tumor <= 2 cm (n = 445, R = 0.851, p = 0.001)."></a></p>
+<figcaption>Figure 4 (ANOSIM): Analysis of Similarities across IGNN layer-2 clusters in Training (n = 731, R = 0.809, p = 0.001), Validation (n = 264, R = 0.912, p = 0.001), and Tumor &lt;= 2 cm (n = 445, R = 0.851, p = 0.001).</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_4_abc_Heatmap.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure 4 (Heatmaps): (a) Clustered IGNN layer-2 node activations (N1–N8) across Training ROIs ordered by Clusters 1–3. (b) Pairwise ROI-by-ROI Pearson correlation matrix ordered by AOE."><img src="images/ignn_natcomm_2022/Figure_4_abc_Heatmap.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 4 (Heatmaps): (a) Clustered IGNN layer-2 node activations (N1–N8) across Training ROIs ordered by Clusters 1–3. (b) Pairwise ROI-by-ROI Pearson correlation matrix ordered by AOE."></a></p>
+<figcaption>Figure 4 (Heatmaps): (a) Clustered IGNN layer-2 node activations (N1–N8) across Training ROIs ordered by Clusters 1–3. (b) Pairwise ROI-by-ROI Pearson correlation matrix ordered by AOE.</figcaption>
+</figure>
+</div>
+<section id="reproducible-r-code-restyle_ignn_figures.r-1" class="level3" data-number="27.5.1">
+<h3 data-number="27.5.1" class="anchored" data-anchor-id="reproducible-r-code-restyle_ignn_figures.r-1"><span class="header-section-number">27.5.1</span> Reproducible R Code (<code>restyle_ignn_figures.R</code>)</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: ANOSIM dissimilarity rank panels and AOE correlation heatmap</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># ANOSIM panel helper from restyle_ignn_figures.R (lines 564-615)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>run_anosim_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(sheet_name, title_txt, <span class="at">show_ylab =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> openxlsx<span class="sc">::</span><span class="fu">read.xlsx</span>(f4_xlsx, <span class="at">sheet =</span> sheet_name)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  cl <span class="ot">&lt;-</span> d[d<span class="sc">$</span>clustertype <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">anosim</span>(cl[, <span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>], cl<span class="sc">$</span>clustertype, <span class="at">distance =</span> <span class="st">"euclidean"</span>, <span class="at">parallel =</span> <span class="dv">32</span>L)</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  grp_lbl <span class="ot">&lt;-</span> <span class="fu">as.character</span>(res<span class="sc">$</span>class.vec)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  grp_lbl[grp_lbl <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)] <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Cluster "</span>, grp_lbl[grp_lbl <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)])</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  df_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">Group =</span> <span class="fu">factor</span>(grp_lbl, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Between"</span>, <span class="st">"Cluster 1"</span>, <span class="st">"Cluster 2"</span>, <span class="st">"Cluster 3"</span>)),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">Rank  =</span> <span class="fu">as.numeric</span>(res<span class="sc">$</span>dis.rank)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  stats_df <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">levels</span>(df_plot<span class="sc">$</span>Group), <span class="cf">function</span>(g) {</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> df_plot<span class="sc">$</span>Rank[df_plot<span class="sc">$</span>Group <span class="sc">==</span> g]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    qs <span class="ot">&lt;-</span> <span class="fu">quantile</span>(v, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>), <span class="at">names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    iqr <span class="ot">&lt;-</span> qs[<span class="dv">3</span>] <span class="sc">-</span> qs[<span class="dv">1</span>]</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">Group =</span> g,</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">ymin =</span> <span class="fu">max</span>(<span class="fu">min</span>(v), qs[<span class="dv">1</span>] <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr),</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      <span class="at">lower =</span> qs[<span class="dv">1</span>], <span class="at">middle =</span> qs[<span class="dv">2</span>], <span class="at">upper =</span> qs[<span class="dv">3</span>],</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      <span class="at">ymax =</span> <span class="fu">min</span>(<span class="fu">max</span>(v), qs[<span class="dv">3</span>] <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  stats_df<span class="sc">$</span>Group <span class="ot">&lt;-</span> <span class="fu">factor</span>(stats_df<span class="sc">$</span>Group, <span class="at">levels =</span> <span class="fu">levels</span>(df_plot<span class="sc">$</span>Group))</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(stats_df, <span class="fu">aes</span>(<span class="at">x =</span> Group, <span class="at">ymin =</span> ymin, <span class="at">lower =</span> lower, <span class="at">middle =</span> middle, <span class="at">upper =</span> upper, <span class="at">ymax =</span> ymax, <span class="at">fill =</span> Group)) <span class="sc">+</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="fl">0.55</span>, <span class="at">linewidth =</span> <span class="fl">0.35</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>) <span class="sc">+</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> CLUSTER_COLS) <span class="sc">+</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title_txt, <span class="at">subtitle =</span> <span class="fu">sprintf</span>(<span class="st">"R = %.3f, p = %.3f"</span>, res<span class="sc">$</span>statistic, res<span class="sc">$</span>signif),</span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Group"</span>, <span class="at">y =</span> <span class="cf">if</span> (show_ylab) <span class="st">"Dissimilarity Rank"</span> <span class="cf">else</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_nature_pub</span>() <span class="sc">+</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<hr>
+</section>
+</section>
+<section id="figure-s7-20-subgroup-stratification-c-index-and-hazard-ratio" class="level2" data-number="27.6">
+<h2 data-number="27.6" class="anchored" data-anchor-id="figure-s7-20-subgroup-stratification-c-index-and-hazard-ratio"><span class="header-section-number">27.6</span> Figure S7: 20-Subgroup Stratification (C-index and Hazard Ratio)</h2>
+<p>Figure S7 evaluates all four models across 20 clinicopathological subgroups (<code>Age &lt;= 50 yr</code>, <code>Age &gt; 50 yr</code>, <code>Luminal A</code>, <code>Luminal B</code>, <code>HER2-enriched</code>, <code>Triple-Negative</code>, <code>Tumor &lt;= 2 cm</code>, <code>Tumor 2-5 cm</code>, <code>Tumor &gt; 5 cm</code>, <code>Node status 0</code>, <code>Node status 1-3</code>, <code>Node status &gt;= 4</code>, <code>Clinical Stage I–III</code>, <code>Histological G1–G3</code>, <code>Guideline Low/Mod</code>, and <code>Guideline High</code>) in a 4$$5 grid (<code>183 x 175 mm</code>).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_S7_a_Cindex_panel_panels.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure S7a: Bootstrap C-index distributions (200 resamples) for TACS1-8, Nomogram, IGNN, and IGNN-E across 20 clinicopathological breast cancer subgroups."><img src="images/ignn_natcomm_2022/Figure_S7_a_Cindex_panel_panels.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure S7a: Bootstrap C-index distributions (200 resamples) for TACS1-8, Nomogram, IGNN, and IGNN-E across 20 clinicopathological breast cancer subgroups."></a></p>
+<figcaption>Figure S7a: Bootstrap C-index distributions (200 resamples) for TACS1-8, Nomogram, IGNN, and IGNN-E across 20 clinicopathological breast cancer subgroups.</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="images/ignn_natcomm_2022/Figure_S7_b_HR_panel_panels.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure S7b: Cox proportional hazards ratios (with 95% confidence intervals and point estimates) for TACS1-8, Nomogram, IGNN, and IGNN-E across the same 20 clinicopathological subgroups."><img src="images/ignn_natcomm_2022/Figure_S7_b_HR_panel_panels.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure S7b: Cox proportional hazards ratios (with 95% confidence intervals and point estimates) for TACS1-8, Nomogram, IGNN, and IGNN-E across the same 20 clinicopathological subgroups."></a></p>
+<figcaption>Figure S7b: Cox proportional hazards ratios (with 95% confidence intervals and point estimates) for TACS1-8, Nomogram, IGNN, and IGNN-E across the same 20 clinicopathological subgroups.</figcaption>
+</figure>
+</div>
+
+
+<!-- -->
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-qiu2022intratumor" class="csl-entry" role="listitem">
+Qiu, Lida, Deyong Kang, Chuan Wang, et al. 2022. <span>“Intratumor Graph Neural Network Recovers Hidden Prognostic Value of Multi-Biomarker Spatial Heterogeneity.”</span> <em>Nature Communications</em> 13 (1): 4250. <a href="https://doi.org/10.1038/s41467-022-31771-w">https://doi.org/10.1038/s41467-022-31771-w</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script>
+// Custom interactive enhancements for cliomicplot_book
+// Enhanced Lightbox click-to-zoom on scientific figures
+
+document.addEventListener('DOMContentLoaded', function () {
+  // Toggle 2x zoom when clicking inside the GLightbox image modal
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.matches('.gslide-image img')) {
+      e.stopPropagation();
+      var img = e.target;
+      if (img.classList.contains('is-zoomed')) {
+        img.classList.remove('is-zoomed');
+        img.style.transform = 'scale(1)';
+        img.style.cursor = 'zoom-in';
+      } else {
+        img.classList.add('is-zoomed');
+        var rect = img.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width) * 100;
+        var y = ((e.clientY - rect.top) / rect.height) * 100;
+        img.style.transformOrigin = x + '% ' + y + '%';
+        img.style.transform = 'scale(2.2)';
+        img.style.cursor = 'zoom-out';
+        img.style.transition = 'transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1)';
+      }
+    }
+  });
+
+  // Reset zoom on slide change or close
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.gslide-image img.is-zoomed').forEach(function (img) {
+        img.classList.remove('is-zoomed');
+        img.style.transform = 'scale(1)';
+      });
+    }
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
+        for (let i=0; i<detailsSrc.length; i++) {
+          const details = detailsSrc[i].parentElement;
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/vanhungtran\.github\.io\/cliomicplot_book\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./25-case-study-microbiome-alpha-diversity.html" class="pagination-link" aria-label="Microbiome Alpha Diversity Meta-Analysis: Publication Figure Suite">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Microbiome Alpha Diversity Meta-Analysis: Publication Figure Suite</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Intratumor Graph Neural Network and Spatial Heterogeneity {#sec-case-study-ignn}</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>Single-biomarker assays on homogenized tissue miss how extracellular matrix (ECM) features vary across regions of the same tumor. @qiu2022intratumor modeled eight tumor-associated collagen signatures (<span class="in">`TACS1-8`</span>) from multiphoton microscopy across multiple regions of interest (ROIs) per patient using an Intratumor Graph Neural Network (<span class="in">`IGNN`</span>) and an ensemble extension (<span class="in">`IGNN-E`</span>) combining <span class="in">`IGNN`</span> with clinical covariates in 995 breast cancer patients (Training FMU cohort $n = 731$, Validation HMU cohort $n = 264$).</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>This case study documents the reproduction and Nature double-column (<span class="in">`183 mm`</span>, <span class="in">`600 dpi`</span>) restyling of seven figures from <span class="in">`ignn_natcomm_2022`</span> using <span class="in">`ggplot2`</span>, <span class="in">`patchwork`</span>, <span class="in">`survival`</span>, <span class="in">`timeROC`</span>, <span class="in">`risksetROC`</span>, <span class="in">`pec`</span>, <span class="in">`vegan`</span>, <span class="in">`corrplot`</span>, and <span class="in">`ragg`</span> (script: <span class="in">`restyle_ignn_figures.R`</span>).</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reproduced Benchmark Metrics</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>All four prognostic models (<span class="in">`TACS1-8`</span>, <span class="in">`Nomogram`</span>, <span class="in">`IGNN`</span>, and <span class="in">`IGNN-E`</span>) were evaluated for 5-year disease-free survival (DFS) discrimination (<span class="in">`C-index`</span>, <span class="in">`iAUC`</span>, <span class="in">`timeROC`</span> AUC) and risk-group stratification (<span class="in">`HR`</span> from Cox proportional hazards models) in <span class="in">`reproduced_fig2_3_4_metrics.tsv`</span>, <span class="in">`reproduced_tables_S5_S7.tsv`</span>, and Python PyTorch external runs (<span class="in">`metrics_summary.tsv`</span>).</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Cohort / Subgroup <span class="pp">|</span> Model <span class="pp">|</span> HR (95% CI) <span class="pp">|</span> Boot C-index (95% CI) <span class="pp">|</span> Boot iAUC (95% CI) <span class="pp">|</span> Cont. ROC AUC (Table S7) <span class="pp">|</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|---|</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Training ($n = 731$) <span class="pp">|</span> <span class="in">`TACS1-8`</span> <span class="pp">|</span> 7.15 (5.35–9.57) <span class="pp">|</span> 0.772 (0.745–0.798) <span class="pp">|</span> 0.825 (0.802–0.847) <span class="pp">|</span> 0.834 (0.804–0.865) <span class="pp">|</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Training ($n = 731$) <span class="pp">|</span> <span class="in">`Nomogram`</span> <span class="pp">|</span> 8.43 (6.49–10.94) <span class="pp">|</span> 0.811 (0.786–0.835) <span class="pp">|</span> 0.870 (0.851–0.890) <span class="pp">|</span> 0.877 (0.850–0.904) <span class="pp">|</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Training ($n = 731$) <span class="pp">|</span> <span class="in">`IGNN`</span> <span class="pp">|</span> 9.59 (7.25–12.67) <span class="pp">|</span> 0.801 (0.773–0.827) <span class="pp">|</span> 0.860 (0.839–0.880) <span class="pp">|</span> 0.869 (0.840–0.898) <span class="pp">|</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Training ($n = 731$) <span class="pp">|</span> <span class="in">`IGNN-E`</span> <span class="pp">|</span> 14.04 (10.40–18.96) <span class="pp">|</span> 0.851 (0.831–0.872) <span class="pp">|</span> 0.909 (0.892–0.927) <span class="pp">|</span> 0.913 (0.889–0.937) <span class="pp">|</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Validation ($n = 264$) <span class="pp">|</span> <span class="in">`TACS1-8`</span> <span class="pp">|</span> 4.45 (2.91–6.80) <span class="pp">|</span> 0.740 (0.689–0.789) <span class="pp">|</span> 0.777 (0.731–0.821) <span class="pp">|</span> 0.803 (0.743–0.864) <span class="pp">|</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Validation ($n = 264$) <span class="pp">|</span> <span class="in">`Nomogram`</span> <span class="pp">|</span> 6.21 (4.19–9.20) <span class="pp">|</span> 0.792 (0.747–0.836) <span class="pp">|</span> 0.828 (0.786–0.869) <span class="pp">|</span> 0.850 (0.801–0.899) <span class="pp">|</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Validation ($n = 264$) <span class="pp">|</span> <span class="in">`IGNN`</span> <span class="pp">|</span> 6.21 (4.10–9.42) <span class="pp">|</span> 0.761 (0.716–0.803) <span class="pp">|</span> 0.799 (0.756–0.841) <span class="pp">|</span> 0.826 (0.772–0.880) <span class="pp">|</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Validation ($n = 264$) <span class="pp">|</span> <span class="in">`IGNN-E`</span> <span class="pp">|</span> 8.40 (5.52–12.76) <span class="pp">|</span> 0.814 (0.773–0.851) <span class="pp">|</span> 0.850 (0.814–0.888) <span class="pp">|</span> 0.877 (0.834–0.921) <span class="pp">|</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tumor $&gt; 5\text{ cm}$ ($n = 62$) <span class="pp">|</span> <span class="in">`IGNN-E`</span> <span class="pp">|</span> 11.23 (4.23–29.86) <span class="pp">|</span> 0.809 (0.726–0.887) <span class="pp">|</span> 0.907 (0.855–0.960) <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tumor $2\text{--}5\text{ cm}$ ($n = 488$) <span class="pp">|</span> <span class="in">`IGNN-E`</span> <span class="pp">|</span> 12.74 (8.89–18.26) <span class="pp">|</span> 0.837 (0.811–0.860) <span class="pp">|</span> 0.900 (0.875–0.919) <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tumor $\le 2\text{ cm}$ ($n = 445$) <span class="pp">|</span> <span class="in">`IGNN-E`</span> <span class="pp">|</span> 10.36 (7.21–14.89) <span class="pp">|</span> 0.830 (0.792–0.866) <span class="pp">|</span> 0.860 (0.826–0.893) <span class="pp">|</span> — <span class="pp">|</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>In pre-validation (Table S5, $n = 731$, binary cutoff $0.5$), <span class="in">`IGNN-E`</span> reached AUC <span class="in">`0.8191`</span> (<span class="in">`0.7905–0.8477`</span>) compared with <span class="in">`0.7906`</span> for <span class="in">`IGNN`</span>, <span class="in">`0.7753`</span> for <span class="in">`Nomogram`</span>, and <span class="in">`0.7644`</span> for <span class="in">`TACS1-8`</span>. In the Python PyTorch external validation (<span class="in">`metrics_summary.tsv`</span>), reproduced <span class="in">`IGNN-E`</span> achieved Test AUC <span class="in">`0.877`</span> (HR <span class="in">`8.40`</span>, C-index <span class="in">`0.795`</span>), and from-scratch retrained <span class="in">`IGNN-E`</span> achieved Test AUC <span class="in">`0.868`</span> (HR <span class="in">`6.61`</span>, C-index <span class="in">`0.788`</span>).</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 2a: Training and Validation Model Comparison</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>Figure 2a arranges four evaluation columns across the Training (FMU, $n = 731$, panels **a–d**) and Validation (HMU, $n = 264$, panels **e–h**) cohorts with a shared horizontal model legend and vertical cohort strip headers.</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 2a: Prognostic performance of TACS1-8, Nomogram, IGNN, and IGNN-E in the Training (n = 731, a–d) and Validation (n = 264, e–h) cohorts. Columns show Cox hazard ratios with 95% CIs, 1,000-bootstrap C-index distributions, 1,000-bootstrap iAUC distributions, and 5-year DFS ROC curves.](images/ignn_natcomm_2022/Figure_2a_training_validation.png)</span>{width=100%}</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code (`restyle_ignn_figures.R`)</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Nature double-column theme and Figure 2a assembly"</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ragg)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>MODEL_LEVELS <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"TACS1-8"</span>, <span class="st">"Nomogram"</span>, <span class="st">"IGNN"</span>, <span class="st">"IGNN-E"</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>MODEL_COLS <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>  <span class="st">"TACS1-8"</span>  <span class="ot">=</span> <span class="st">"#009E73"</span>,</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Nomogram"</span> <span class="ot">=</span> <span class="st">"#E18727"</span>,</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IGNN"</span>     <span class="ot">=</span> <span class="st">"#0072B5"</span>,</span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IGNN-E"</span>   <span class="ot">=</span> <span class="st">"#BC3C29"</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>theme_nature_pub <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">base_size =</span> <span class="fl">6.5</span>) {</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> base_size, <span class="at">base_family =</span> <span class="st">"sans"</span>) <span class="sc">+</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.background   =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="cn">NA</span>),</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.background  =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">colour =</span> <span class="cn">NA</span>),</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">panel.grid        =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.line         =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.35</span>),</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.ticks        =</span> <span class="fu">element_line</span>(<span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.30</span>),</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.ticks.length =</span> <span class="fu">unit</span>(<span class="fl">1.0</span>, <span class="st">"mm"</span>),</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.title        =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">6.5</span>, <span class="at">colour =</span> <span class="st">"black"</span>),</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">axis.text         =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">5.5</span>, <span class="at">colour =</span> <span class="st">"black"</span>),</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.title        =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">7.0</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.subtitle     =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">6.0</span>, <span class="at">colour =</span> <span class="st">"#333333"</span>, <span class="at">hjust =</span> <span class="dv">0</span>),</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.tag          =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.0</span>, <span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>      <span class="at">plot.margin       =</span> <span class="fu">margin</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="at">unit =</span> <span class="st">"mm"</span>)</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>save_nature_png <span class="ot">&lt;-</span> <span class="cf">function</span>(plot_obj, filename, <span class="at">width_mm =</span> <span class="dv">183</span>, <span class="at">height_mm =</span> <span class="dv">94</span>, <span class="at">dpi =</span> <span class="dv">600</span>) {</span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>  ragg<span class="sc">::</span><span class="fu">agg_png</span>(filename, <span class="at">width =</span> width_mm, <span class="at">height =</span> height_mm, <span class="at">units =</span> <span class="st">"mm"</span>, <span class="at">res =</span> dpi, <span class="at">background =</span> <span class="st">"white"</span>)</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(plot_obj)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dev.off</span>()</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a><span class="co"># Composite assembly from restyle_ignn_figures.R (lines 351-368)</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>p2a_panels <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_row_header</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>label),</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_hr_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>hr, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"a"</span>),</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>cindex, <span class="st">"Cindex"</span>, <span class="st">"C-index"</span>, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"b"</span>),</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>iauc, <span class="st">"iAUC"</span>, <span class="st">"iAUC"</span>, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"c"</span>),</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_roc_panel</span>(f2_res<span class="sc">$</span>train<span class="sc">$</span>roc, <span class="at">show_title =</span> <span class="cn">TRUE</span>, <span class="at">show_xlab =</span> <span class="cn">FALSE</span>, <span class="at">panel_tag =</span> <span class="st">"d"</span>),</span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_row_header</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>label),</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_hr_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>hr, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"e"</span>),</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>cindex, <span class="st">"Cindex"</span>, <span class="st">"C-index"</span>, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"f"</span>),</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_box_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>iauc, <span class="st">"iAUC"</span>, <span class="st">"iAUC"</span>, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"g"</span>),</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>  <span class="fu">make_roc_panel</span>(f2_res<span class="sc">$</span>val<span class="sc">$</span>roc, <span class="at">show_title =</span> <span class="cn">FALSE</span>, <span class="at">show_xlab =</span> <span class="cn">TRUE</span>, <span class="at">panel_tag =</span> <span class="st">"h"</span>)</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>fig2a <span class="ot">&lt;-</span> <span class="fu">wrap_elements</span>(leg_grob) <span class="sc">/</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  <span class="fu">wrap_plots</span>(p2a_panels, <span class="at">ncol =</span> <span class="dv">5</span>, <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">widths =</span> <span class="fu">c</span>(<span class="fl">0.24</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">0.08</span>, <span class="dv">1</span>))</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a><span class="fu">save_nature_png</span>(fig2a, <span class="st">"Figure_2a_training_validation.png"</span>, <span class="at">width_mm =</span> <span class="dv">183</span>, <span class="at">height_mm =</span> <span class="dv">94</span>)</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 2b: Tumor-Size Subgroup Comparison</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>Figure 2b repeats the four-metric layout across three tumor-size strata pooled from both cohorts: $&gt; 5\text{ cm}$ ($n = 62$, panels **a–d**), $2\text{--}5\text{ cm}$ ($n = 488$, panels **e–h**), and $\le 2\text{ cm}$ ($n = 445$, panels **i–l**). <span class="in">`IGNN-E`</span> maintained the highest HR and bootstrap C-index/iAUC across all three size strata.</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 2b: Prognostic comparison across tumor-size subgroups: &gt; 5 cm (n = 62, a–d), 2–5 cm (n = 488, e–h), and &lt;= 2 cm (n = 445, i–l). Columns match Figure 2a (HR, bootstrap C-index, bootstrap iAUC, and 5-year DFS ROC).](images/ignn_natcomm_2022/Figure_2b_tumor_size_subgroups.png)</span>{width=100%}</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 3a–c: Kaplan–Meier Risk Stratification</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>Figure 3 compares <span class="in">`TACS1-8`</span> (left column: panels **a, c, e**) against `IGNN` (right column: panels **b, d, f**) across three clinically relevant patient subsets: clinical guideline Low/Moderate risk (panels **a–b**), clinical guideline High risk (panels **c–d**), and small tumors $\le 2\text{ cm}$ ($n = 445$, panels **e–f**). Each panel pairs step-ribbon 95% confidence bands with an aligned number-at-risk table.</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 3: Kaplan–Meier disease-free survival curves with 95% step-ribbons and number-at-risk tables comparing TACS1-8 (a, c, e) and IGNN (b, d, f) within Guideline Low/Mod Risk, Guideline High Risk, and Tumor &lt;= 2 cm (n = 445) subgroups.](images/ignn_natcomm_2022/Figure_3_ac_KM_panels.png)</span>{width=100%}</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure 4: Spatial Heterogeneity ANOSIM and Layer-2 Heatmaps</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a>To test whether <span class="in">`IGNN`</span> layer-2 embeddings capture distinct intratumoral spatial states, ROIs were grouped into three clusters (<span class="in">`Cluster 1`</span>, <span class="in">`Cluster 2`</span>, <span class="in">`Cluster 3`</span>) and evaluated with Analysis of Similarities (<span class="in">`vegan::anosim`</span>, Euclidean distance, 999 permutations).</span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Figure 4 ANOSIM**: Within-cluster dissimilarity ranks are lower than between-cluster ranks across Training ($n = 731$, $R = 0.809, p = 0.001$), Validation ($n = 264$, $R = 0.912, p = 0.001$), and Tumor $\le 2\text{ cm}$ ($n = 445$, $R = 0.851, p = 0.001$).</span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Figure 4 Heatmap**: Panel **a** displays the 8 layer-2 node states (`N1–N8`) across Training ROIs ordered by cluster; panel **b** shows the pairwise ROI$\times$ROI Pearson correlation matrix ordered by angular order of eigenvectors (<span class="in">`corrplot::corrMatOrder(..., order = "AOE")`</span>).</span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 4 (ANOSIM): Analysis of Similarities across IGNN layer-2 clusters in Training (n = 731, R = 0.809, p = 0.001), Validation (n = 264, R = 0.912, p = 0.001), and Tumor &lt;= 2 cm (n = 445, R = 0.851, p = 0.001).](images/ignn_natcomm_2022/Figure_4_abc_ANOSIM.png)</span>{width=100%}</span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 4 (Heatmaps): (a) Clustered IGNN layer-2 node activations (N1–N8) across Training ROIs ordered by Clusters 1–3. (b) Pairwise ROI-by-ROI Pearson correlation matrix ordered by AOE.](images/ignn_natcomm_2022/Figure_4_abc_Heatmap.png)</span>{width=100%}</span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code (`restyle_ignn_figures.R`)</span></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: ANOSIM dissimilarity rank panels and AOE correlation heatmap"</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a><span class="co"># ANOSIM panel helper from restyle_ignn_figures.R (lines 564-615)</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>run_anosim_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(sheet_name, title_txt, <span class="at">show_ylab =</span> <span class="cn">TRUE</span>) {</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> openxlsx<span class="sc">::</span><span class="fu">read.xlsx</span>(f4_xlsx, <span class="at">sheet =</span> sheet_name)</span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a>  cl <span class="ot">&lt;-</span> d[d<span class="sc">$</span>clustertype <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">anosim</span>(cl[, <span class="dv">2</span><span class="sc">:</span><span class="dv">9</span>], cl<span class="sc">$</span>clustertype, <span class="at">distance =</span> <span class="st">"euclidean"</span>, <span class="at">parallel =</span> <span class="dv">32</span>L)</span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>  grp_lbl <span class="ot">&lt;-</span> <span class="fu">as.character</span>(res<span class="sc">$</span>class.vec)</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>  grp_lbl[grp_lbl <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)] <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Cluster "</span>, grp_lbl[grp_lbl <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>)])</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>  df_plot <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">Group =</span> <span class="fu">factor</span>(grp_lbl, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Between"</span>, <span class="st">"Cluster 1"</span>, <span class="st">"Cluster 2"</span>, <span class="st">"Cluster 3"</span>)),</span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>    <span class="at">Rank  =</span> <span class="fu">as.numeric</span>(res<span class="sc">$</span>dis.rank)</span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>  stats_df <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">levels</span>(df_plot<span class="sc">$</span>Group), <span class="cf">function</span>(g) {</span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a>    v <span class="ot">&lt;-</span> df_plot<span class="sc">$</span>Rank[df_plot<span class="sc">$</span>Group <span class="sc">==</span> g]</span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a>    qs <span class="ot">&lt;-</span> <span class="fu">quantile</span>(v, <span class="at">probs =</span> <span class="fu">c</span>(<span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>), <span class="at">names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>    iqr <span class="ot">&lt;-</span> qs[<span class="dv">3</span>] <span class="sc">-</span> qs[<span class="dv">1</span>]</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>      <span class="at">Group =</span> g,</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>      <span class="at">ymin =</span> <span class="fu">max</span>(<span class="fu">min</span>(v), qs[<span class="dv">1</span>] <span class="sc">-</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr),</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>      <span class="at">lower =</span> qs[<span class="dv">1</span>], <span class="at">middle =</span> qs[<span class="dv">2</span>], <span class="at">upper =</span> qs[<span class="dv">3</span>],</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>      <span class="at">ymax =</span> <span class="fu">min</span>(<span class="fu">max</span>(v), qs[<span class="dv">3</span>] <span class="sc">+</span> <span class="fl">1.5</span> <span class="sc">*</span> iqr)</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>  stats_df<span class="sc">$</span>Group <span class="ot">&lt;-</span> <span class="fu">factor</span>(stats_df<span class="sc">$</span>Group, <span class="at">levels =</span> <span class="fu">levels</span>(df_plot<span class="sc">$</span>Group))</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(stats_df, <span class="fu">aes</span>(<span class="at">x =</span> Group, <span class="at">ymin =</span> ymin, <span class="at">lower =</span> lower, <span class="at">middle =</span> middle, <span class="at">upper =</span> upper, <span class="at">ymax =</span> ymax, <span class="at">fill =</span> Group)) <span class="sc">+</span></span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">width =</span> <span class="fl">0.55</span>, <span class="at">linewidth =</span> <span class="fl">0.35</span>, <span class="at">colour =</span> <span class="st">"#222222"</span>) <span class="sc">+</span></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>    <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> CLUSTER_COLS) <span class="sc">+</span></span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title_txt, <span class="at">subtitle =</span> <span class="fu">sprintf</span>(<span class="st">"R = %.3f, p = %.3f"</span>, res<span class="sc">$</span>statistic, res<span class="sc">$</span>signif),</span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a>         <span class="at">x =</span> <span class="st">"Group"</span>, <span class="at">y =</span> <span class="cf">if</span> (show_ylab) <span class="st">"Dissimilarity Rank"</span> <span class="cf">else</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_nature_pub</span>() <span class="sc">+</span></span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure S7: 20-Subgroup Stratification (C-index and Hazard Ratio)</span></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a>Figure S7 evaluates all four models across 20 clinicopathological subgroups (<span class="in">`Age &lt;= 50 yr`</span>, <span class="in">`Age &gt; 50 yr`</span>, <span class="in">`Luminal A`</span>, <span class="in">`Luminal B`</span>, <span class="in">`HER2-enriched`</span>, <span class="in">`Triple-Negative`</span>, <span class="in">`Tumor &lt;= 2 cm`</span>, <span class="in">`Tumor 2-5 cm`</span>, <span class="in">`Tumor &gt; 5 cm`</span>, <span class="in">`Node status 0`</span>, <span class="in">`Node status 1-3`</span>, <span class="in">`Node status &gt;= 4`</span>, <span class="in">`Clinical Stage I–III`</span>, <span class="in">`Histological G1–G3`</span>, <span class="in">`Guideline Low/Mod`</span>, and <span class="in">`Guideline High`</span>) in a 4$\times$5 grid (<span class="in">`183 x 175 mm`</span>).</span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure S7a: Bootstrap C-index distributions (200 resamples) for TACS1-8, Nomogram, IGNN, and IGNN-E across 20 clinicopathological breast cancer subgroups.](images/ignn_natcomm_2022/Figure_S7_a_Cindex_panel_panels.png)</span>{width=100%}</span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure S7b: Cox proportional hazards ratios (with 95% confidence intervals and point estimates) for TACS1-8, Nomogram, IGNN, and IGNN-E across the same 20 clinicopathological subgroups.](images/ignn_natcomm_2022/Figure_S7_b_HR_panel_panels.png)</span>{width=100%}</span>
+</code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
