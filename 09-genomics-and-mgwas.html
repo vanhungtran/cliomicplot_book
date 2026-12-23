@@ -58,7 +58,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -715,7 +734,7 @@ window.Quarto = {
 </section>
 <section id="tumor-clonal-evolution-type-fishplot-type-phylo_tree" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="tumor-clonal-evolution-type-fishplot-type-phylo_tree"><span class="header-section-number">10.6</span> Tumor Clonal Evolution: <code>type = "fishplot"</code> &amp; <code>type = "phylo_tree"</code></h2>
-<p><code>type_fishplot()</code> (alias <code>type_clonal_evolution()</code>) and <code>type_phylo_tree()</code> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<code>Adenoma</code> <span class="math inline">t_1</span> / <code>Carcinoma</code> <span class="math inline">t_2</span>), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</p>
+<p>Modeled after <span class="citation" data-cites="sng2026genomic">Sng et al. (<a href="references.html#ref-sng2026genomic" role="doc-biblioref">2026</a>)</span> (<em>Nature Reviews Gastroenterology &amp; Hepatology</em> 2026, colorectal cancer genomic and epigenomic evolution), <code>type_fishplot()</code> (alias <code>type_clonal_evolution()</code>) and <code>type_phylo_tree()</code> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<code>Adenoma</code> <span class="math inline">t_1</span> / <code>Carcinoma</code> <span class="math inline">t_2</span>), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code</summary>
@@ -842,6 +861,11 @@ window.Quarto = {
 
 <!-- -->
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-sng2026genomic" class="csl-entry" role="listitem">
+Sng, Christopher C T, Naureen Starling, Trevor A Graham, and Andrea Sottoriva. 2026. <span>“The Genomic and Epigenomic Evolution of Colorectal Cancer.”</span> <em>Nature Reviews Gastroenterology &amp; Hepatology</em>, ahead of print. <a href="https://doi.org/10.1038/s41575-026-01265-x">https://doi.org/10.1038/s41575-026-01265-x</a>.
+</div>
+</div>
 </section>
 </section>
 
@@ -1559,7 +1583,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tumor Clonal Evolution: `type = "fishplot"` &amp; `type = "phylo_tree"`</span></span>
 <span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a><span class="in">`type_fishplot()`</span> (alias <span class="in">`type_clonal_evolution()`</span>) and <span class="in">`type_phylo_tree()`</span> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<span class="in">`Adenoma`</span> $t_1$ / <span class="in">`Carcinoma`</span> $t_2$), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>Modeled after @sng2026genomic (*Nature Reviews Gastroenterology &amp; Hepatology* 2026, colorectal cancer genomic and epigenomic evolution), <span class="in">`type_fishplot()`</span> (alias <span class="in">`type_clonal_evolution()`</span>) and <span class="in">`type_phylo_tree()`</span> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<span class="in">`Adenoma`</span> $t_1$ / <span class="in">`Carcinoma`</span> $t_2$), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</span>
 <span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a><span class="in">```{r clonal-evolution-demo, fig.width=9.5, fig.height=7.8, message=FALSE, warning=FALSE}</span></span>
 <span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
