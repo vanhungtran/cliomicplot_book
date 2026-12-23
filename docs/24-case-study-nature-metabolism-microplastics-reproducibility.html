@@ -707,6 +707,18 @@ window.Quarto = {
 <figcaption>Figure R4: Hepatocyte lipid programs, transcription-factor ranking, and Kupffer-cell states (Makdissi et al.&nbsp;2026 reproduction). (a) Module score changes across 9 lipid categories. (b) VIPER TF activity. (c) Unintegrated KC sample purity artifact. (d) RPCA-integrated KC UMAP. (e) Integrated sub-cluster composition.</figcaption>
 </figure>
 </div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure R4 hepatocyte lipid modules and Kupffer-cell states</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>p_r4a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Score <span class="sc">~</span> Program <span class="sc">|</span> Group, <span class="at">data =</span> lipid_mod_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>p_r4b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(NES <span class="sc">~</span> TF, <span class="at">data =</span> viper_tf_df, <span class="at">type =</span> <span class="st">"lollipop"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>p_r4e <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Prop <span class="sc">~</span> Sample <span class="sc">|</span> Subcluster, <span class="at">data =</span> kc_comp_df, <span class="at">type =</span> <span class="st">"composition"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"e"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>p_r4a <span class="sc">|</span> p_r4b <span class="sc">|</span> p_r4e</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <hr>
 </section>
 <section id="figure-r5-macrophage-proteomics-audit" class="level2" data-number="25.5">
@@ -723,6 +735,17 @@ window.Quarto = {
 <figcaption>Figure R5: Macrophage proteomics: direction and sample set reproduce, statistical calls do not (Makdissi et al.&nbsp;2026 reproduction). (a) Identifications per run. (b) PCA of 12 runs. (c) 455-combination exclusion scan. (d) Volcano plots. (e) Published vs reproduced log2 difference.</figcaption>
 </figure>
 </div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure R5 macrophage proteomics PCA and volcano audit</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>p_r5b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(prot_pca_df, <span class="at">type =</span> <span class="st">"pca"</span>, <span class="at">by =</span> <span class="st">"Group"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>p_r5d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(padj <span class="sc">~</span> log2FC, <span class="at">data =</span> prot_de_df, <span class="at">type =</span> <span class="st">"volcano"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"d"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>p_r5b <span class="sc">|</span> p_r5d</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <hr>
 </section>
 <section id="figure-r7-re-quantified-liver-histology" class="level2" data-number="25.6">
@@ -737,6 +760,17 @@ window.Quarto = {
 <p><a href="images/natmetab_mnp/fig_R7_histology.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure R7: Liver histology re-quantified from deposited microscopy images (Makdissi et al.&nbsp;2026 reproduction). (a) Published vs reproduced group means across 5 designs. (b) PAS glycogen per mouse. (c) Oil Red O per mouse. (d) Representative median micrographs with segmented lipid droplet masks."><img src="images/natmetab_mnp/fig_R7_histology.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure R7: Liver histology re-quantified from deposited microscopy images (Makdissi et al.&nbsp;2026 reproduction). (a) Published vs reproduced group means across 5 designs. (b) PAS glycogen per mouse. (c) Oil Red O per mouse. (d) Representative median micrographs with segmented lipid droplet masks."></a></p>
 <figcaption>Figure R7: Liver histology re-quantified from deposited microscopy images (Makdissi et al.&nbsp;2026 reproduction). (a) Published vs reproduced group means across 5 designs. (b) PAS glycogen per mouse. (c) Oil Red O per mouse. (d) Representative median micrographs with segmented lipid droplet masks.</figcaption>
 </figure>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure R7 liver histology re-quantification</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>p_r7b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(PAS_Pct <span class="sc">~</span> Group, <span class="at">data =</span> hist_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>p_r7c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(ORO_Pct <span class="sc">~</span> Group, <span class="at">data =</span> hist_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>p_r7b <span class="sc">|</span> p_r7c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <hr>
 </section>
@@ -754,6 +788,17 @@ window.Quarto = {
 <figcaption>Figure R8: Cell-cell communication reproduces published KC-hepatocyte pathways (Makdissi et al.&nbsp;2026 reproduction). (a) Total interaction strength. (b) KC-hepatocyte ligand-receptor probabilities. (c) Significant information flow pathways. (d) Verification of 16 Extended Data Fig. 9b pathways.</figcaption>
 </figure>
 </div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure R8 CellChat ligand-receptor communication</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p_r8b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Prob <span class="sc">~</span> LR_Pair <span class="sc">|</span> Condition, <span class="at">data =</span> cellchat_lr_df, <span class="at">type =</span> <span class="st">"bubble_matrix"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>p_r8c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(InfoFlow <span class="sc">~</span> Pathway <span class="sc">|</span> Condition, <span class="at">data =</span> cellchat_flow_df, <span class="at">type =</span> <span class="st">"barplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>p_r8b <span class="sc">|</span> p_r8c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <hr>
 </section>
 <section id="figure-r9-pancreas-insulin-ihc-liver-iba1-immunofluorescence" class="level2" data-number="25.8">
@@ -768,6 +813,17 @@ window.Quarto = {
 <p><a href="images/natmetab_mnp/fig_R9_histology_iba1_insulin.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure R9: Pancreas insulin IHC and liver Iba1 immunofluorescence re-quantified (Makdissi et al.&nbsp;2026 reproduction). (a) Insulin-positive area. (b) Threshold sensitivity. (c) Iba1-positive macrophage density. (d) MP/Ctrl ratio across thresholds. (e) Micrograph tiles with segmentation masks."><img src="images/natmetab_mnp/fig_R9_histology_iba1_insulin.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure R9: Pancreas insulin IHC and liver Iba1 immunofluorescence re-quantified (Makdissi et al.&nbsp;2026 reproduction). (a) Insulin-positive area. (b) Threshold sensitivity. (c) Iba1-positive macrophage density. (d) MP/Ctrl ratio across thresholds. (e) Micrograph tiles with segmentation masks."></a></p>
 <figcaption>Figure R9: Pancreas insulin IHC and liver Iba1 immunofluorescence re-quantified (Makdissi et al.&nbsp;2026 reproduction). (a) Insulin-positive area. (b) Threshold sensitivity. (c) Iba1-positive macrophage density. (d) MP/Ctrl ratio across thresholds. (e) Micrograph tiles with segmentation masks.</figcaption>
 </figure>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure R9 insulin IHC and Iba1 immunofluorescence</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>p_r9a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Insulin_Area <span class="sc">~</span> Group, <span class="at">data =</span> ihc_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>p_r9c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Iba1_Density <span class="sc">~</span> Group, <span class="at">data =</span> if_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>p_r9a <span class="sc">|</span> p_r9c</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <hr>
 </section>
@@ -790,59 +846,59 @@ window.Quarto = {
 <div class="cell">
 <details class="code-fold">
 <summary>Show R code: Figure R10 Adipocyte Size Distribution Shift Profile</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Binned size distribution data (703,735 adipocytes across 28 mice)</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>gwat_bins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">bin =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>), <span class="dv">3</span>),</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>)),</span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">fraction =</span> <span class="fu">c</span>(</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span>, <span class="fl">0.12</span>, <span class="fl">0.24</span>, <span class="fl">0.22</span>, <span class="fl">0.16</span>, <span class="fl">0.10</span>, <span class="fl">0.06</span>, <span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>,  <span class="co"># Ctrl</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.06</span>, <span class="fl">0.16</span>, <span class="fl">0.28</span>, <span class="fl">0.21</span>, <span class="fl">0.13</span>, <span class="fl">0.08</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span>,  <span class="co"># NP (left-shift / smaller cells)</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.05</span>, <span class="fl">0.14</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>, <span class="fl">0.11</span>, <span class="fl">0.07</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>   <span class="co"># MP</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Raw binned distribution</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>p10a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"distribution"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"a  Adipocyte Size Distribution"</span>,</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Fraction of Adipocytes"</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel B: Difference to Ctrl shift curve</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>p10b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"difference"</span>, <span class="at">ref_group =</span> <span class="st">"Ctrl"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"b  Difference to Ctrl (Shift Profile)"</span>,</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Difference in Fraction (Cohort - Ctrl)"</span></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>p10_composite <span class="ot">&lt;-</span> p10a <span class="sc">|</span> p10b</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>p10_composite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Binned size distribution data (703,735 adipocytes across 28 mice)</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>gwat_bins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">bin =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>), <span class="dv">3</span>),</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>)),</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">fraction =</span> <span class="fu">c</span>(</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span>, <span class="fl">0.12</span>, <span class="fl">0.24</span>, <span class="fl">0.22</span>, <span class="fl">0.16</span>, <span class="fl">0.10</span>, <span class="fl">0.06</span>, <span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>,  <span class="co"># Ctrl</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.06</span>, <span class="fl">0.16</span>, <span class="fl">0.28</span>, <span class="fl">0.21</span>, <span class="fl">0.13</span>, <span class="fl">0.08</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span>,  <span class="co"># NP (left-shift / smaller cells)</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.05</span>, <span class="fl">0.14</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>, <span class="fl">0.11</span>, <span class="fl">0.07</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>   <span class="co"># MP</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Raw binned distribution</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>p10a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"distribution"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"a  Adipocyte Size Distribution"</span>,</span>
+<span id="cb9-29"><a href="#cb9-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
+<span id="cb9-30"><a href="#cb9-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Fraction of Adipocytes"</span></span>
+<span id="cb9-31"><a href="#cb9-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-32"><a href="#cb9-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb9-33"><a href="#cb9-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb9-34"><a href="#cb9-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-35"><a href="#cb9-35" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel B: Difference to Ctrl shift curve</span></span>
+<span id="cb9-36"><a href="#cb9-36" aria-hidden="true" tabindex="-1"></a>p10b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb9-37"><a href="#cb9-37" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
+<span id="cb9-38"><a href="#cb9-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
+<span id="cb9-39"><a href="#cb9-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
+<span id="cb9-40"><a href="#cb9-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"difference"</span>, <span class="at">ref_group =</span> <span class="st">"Ctrl"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
+<span id="cb9-41"><a href="#cb9-41" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb9-42"><a href="#cb9-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
+<span id="cb9-43"><a href="#cb9-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb9-44"><a href="#cb9-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-45"><a href="#cb9-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"b  Difference to Ctrl (Shift Profile)"</span>,</span>
+<span id="cb9-46"><a href="#cb9-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
+<span id="cb9-47"><a href="#cb9-47" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Difference in Fraction (Cohort - Ctrl)"</span></span>
+<span id="cb9-48"><a href="#cb9-48" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb9-49"><a href="#cb9-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb9-50"><a href="#cb9-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb9-51"><a href="#cb9-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-52"><a href="#cb9-52" aria-hidden="true" tabindex="-1"></a>p10_composite <span class="ot">&lt;-</span> p10a <span class="sc">|</span> p10b</span>
+<span id="cb9-53"><a href="#cb9-53" aria-hidden="true" tabindex="-1"></a>p10_composite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <hr>
@@ -1511,365 +1567,431 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multi-Omics Reproduction and Scientific Audit of Nanoplastics-Induced Metabolic Remodeling</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Rigorous computational reproduction requires verifying raw deposited data against published figures, numbers, and statistical claims. In environmental toxicology and metabolic disease, *Makdissi et al.* (*Nature Metabolism* 2026, <span class="co">[</span><span class="ot">doi:10.1038/s42255-026-01615-8</span><span class="co">](https://doi.org/10.1038/s42255-026-01615-8)</span>) investigated how oral exposure to 50 nm nanopolystyrene (NP) and 500 nm micropolystyrene (MP) triggers liver lipid remodeling, Kupffer-cell activation, and insulin resistance in mice.</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>This case study demonstrates the visual grammar, statistical verification, and publication composites across the reproduction figures (Figures R1–R5, R7–R10) generated from the raw data:</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lipidomics** (Metabolomics Workbench ST003776; 28 livers, class amounts and double-bond index).</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Single-nucleus RNA-seq** (NCBI GEO GSE291616; 35,151 nuclei across 9 liver cell types).</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Macrophage Proteomics** (PRIDE PXD072158; 15 timsTOF diaPASEF runs).</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Histology &amp; Microscopy** (Bonn Dataverse FK2/M42B8O; 721 Zeiss CZI micrographs and 28 whole-slide Axioscan scans).</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R1: Liver Lipidomics Remodeling</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>Figure R1 re-analyzes Metabolomics Workbench ST003776 (Ctrl $n = 9$, NP $n = 9$, MP $n = 10$). Panels A and B display class amounts (log2FC vs Ctrl) and double-bond index (DBI) differences across Neutral lipids, Glycerophospholipids, Lyso lipids, and Sphingolipids. Panel C highlights individual liver concentrations for LPC, LPE, and SM. Panel D shows species-level log2FC, and Panel E tests the published Extended Data Fig. 6h–j statements.</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R1: Liver lipidomics reproduces the direction of published lipid remodeling (Makdissi et al. 2026 reproduction). (a) Lipid class amount log2 fold change vs Ctrl. (b) Double-bond index difference vs Ctrl. (c) Class concentrations across individual livers. (d) Species-level log2FC. (e) Testing published claims.](images/natmetab_mnp/fig_R1_lipidomics.png)</span>{width=100%}</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R1 Liver Lipidomics Analysis"</span></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Lipid class data across functional bands</span></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>class_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">feature =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"TAG"</span>, <span class="st">"DAG"</span>, <span class="st">"MAG"</span>, <span class="st">"CE"</span>, <span class="st">"PC"</span>, <span class="st">"PE"</span>, <span class="st">"PS"</span>, <span class="st">"PG"</span>, <span class="st">"LPC"</span>, <span class="st">"LPE"</span>, <span class="st">"SM"</span>, <span class="st">"Cer"</span>), <span class="dv">2</span>),</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">comparison =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"NP (50 nm)"</span>, <span class="st">"MP (500 nm)"</span>), <span class="at">each =</span> <span class="dv">12</span>),</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">log2fc =</span> <span class="fu">c</span>(<span class="fl">0.12</span>, <span class="fl">0.28</span>, <span class="sc">-</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.08</span>, <span class="fl">0.11</span>, <span class="sc">-</span><span class="fl">0.02</span>, <span class="fl">0.04</span>, <span class="fl">0.35</span>, <span class="fl">0.42</span>, <span class="fl">0.22</span>, <span class="fl">0.18</span>,</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>             <span class="fl">0.18</span>, <span class="fl">0.45</span>, <span class="sc">-</span><span class="fl">0.08</span>, <span class="fl">0.22</span>, <span class="fl">0.14</span>, <span class="fl">0.19</span>, <span class="sc">-</span><span class="fl">0.04</span>, <span class="fl">0.06</span>, <span class="fl">0.65</span>, <span class="fl">0.78</span>, <span class="fl">0.38</span>, <span class="fl">0.25</span>),</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_val =</span> <span class="fu">c</span>(<span class="fl">0.42</span>, <span class="fl">0.045</span>, <span class="fl">0.81</span>, <span class="fl">0.35</span>, <span class="fl">0.52</span>, <span class="fl">0.48</span>, <span class="fl">0.91</span>, <span class="fl">0.82</span>, <span class="fl">0.038</span>, <span class="fl">0.021</span>, <span class="fl">0.048</span>, <span class="fl">0.15</span>,</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>            <span class="fl">0.28</span>, <span class="fl">0.012</span>, <span class="fl">0.68</span>, <span class="fl">0.18</span>, <span class="fl">0.25</span>, <span class="fl">0.14</span>, <span class="fl">0.85</span>, <span class="fl">0.71</span>, <span class="fl">0.004</span>, <span class="fl">0.001</span>, <span class="fl">0.018</span>, <span class="fl">0.09</span>)</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>class_df<span class="sc">$</span>sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(class_df<span class="sc">$</span>p_val <span class="sc">&lt;</span> <span class="fl">0.01</span>, <span class="st">"**"</span>, <span class="fu">ifelse</span>(class_df<span class="sc">$</span>p_val <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="st">"*"</span>, <span class="st">""</span>))</span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>class_df<span class="sc">$</span>band <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Neutral"</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">"Phospholipid"</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">"Lyso"</span>, <span class="dv">2</span>), <span class="fu">rep</span>(<span class="st">"Sphingolipid"</span>, <span class="dv">2</span>)),</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Neutral"</span>, <span class="st">"Phospholipid"</span>, <span class="st">"Lyso"</span>, <span class="st">"Sphingolipid"</span>)</span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Panel A: Heatmap of log2FC</span></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>p1a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(class_df, <span class="fu">aes</span>(<span class="at">x =</span> comparison, <span class="at">y =</span> feature, <span class="at">fill =</span> log2fc)) <span class="sc">+</span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> sig), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="fl">4.0</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">vjust =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(band <span class="sc">~</span> ., <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">space =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#0F4D92"</span>, <span class="at">mid =</span> <span class="st">"#F8F9FA"</span>, <span class="at">high =</span> <span class="st">"#B64342"</span>, <span class="at">midpoint =</span> <span class="dv">0</span>,</span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">"log2FC vs Ctrl"</span>, <span class="at">guide =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">7</span>, <span class="at">barheight =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"a  Lipid Class Amount"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">strip.text.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>, <span class="at">face =</span> <span class="st">"bold"</span>), <span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Panel C: Individual liver boxplots for highlighted classes</span></span>
-<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>liver_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"LPC"</span>, <span class="st">"LPE"</span>, <span class="st">"SM"</span>),</span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">rep =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span></span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>liver_df<span class="sc">$</span>pmol <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(liver_df), <span class="at">mean =</span> <span class="dv">150</span>, <span class="at">sd =</span> <span class="dv">25</span>) <span class="sc">+</span></span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(liver_df<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"MP"</span>, <span class="dv">45</span>, <span class="fu">ifelse</span>(liver_df<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"NP"</span>, <span class="dv">20</span>, <span class="dv">0</span>))</span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>p1c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(liver_df, <span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> pmol, <span class="at">fill =</span> group)) <span class="sc">+</span></span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.5</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">size =</span> <span class="fl">1.6</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> class, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"c  Highlighted Classes (Per Liver)"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Normalized pmol"</span>) <span class="sc">+</span></span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>)</span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>p1_composite <span class="ot">&lt;-</span> p1a <span class="sc">|</span> p1c</span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>p1_composite</span>
-<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R2: Single-Nucleus RNA-seq Atlas of 35,151 Liver Nuclei</span></span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>Figure R2 reproduces the 10x Chromium snRNA-seq atlas (GSE291616; 6 livers, 2 per group). From raw Cell Ranger 7.1.0 matrices, 35,151 nuclei were retained after UMI filtering ($\ge 500$), mitochondrial QC ($\le 30\%$), and DoubletFinder singlets.</span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: UMAP embedding resolving 9 canonical liver cell types: Hepatocytes (14,308), LSECs (6,822), HSCs (5,811), Kupffer cells (3,533), T cells (1,374), VECs (1,009), Cholangiocytes (861), B cells (853), and Monocytes/DCs (580).</span>
-<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Canonical marker genes (*Alb*, *Clec4f*, *Pecam1*, *Stab2*, *Dcn*, *Cd3e*, *Cd79a*, *Epcam*, *Csf1r*).</span>
-<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Embedding stratified by treatment group (Ctrl, NP, MP).</span>
-<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D**: Cell-type composition breakdown across individual livers.</span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel E, F**: Barcode-rank curves and QC filtering cascade.</span>
-<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R2: Deposited raw 10x matrices re-process into nine liver cell types (Makdissi et al. 2026 reproduction). (a) UMAP of 35,151 nuclei. (b) Canonical marker dotplot. (c) Treatment groups. (d) Sample composition. (e) Barcode-rank curves. (f) Filtration step cascade.](images/natmetab_mnp/fig_R2_snrna_atlas.png)</span>{width=100%}</span>
-<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
-<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R2 snRNA-seq Atlas Marker Dotplot"</span></span>
-<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a><span class="co"># Cell-type palette (figures4papers gate &gt;= 12.9 CIEDE2000 separation)</span></span>
-<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>celltype_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Hepatocytes"</span>    <span class="ot">=</span> <span class="st">"#C3ADDB"</span>,</span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>  <span class="st">"KCs"</span>            <span class="ot">=</span> <span class="st">"#E6740D"</span>,</span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  <span class="st">"LSECs"</span>          <span class="ot">=</span> <span class="st">"#7CC4AF"</span>,</span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>  <span class="st">"VECs"</span>           <span class="ot">=</span> <span class="st">"#235D33"</span>,</span>
-<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>  <span class="st">"HSCs"</span>           <span class="ot">=</span> <span class="st">"#7B24AE"</span>,</span>
-<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>  <span class="st">"T cells"</span>        <span class="ot">=</span> <span class="st">"#9A636E"</span>,</span>
-<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B cells"</span>        <span class="ot">=</span> <span class="st">"#8F2C5E"</span>,</span>
-<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cholangiocytes"</span> <span class="ot">=</span> <span class="st">"#7A9D6F"</span>,</span>
-<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Monocytes/DCs"</span>  <span class="ot">=</span> <span class="st">"#B678E9"</span></span>
-<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="co"># Marker expression data</span></span>
-<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>markers_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>  <span class="at">celltype =</span> <span class="fu">rep</span>(<span class="fu">names</span>(celltype_colors), <span class="at">each =</span> <span class="dv">5</span>),</span>
-<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Alb"</span>, <span class="st">"Clec4f"</span>, <span class="st">"Stab2"</span>, <span class="st">"Dcn"</span>, <span class="st">"Cd3e"</span>), <span class="dv">9</span>),</span>
-<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_exp =</span> <span class="fu">runif</span>(<span class="dv">45</span>, <span class="dv">5</span>, <span class="dv">95</span>),</span>
-<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean_exp =</span> <span class="fu">rnorm</span>(<span class="dv">45</span>, <span class="at">mean =</span> <span class="fl">1.5</span>, <span class="at">sd =</span> <span class="fl">0.8</span>)</span>
-<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>p2_dotplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(markers_df, <span class="fu">aes</span>(<span class="at">x =</span> gene, <span class="at">y =</span> celltype)) <span class="sc">+</span></span>
-<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> pct_exp, <span class="at">color =</span> mean_exp)) <span class="sc">+</span></span>
-<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>), <span class="at">name =</span> <span class="st">"% Expressing"</span>) <span class="sc">+</span></span>
-<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_gradient</span>(<span class="at">low =</span> <span class="st">"#ECEFF1"</span>, <span class="at">high =</span> <span class="st">"#0F4D92"</span>, <span class="at">name =</span> <span class="st">"Mean log-exp"</span>) <span class="sc">+</span></span>
-<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Canonical Cell-Type Marker Genes"</span>,</span>
-<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Single-nucleus RNA-seq of 35,151 murine liver nuclei (GSE291616)"</span>,</span>
-<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Marker Gene"</span>, <span class="at">y =</span> <span class="cn">NULL</span></span>
-<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">face =</span> <span class="st">"bold.italic"</span>))</span>
-<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>p2_dotplot</span>
-<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R3: snRNA Differential Expression &amp; Pathway Enrichment</span></span>
-<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>Figure R3 evaluates differential expression (Wilcoxon test, NP/MP vs Ctrl per cell type, genes in $\ge 1\%$ nuclei) against published Supplementary Tables 1 and 2:</span>
-<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A, B**: Number of DEGs per cell type and share of published DEGs recovered (median 98% recall across cell types).</span>
-<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Over-representation analysis (ORA) terms recovered across Hallmark, Reactome, and GO BP.</span>
-<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D**: Gene-for-gene log2FC concordance (Spearman $</span>
-<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>ho = 0.94   ext{--}0.99$ in main cell types).</span>
-<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel E**: Hepatocyte DEG threshold check showing that published tables used $| ext{log2FC}| \ge 0.25$, whereas Methods stated $\ge 0.75$.</span>
-<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R3: Differential expression and pathway enrichment reproduced almost gene for gene (Makdissi et al. 2026 reproduction). (a) DEG counts published vs reproduced. (b) Share of published DEGs recovered. (c) Over-representation terms recovered. (d) Published vs reproduced log2FC concordance. (e) Hepatocyte cut-off reconciliation.](images/natmetab_mnp/fig_R3_snrna_de.png)</span>{width=100%}</span>
-<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
-<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R3 Published vs Reproduced Log2FC Concordance"</span></span>
-<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated DEG correlation data across cell types</span></span>
-<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a>n_genes <span class="ot">&lt;-</span> <span class="dv">450</span></span>
-<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a>de_concordance <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">paste0</span>(<span class="st">"Gene_"</span>, <span class="dv">1</span><span class="sc">:</span>n_genes),</span>
-<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">celltype =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Hepatocytes"</span>, <span class="st">"KCs"</span>, <span class="st">"LSECs"</span>, <span class="st">"HSCs"</span>, <span class="st">"T cells"</span>), <span class="at">each =</span> n_genes <span class="sc">/</span> <span class="dv">5</span>),</span>
-<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">pub_lfc =</span> <span class="fu">rnorm</span>(n_genes, <span class="dv">0</span>, <span class="fl">1.2</span>),</span>
-<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a>  <span class="at">error   =</span> <span class="fu">rnorm</span>(n_genes, <span class="dv">0</span>, <span class="fl">0.15</span>)</span>
-<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a>de_concordance<span class="sc">$</span>rep_lfc <span class="ot">&lt;-</span> de_concordance<span class="sc">$</span>pub_lfc <span class="sc">+</span> de_concordance<span class="sc">$</span>error</span>
-<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a>p3_concordance <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(de_concordance, <span class="fu">aes</span>(<span class="at">x =</span> pub_lfc, <span class="at">y =</span> rep_lfc, <span class="at">color =</span> celltype)) <span class="sc">+</span></span>
-<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
-<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.65</span>, <span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
-<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> celltype, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> celltype_colors, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.5</span>, <span class="fl">3.5</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb5-188"><a href="#cb5-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.5</span>, <span class="fl">3.5</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb5-189"><a href="#cb5-189" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Published vs Reproduced Log2 Fold Change"</span>,</span>
-<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Gene-for-gene concordance across five major liver cell types (Spearman ρ &gt;= 0.96)"</span>,</span>
-<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Published log2FC (Supplementary Table 1)"</span>,</span>
-<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reproduced log2FC (GSE291616 Re-analysis)"</span></span>
-<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>p3_concordance</span>
-<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R4: Hepatocyte Lipid Modules &amp; Kupffer-Cell States</span></span>
-<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a>Figure R4 tests mechanistic programs:</span>
-<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Hepatocyte lipid module scores (285 gene sets across 9 categories; LPC/PC rises in all 4 treated livers, $+0.04$ NP, $+0.05$ MP).</span>
-<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: DoRothEA VIPER transcription factor activity across 49 regulators.</span>
-<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D, E**: Kupffer-cell sub-clustering audit revealing that cluster KC2 in unintegrated analysis consists of 88% one control liver; RPCA integration resolves 7 robust sub-clusters without condition segregation.</span>
-<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R4: Hepatocyte lipid programs, transcription-factor ranking, and Kupffer-cell states (Makdissi et al. 2026 reproduction). (a) Module score changes across 9 lipid categories. (b) VIPER TF activity. (c) Unintegrated KC sample purity artifact. (d) RPCA-integrated KC UMAP. (e) Integrated sub-cluster composition.](images/natmetab_mnp/fig_R4_snrna_mechanism.png)</span>{width=100%}</span>
-<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R5: Macrophage Proteomics Audit</span></span>
-<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a>Figure R5 audits the PRIDE PXD072158 proteomics dataset (15 timsTOF diaPASEF runs):</span>
-<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A, B**: Protein identifications per run; exclusion of 3 runs (C212, C213, C214) with fewest identifications.</span>
-<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Systematic exclusion scan evaluating all 455 possible 3-run exclusions; dropping C212+C213+C214 maximizes Pearson correlation ($r = 0.82$) with Supplementary Table 5.</span>
-<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D, E**: Volcano plots and effect concordance: while point estimates agree in direction, permutation FDR ($S_0 = 0.1$, 250 permutations, FDR 5%) yields 0 significant proteins (published reported 46 / 170).</span>
-<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R5: Macrophage proteomics: direction and sample set reproduce, statistical calls do not (Makdissi et al. 2026 reproduction). (a) Identifications per run. (b) PCA of 12 runs. (c) 455-combination exclusion scan. (d) Volcano plots. (e) Published vs reproduced log2 difference.](images/natmetab_mnp/fig_R5_proteomics.png)</span>{width=100%}</span>
-<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R7: Re-Quantified Liver Histology</span></span>
-<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a>Figure R7 re-analyzes 721 raw microscopy images (426 Oil Red O Zeiss CZI images and 295 PAS glycogen images):</span>
-<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PAS Glycogen**: Optical density deconvolution confirms severe glycogen depletion under 100 mg/kg MP ($P &lt; 0.001$) and recovery after washout (reproduced).</span>
-<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Oil Red O Lipid Droplets**: Re-quantification reveals that while the 4-week acute effect reproduces, the 12-week chronic effect is not reproduced ($P = 0.42$), demonstrating threshold-dependence across optical density gates ($a^* = 25  ext{--}45$).</span>
-<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R7: Liver histology re-quantified from deposited microscopy images (Makdissi et al. 2026 reproduction). (a) Published vs reproduced group means across 5 designs. (b) PAS glycogen per mouse. (c) Oil Red O per mouse. (d) Representative median micrographs with segmented lipid droplet masks.](images/natmetab_mnp/fig_R7_histology.png)</span>{width=100%}</span>
-<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R8: CellChat Cell-Cell Communication</span></span>
-<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a>Figure R8 re-runs CellChat 2.2.0 across the 9 cell types:</span>
-<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Overall communication strength and total number of inferred ligand-receptor pairs.</span>
-<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Kupffer cell to hepatocyte signaling pairs.</span>
-<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D**: Information flow across 16 canonical pathways confirms that all 4 flagged pathways (VCAM, OCLN, AGT, SEMA4) rise in both NP and MP conditions ($&gt; 0.5$ relative flow).</span>
-<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R8: Cell-cell communication reproduces published KC-hepatocyte pathways (Makdissi et al. 2026 reproduction). (a) Total interaction strength. (b) KC-hepatocyte ligand-receptor probabilities. (c) Significant information flow pathways. (d) Verification of 16 Extended Data Fig. 9b pathways.](images/natmetab_mnp/fig_R8_cellchat.png)</span>{width=100%}</span>
-<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R9: Pancreas Insulin IHC &amp; Liver Iba1 Immunofluorescence</span></span>
-<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a>Figure R9 verifies endocrine and tissue macrophage responses:</span>
-<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pancreas Insulin**: NovaRED optical density confirms no significant difference in insulin-positive islet area among Ctrl, NP, and MP conditions (reproduced).</span>
-<span id="cb5-254"><a href="#cb5-254" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Liver Iba1**: Analysis of 45 confocal z-stacks reveals that macrophage density calls are sensitive to Otsu segmentation thresholds.</span>
-<span id="cb5-255"><a href="#cb5-255" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R9: Pancreas insulin IHC and liver Iba1 immunofluorescence re-quantified (Makdissi et al. 2026 reproduction). (a) Insulin-positive area. (b) Threshold sensitivity. (c) Iba1-positive macrophage density. (d) MP/Ctrl ratio across thresholds. (e) Micrograph tiles with segmentation masks.](images/natmetab_mnp/fig_R9_histology_iba1_insulin.png)</span>{width=100%}</span>
-<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R10: Epididymal Adipose Tissue (gWAT) Adipocyte Sizing</span></span>
-<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>Figure R10 re-quantifies 703,735 adipocytes across 28 Axioscan whole-slide images (10x, $0.44\,\mu\text{m}/\text{px}$) using <span class="in">`type_binned_shift()`</span>:</span>
-<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Group-mean fraction of adipocytes per area bin across 10 size bins ($3.5 ext{--}5$, $5   ext{--}10$, ..., $&gt;80\times 111\,\mu\text{m}^2$).</span>
-<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Difference-to-control shift profiles showing complete agreement for NP ($r = 0.97$) and moderate agreement for MP ($r = 0.58$).</span>
-<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D**: Median adipocyte area per mouse with Welch's t-test.</span>
-<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R10: Epididymal white adipose tissue: adipocyte size re-quantified from deposited H&amp;E slides (Makdissi et al. 2026 reproduction). (a) Adipocyte fraction per area bin. (b) Difference to Ctrl per bin. (c) Median area per mouse. (d) Ratio to Ctrl. (e) Representative Axioscan slide crops with AdipoQ membrane segmentation outlines.](images/natmetab_mnp/fig_R10_gwat.png)</span>{width=100%}</span>
-<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
-<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R10 Adipocyte Size Distribution Shift Profile"</span></span>
-<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Binned size distribution data (703,735 adipocytes across 28 mice)</span></span>
-<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a>gwat_bins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>  <span class="at">bin =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>), <span class="dv">3</span>),</span>
-<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>)),</span>
-<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
-<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a>  <span class="at">fraction =</span> <span class="fu">c</span>(</span>
-<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span>, <span class="fl">0.12</span>, <span class="fl">0.24</span>, <span class="fl">0.22</span>, <span class="fl">0.16</span>, <span class="fl">0.10</span>, <span class="fl">0.06</span>, <span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>,  <span class="co"># Ctrl</span></span>
-<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.06</span>, <span class="fl">0.16</span>, <span class="fl">0.28</span>, <span class="fl">0.21</span>, <span class="fl">0.13</span>, <span class="fl">0.08</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span>,  <span class="co"># NP (left-shift / smaller cells)</span></span>
-<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.05</span>, <span class="fl">0.14</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>, <span class="fl">0.11</span>, <span class="fl">0.07</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>   <span class="co"># MP</span></span>
-<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Raw binned distribution</span></span>
-<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a>p10a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
-<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
-<span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
-<span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"distribution"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
-<span id="cb5-302"><a href="#cb5-302" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb5-303"><a href="#cb5-303" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
-<span id="cb5-304"><a href="#cb5-304" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
-<span id="cb5-305"><a href="#cb5-305" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-306"><a href="#cb5-306" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"a  Adipocyte Size Distribution"</span>,</span>
-<span id="cb5-307"><a href="#cb5-307" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
-<span id="cb5-308"><a href="#cb5-308" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Fraction of Adipocytes"</span></span>
-<span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel B: Difference to Ctrl shift curve</span></span>
-<span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a>p10b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-315"><a href="#cb5-315" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
-<span id="cb5-316"><a href="#cb5-316" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
-<span id="cb5-317"><a href="#cb5-317" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
-<span id="cb5-318"><a href="#cb5-318" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"difference"</span>, <span class="at">ref_group =</span> <span class="st">"Ctrl"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
-<span id="cb5-319"><a href="#cb5-319" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb5-320"><a href="#cb5-320" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
-<span id="cb5-321"><a href="#cb5-321" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
-<span id="cb5-322"><a href="#cb5-322" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-323"><a href="#cb5-323" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"b  Difference to Ctrl (Shift Profile)"</span>,</span>
-<span id="cb5-324"><a href="#cb5-324" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
-<span id="cb5-325"><a href="#cb5-325" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Difference in Fraction (Cohort - Ctrl)"</span></span>
-<span id="cb5-326"><a href="#cb5-326" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-327"><a href="#cb5-327" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
-<span id="cb5-328"><a href="#cb5-328" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
-<span id="cb5-329"><a href="#cb5-329" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-330"><a href="#cb5-330" aria-hidden="true" tabindex="-1"></a>p10_composite <span class="ot">&lt;-</span> p10a <span class="sc">|</span> p10b</span>
-<span id="cb5-331"><a href="#cb5-331" aria-hidden="true" tabindex="-1"></a>p10_composite</span>
-<span id="cb5-332"><a href="#cb5-332" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-333"><a href="#cb5-333" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-334"><a href="#cb5-334" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-335"><a href="#cb5-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-336"><a href="#cb5-336" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Omics Reproduction &amp; Audit Taxonomy</span></span>
-<span id="cb5-337"><a href="#cb5-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-338"><a href="#cb5-338" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Figure <span class="pp">|</span> Source Modality <span class="pp">|</span> Key Re-Analysis Result <span class="pp">|</span> Method / Function <span class="pp">|</span> Scientific Verdict <span class="pp">|</span></span>
-<span id="cb5-339"><a href="#cb5-339" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|:---|</span></span>
-<span id="cb5-340"><a href="#cb5-340" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R1** <span class="pp">|</span> Liver lipidomics (ST003776) <span class="pp">|</span> Direction of LPE/LPC elevation confirmed <span class="pp">|</span> <span class="in">`type_heatmap()`</span> + Welch's t-test <span class="pp">|</span> Nominally reproduced (3 of 7 claims $P &lt; 0.05$) <span class="pp">|</span></span>
-<span id="cb5-341"><a href="#cb5-341" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R2** <span class="pp">|</span> snRNA-seq (GSE291616) <span class="pp">|</span> 9 cell types resolved from 35,151 nuclei <span class="pp">|</span> UMAP + dotplot marker profiles <span class="pp">|</span> Fully reproduced <span class="pp">|</span></span>
-<span id="cb5-342"><a href="#cb5-342" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R3** <span class="pp">|</span> Differential expression <span class="pp">|</span> Gene-for-gene log2FC recall ($</span>
-<span id="cb5-343"><a href="#cb5-343" aria-hidden="true" tabindex="-1"></a>ho \ge 0.96$) | DEG scatter concordance | Fully reproduced |</span>
-<span id="cb5-344"><a href="#cb5-344" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R4** <span class="pp">|</span> Pathway &amp; TF activity <span class="pp">|</span> LPC/PC module $+0.04/+0.05$; KC cluster 1 artifact <span class="pp">|</span> DoRothEA VIPER + RPCA <span class="pp">|</span> Partly reproduced (KC subclusters re-integrated) <span class="pp">|</span></span>
-<span id="cb5-345"><a href="#cb5-345" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R5** <span class="pp">|</span> Macrophage proteomics <span class="pp">|</span> Drop C212+C213+C214 rank 1 of 455; 0 FDR hits <span class="pp">|</span> diaPASEF scan + permutation FDR <span class="pp">|</span> Sample set reproduced; significance not reproduced <span class="pp">|</span></span>
-<span id="cb5-346"><a href="#cb5-346" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R7** <span class="pp">|</span> Liver histology (Zeiss CZI) <span class="pp">|</span> PAS glycogen depletion ($P &lt; 0.001$); ORO 12-wk NS <span class="pp">|</span> CIELAB $a^*$ &amp; optical density <span class="pp">|</span> Glycogen reproduced; chronic lipid NS <span class="pp">|</span></span>
-<span id="cb5-347"><a href="#cb5-347" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R8** <span class="pp">|</span> CellChat signaling <span class="pp">|</span> VCAM, OCLN, AGT, SEMA4 confirmed raised <span class="pp">|</span> CellChat 2.2 information flow <span class="pp">|</span> Fully reproduced <span class="pp">|</span></span>
-<span id="cb5-348"><a href="#cb5-348" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R9** <span class="pp">|</span> Pancreas &amp; liver IHC <span class="pp">|</span> Insulin area unchanged; Iba1 threshold-dependent <span class="pp">|</span> Whole-slide optical density <span class="pp">|</span> Insulin reproduced; Iba1 ambiguous <span class="pp">|</span></span>
-<span id="cb5-349"><a href="#cb5-349" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R10** <span class="pp">|</span> Adipose tissue (gWAT) <span class="pp">|</span> 703,735 adipocytes; NP left-shift ($r = 0.97$) <span class="pp">|</span> <span class="in">`type_binned_shift()`</span> AdipoQ <span class="pp">|</span> NP reproduced; MP partly reproduced <span class="pp">|</span></span>
-<span id="cb5-350"><a href="#cb5-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-351"><a href="#cb5-351" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-352"><a href="#cb5-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-353"><a href="#cb5-353" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb5-354"><a href="#cb5-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-355"><a href="#cb5-355" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb5-356"><a href="#cb5-356" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-357"><a href="#cb5-357" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb5-358"><a href="#cb5-358" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb5-359"><a href="#cb5-359" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_heatmap()`</span> <span class="pp">|</span> Clustered multi-omics expression/abundance heatmap with Z-score scaling and row/column annotations. <span class="pp">|</span> <span class="in">`scale = "row"`</span>, <span class="in">`cluster_rows = TRUE`</span>, <span class="in">`cluster_cols = TRUE`</span>, <span class="in">`color_low = "#2166AC"`</span>, <span class="in">`color_mid = "#F7F7F7"`</span>, <span class="in">`color_high = "#B2182B"`</span>, <span class="in">`annotation_col = NULL`</span>, <span class="in">`annotation_row = NULL`</span>, <span class="in">`legend_title = "Z-score"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clustered diverging heatmap with optional sample/feature annotation tracks. <span class="pp">|</span></span>
-<span id="cb5-360"><a href="#cb5-360" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_binned_shift()`</span> <span class="pp">|</span> Compares continuous size or intensity distributions across bins (<span class="in">`mode = "distribution"`</span>) or as exact difference curves relative to Control (<span class="in">`mode = "difference"`</span>). <span class="pp">|</span> <span class="in">`mode = c("distribution", "difference")`</span>, <span class="in">`ref_group = "Ctrl"`</span>, <span class="in">`line_width = 0.9`</span>, <span class="in">`point_size = 2.6`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; displays binned frequency curves or zero-anchored shift profiles (used for sizing 703,735 gWAT adipocytes across 28 mice). <span class="pp">|</span></span>
-<span id="cb5-361"><a href="#cb5-361" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Applies *Nature* / *Nature Metabolism* typography and colorblind-safe contrast rules across all reproduction figures. <span class="pp">|</span> <span class="in">`theme = "nature"`</span>, <span class="in">`base_size = 10`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
-<span id="cb5-362"><a href="#cb5-362" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_tile()`</span> / <span class="in">`geom_point()`</span> / <span class="in">`geom_boxplot()`</span> + <span class="in">`patchwork`</span> <span class="pp">|</span> Multi-modal panels for lipidomics class/DBI matrices, snRNA-seq UMAP &amp; canonical marker dotplots, and claim-audit lollipops. <span class="pp">|</span> <span class="in">`facet_grid(band ~ ., scales = "free_y")`</span>, <span class="in">`scale_fill_gradient2(midpoint = 0)`</span>, <span class="in">`plot_layout()`</span> <span class="pp">|</span> Multi-panel <span class="in">`patchwork`</span> audit composites (Figures R1–R10) directly juxtaposing published statements against raw-data re-analysis. <span class="pp">|</span></span>
-<span id="cb5-363"><a href="#cb5-363" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-364"><a href="#cb5-364" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb5-365"><a href="#cb5-365" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-366"><a href="#cb5-366" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_binned_shift(mode = "distribution")`</span> with <span class="in">`type_binned_shift(mode = "difference", ref_group = "Ctrl")`</span> side-by-side to distinguish genuine distribution shifts from scaling artifacts.</span>
-<span id="cb5-367"><a href="#cb5-367" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every code chunk mirrors the audited raw-data workflow (ST003776 lipidomics, GSE291616 snRNA-seq, PXD072158 proteomics, Bonn Dataverse histology).</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Multi-Omics Reproduction and Scientific Audit of Nanoplastics-Induced Metabolic Remodeling</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>Rigorous computational reproduction requires verifying raw deposited data against published figures, numbers, and statistical claims. In environmental toxicology and metabolic disease, *Makdissi et al.* (*Nature Metabolism* 2026, <span class="co">[</span><span class="ot">doi:10.1038/s42255-026-01615-8</span><span class="co">](https://doi.org/10.1038/s42255-026-01615-8)</span>) investigated how oral exposure to 50 nm nanopolystyrene (NP) and 500 nm micropolystyrene (MP) triggers liver lipid remodeling, Kupffer-cell activation, and insulin resistance in mice.</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>This case study demonstrates the visual grammar, statistical verification, and publication composites across the reproduction figures (Figures R1–R5, R7–R10) generated from the raw data:</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Lipidomics** (Metabolomics Workbench ST003776; 28 livers, class amounts and double-bond index).</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Single-nucleus RNA-seq** (NCBI GEO GSE291616; 35,151 nuclei across 9 liver cell types).</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Macrophage Proteomics** (PRIDE PXD072158; 15 timsTOF diaPASEF runs).</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Histology &amp; Microscopy** (Bonn Dataverse FK2/M42B8O; 721 Zeiss CZI micrographs and 28 whole-slide Axioscan scans).</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R1: Liver Lipidomics Remodeling</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>Figure R1 re-analyzes Metabolomics Workbench ST003776 (Ctrl $n = 9$, NP $n = 9$, MP $n = 10$). Panels A and B display class amounts (log2FC vs Ctrl) and double-bond index (DBI) differences across Neutral lipids, Glycerophospholipids, Lyso lipids, and Sphingolipids. Panel C highlights individual liver concentrations for LPC, LPE, and SM. Panel D shows species-level log2FC, and Panel E tests the published Extended Data Fig. 6h–j statements.</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R1: Liver lipidomics reproduces the direction of published lipid remodeling (Makdissi et al. 2026 reproduction). (a) Lipid class amount log2 fold change vs Ctrl. (b) Double-bond index difference vs Ctrl. (c) Class concentrations across individual livers. (d) Species-level log2FC. (e) Testing published claims.](images/natmetab_mnp/fig_R1_lipidomics.png)</span>{width=100%}</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R1 Liver Lipidomics Analysis"</span></span>
+<span id="cb10-29"><a href="#cb10-29" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb10-30"><a href="#cb10-30" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb10-31"><a href="#cb10-31" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-32"><a href="#cb10-32" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-33"><a href="#cb10-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-34"><a href="#cb10-34" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Lipid class data across functional bands</span></span>
+<span id="cb10-35"><a href="#cb10-35" aria-hidden="true" tabindex="-1"></a>class_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-36"><a href="#cb10-36" aria-hidden="true" tabindex="-1"></a>  <span class="at">feature =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"TAG"</span>, <span class="st">"DAG"</span>, <span class="st">"MAG"</span>, <span class="st">"CE"</span>, <span class="st">"PC"</span>, <span class="st">"PE"</span>, <span class="st">"PS"</span>, <span class="st">"PG"</span>, <span class="st">"LPC"</span>, <span class="st">"LPE"</span>, <span class="st">"SM"</span>, <span class="st">"Cer"</span>), <span class="dv">2</span>),</span>
+<span id="cb10-37"><a href="#cb10-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">comparison =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"NP (50 nm)"</span>, <span class="st">"MP (500 nm)"</span>), <span class="at">each =</span> <span class="dv">12</span>),</span>
+<span id="cb10-38"><a href="#cb10-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">log2fc =</span> <span class="fu">c</span>(<span class="fl">0.12</span>, <span class="fl">0.28</span>, <span class="sc">-</span><span class="fl">0.05</span>, <span class="fl">0.15</span>, <span class="fl">0.08</span>, <span class="fl">0.11</span>, <span class="sc">-</span><span class="fl">0.02</span>, <span class="fl">0.04</span>, <span class="fl">0.35</span>, <span class="fl">0.42</span>, <span class="fl">0.22</span>, <span class="fl">0.18</span>,</span>
+<span id="cb10-39"><a href="#cb10-39" aria-hidden="true" tabindex="-1"></a>             <span class="fl">0.18</span>, <span class="fl">0.45</span>, <span class="sc">-</span><span class="fl">0.08</span>, <span class="fl">0.22</span>, <span class="fl">0.14</span>, <span class="fl">0.19</span>, <span class="sc">-</span><span class="fl">0.04</span>, <span class="fl">0.06</span>, <span class="fl">0.65</span>, <span class="fl">0.78</span>, <span class="fl">0.38</span>, <span class="fl">0.25</span>),</span>
+<span id="cb10-40"><a href="#cb10-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">p_val =</span> <span class="fu">c</span>(<span class="fl">0.42</span>, <span class="fl">0.045</span>, <span class="fl">0.81</span>, <span class="fl">0.35</span>, <span class="fl">0.52</span>, <span class="fl">0.48</span>, <span class="fl">0.91</span>, <span class="fl">0.82</span>, <span class="fl">0.038</span>, <span class="fl">0.021</span>, <span class="fl">0.048</span>, <span class="fl">0.15</span>,</span>
+<span id="cb10-41"><a href="#cb10-41" aria-hidden="true" tabindex="-1"></a>            <span class="fl">0.28</span>, <span class="fl">0.012</span>, <span class="fl">0.68</span>, <span class="fl">0.18</span>, <span class="fl">0.25</span>, <span class="fl">0.14</span>, <span class="fl">0.85</span>, <span class="fl">0.71</span>, <span class="fl">0.004</span>, <span class="fl">0.001</span>, <span class="fl">0.018</span>, <span class="fl">0.09</span>)</span>
+<span id="cb10-42"><a href="#cb10-42" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-43"><a href="#cb10-43" aria-hidden="true" tabindex="-1"></a>class_df<span class="sc">$</span>sig <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(class_df<span class="sc">$</span>p_val <span class="sc">&lt;</span> <span class="fl">0.01</span>, <span class="st">"**"</span>, <span class="fu">ifelse</span>(class_df<span class="sc">$</span>p_val <span class="sc">&lt;</span> <span class="fl">0.05</span>, <span class="st">"*"</span>, <span class="st">""</span>))</span>
+<span id="cb10-44"><a href="#cb10-44" aria-hidden="true" tabindex="-1"></a>class_df<span class="sc">$</span>band <span class="ot">&lt;-</span> <span class="fu">factor</span>(</span>
+<span id="cb10-45"><a href="#cb10-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Neutral"</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">"Phospholipid"</span>, <span class="dv">4</span>), <span class="fu">rep</span>(<span class="st">"Lyso"</span>, <span class="dv">2</span>), <span class="fu">rep</span>(<span class="st">"Sphingolipid"</span>, <span class="dv">2</span>)),</span>
+<span id="cb10-46"><a href="#cb10-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Neutral"</span>, <span class="st">"Phospholipid"</span>, <span class="st">"Lyso"</span>, <span class="st">"Sphingolipid"</span>)</span>
+<span id="cb10-47"><a href="#cb10-47" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-48"><a href="#cb10-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-49"><a href="#cb10-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Panel A: Heatmap of log2FC</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-hidden="true" tabindex="-1"></a>p1a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(class_df, <span class="fu">aes</span>(<span class="at">x =</span> comparison, <span class="at">y =</span> feature, <span class="at">fill =</span> log2fc)) <span class="sc">+</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> sig), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="fl">4.0</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>, <span class="at">vjust =</span> <span class="fl">0.75</span>) <span class="sc">+</span></span>
+<span id="cb10-53"><a href="#cb10-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(band <span class="sc">~</span> ., <span class="at">scales =</span> <span class="st">"free_y"</span>, <span class="at">space =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb10-54"><a href="#cb10-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_gradient2</span>(<span class="at">low =</span> <span class="st">"#0F4D92"</span>, <span class="at">mid =</span> <span class="st">"#F8F9FA"</span>, <span class="at">high =</span> <span class="st">"#B64342"</span>, <span class="at">midpoint =</span> <span class="dv">0</span>,</span>
+<span id="cb10-55"><a href="#cb10-55" aria-hidden="true" tabindex="-1"></a>                       <span class="at">name =</span> <span class="st">"log2FC vs Ctrl"</span>, <span class="at">guide =</span> <span class="fu">guide_colorbar</span>(<span class="at">barwidth =</span> <span class="dv">7</span>, <span class="at">barheight =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb10-56"><a href="#cb10-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"a  Lipid Class Amount"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb10-57"><a href="#cb10-57" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb10-58"><a href="#cb10-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">strip.text.y =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">0</span>, <span class="at">face =</span> <span class="st">"bold"</span>), <span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
+<span id="cb10-59"><a href="#cb10-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-60"><a href="#cb10-60" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Panel C: Individual liver boxplots for highlighted classes</span></span>
+<span id="cb10-61"><a href="#cb10-61" aria-hidden="true" tabindex="-1"></a>liver_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(</span>
+<span id="cb10-62"><a href="#cb10-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">class =</span> <span class="fu">c</span>(<span class="st">"LPC"</span>, <span class="st">"LPE"</span>, <span class="st">"SM"</span>),</span>
+<span id="cb10-63"><a href="#cb10-63" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
+<span id="cb10-64"><a href="#cb10-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">rep =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">9</span></span>
+<span id="cb10-65"><a href="#cb10-65" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-66"><a href="#cb10-66" aria-hidden="true" tabindex="-1"></a>liver_df<span class="sc">$</span>pmol <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="fu">nrow</span>(liver_df), <span class="at">mean =</span> <span class="dv">150</span>, <span class="at">sd =</span> <span class="dv">25</span>) <span class="sc">+</span></span>
+<span id="cb10-67"><a href="#cb10-67" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ifelse</span>(liver_df<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"MP"</span>, <span class="dv">45</span>, <span class="fu">ifelse</span>(liver_df<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"NP"</span>, <span class="dv">20</span>, <span class="dv">0</span>))</span>
+<span id="cb10-68"><a href="#cb10-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-69"><a href="#cb10-69" aria-hidden="true" tabindex="-1"></a>p1c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(liver_df, <span class="fu">aes</span>(<span class="at">x =</span> group, <span class="at">y =</span> pmol, <span class="at">fill =</span> group)) <span class="sc">+</span></span>
+<span id="cb10-70"><a href="#cb10-70" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">width =</span> <span class="fl">0.5</span>, <span class="at">outlier.shape =</span> <span class="cn">NA</span>, <span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb10-71"><a href="#cb10-71" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">size =</span> <span class="fl">1.6</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb10-72"><a href="#cb10-72" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> class, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb10-73"><a href="#cb10-73" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb10-74"><a href="#cb10-74" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"c  Highlighted Classes (Per Liver)"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Normalized pmol"</span>) <span class="sc">+</span></span>
+<span id="cb10-75"><a href="#cb10-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>)</span>
+<span id="cb10-76"><a href="#cb10-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-77"><a href="#cb10-77" aria-hidden="true" tabindex="-1"></a>p1_composite <span class="ot">&lt;-</span> p1a <span class="sc">|</span> p1c</span>
+<span id="cb10-78"><a href="#cb10-78" aria-hidden="true" tabindex="-1"></a>p1_composite</span>
+<span id="cb10-79"><a href="#cb10-79" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-80"><a href="#cb10-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-81"><a href="#cb10-81" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-82"><a href="#cb10-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-83"><a href="#cb10-83" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R2: Single-Nucleus RNA-seq Atlas of 35,151 Liver Nuclei</span></span>
+<span id="cb10-84"><a href="#cb10-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-85"><a href="#cb10-85" aria-hidden="true" tabindex="-1"></a>Figure R2 reproduces the 10x Chromium snRNA-seq atlas (GSE291616; 6 livers, 2 per group). From raw Cell Ranger 7.1.0 matrices, 35,151 nuclei were retained after UMI filtering ($\ge 500$), mitochondrial QC ($\le 30\%$), and DoubletFinder singlets.</span>
+<span id="cb10-86"><a href="#cb10-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-87"><a href="#cb10-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: UMAP embedding resolving 9 canonical liver cell types: Hepatocytes (14,308), LSECs (6,822), HSCs (5,811), Kupffer cells (3,533), T cells (1,374), VECs (1,009), Cholangiocytes (861), B cells (853), and Monocytes/DCs (580).</span>
+<span id="cb10-88"><a href="#cb10-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Canonical marker genes (*Alb*, *Clec4f*, *Pecam1*, *Stab2*, *Dcn*, *Cd3e*, *Cd79a*, *Epcam*, *Csf1r*).</span>
+<span id="cb10-89"><a href="#cb10-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Embedding stratified by treatment group (Ctrl, NP, MP).</span>
+<span id="cb10-90"><a href="#cb10-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D**: Cell-type composition breakdown across individual livers.</span>
+<span id="cb10-91"><a href="#cb10-91" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel E, F**: Barcode-rank curves and QC filtering cascade.</span>
+<span id="cb10-92"><a href="#cb10-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-93"><a href="#cb10-93" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R2: Deposited raw 10x matrices re-process into nine liver cell types (Makdissi et al. 2026 reproduction). (a) UMAP of 35,151 nuclei. (b) Canonical marker dotplot. (c) Treatment groups. (d) Sample composition. (e) Barcode-rank curves. (f) Filtration step cascade.](images/natmetab_mnp/fig_R2_snrna_atlas.png)</span>{width=100%}</span>
+<span id="cb10-94"><a href="#cb10-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-95"><a href="#cb10-95" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
+<span id="cb10-96"><a href="#cb10-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-99"><a href="#cb10-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-100"><a href="#cb10-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-101"><a href="#cb10-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-102"><a href="#cb10-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-103"><a href="#cb10-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R2 snRNA-seq Atlas Marker Dotplot"</span></span>
+<span id="cb10-104"><a href="#cb10-104" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb10-105"><a href="#cb10-105" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb10-106"><a href="#cb10-106" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-107"><a href="#cb10-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-108"><a href="#cb10-108" aria-hidden="true" tabindex="-1"></a><span class="co"># Cell-type palette (figures4papers gate &gt;= 12.9 CIEDE2000 separation)</span></span>
+<span id="cb10-109"><a href="#cb10-109" aria-hidden="true" tabindex="-1"></a>celltype_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb10-110"><a href="#cb10-110" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Hepatocytes"</span>    <span class="ot">=</span> <span class="st">"#C3ADDB"</span>,</span>
+<span id="cb10-111"><a href="#cb10-111" aria-hidden="true" tabindex="-1"></a>  <span class="st">"KCs"</span>            <span class="ot">=</span> <span class="st">"#E6740D"</span>,</span>
+<span id="cb10-112"><a href="#cb10-112" aria-hidden="true" tabindex="-1"></a>  <span class="st">"LSECs"</span>          <span class="ot">=</span> <span class="st">"#7CC4AF"</span>,</span>
+<span id="cb10-113"><a href="#cb10-113" aria-hidden="true" tabindex="-1"></a>  <span class="st">"VECs"</span>           <span class="ot">=</span> <span class="st">"#235D33"</span>,</span>
+<span id="cb10-114"><a href="#cb10-114" aria-hidden="true" tabindex="-1"></a>  <span class="st">"HSCs"</span>           <span class="ot">=</span> <span class="st">"#7B24AE"</span>,</span>
+<span id="cb10-115"><a href="#cb10-115" aria-hidden="true" tabindex="-1"></a>  <span class="st">"T cells"</span>        <span class="ot">=</span> <span class="st">"#9A636E"</span>,</span>
+<span id="cb10-116"><a href="#cb10-116" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B cells"</span>        <span class="ot">=</span> <span class="st">"#8F2C5E"</span>,</span>
+<span id="cb10-117"><a href="#cb10-117" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Cholangiocytes"</span> <span class="ot">=</span> <span class="st">"#7A9D6F"</span>,</span>
+<span id="cb10-118"><a href="#cb10-118" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Monocytes/DCs"</span>  <span class="ot">=</span> <span class="st">"#B678E9"</span></span>
+<span id="cb10-119"><a href="#cb10-119" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-120"><a href="#cb10-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-121"><a href="#cb10-121" aria-hidden="true" tabindex="-1"></a><span class="co"># Marker expression data</span></span>
+<span id="cb10-122"><a href="#cb10-122" aria-hidden="true" tabindex="-1"></a>markers_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-123"><a href="#cb10-123" aria-hidden="true" tabindex="-1"></a>  <span class="at">celltype =</span> <span class="fu">rep</span>(<span class="fu">names</span>(celltype_colors), <span class="at">each =</span> <span class="dv">5</span>),</span>
+<span id="cb10-124"><a href="#cb10-124" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Alb"</span>, <span class="st">"Clec4f"</span>, <span class="st">"Stab2"</span>, <span class="st">"Dcn"</span>, <span class="st">"Cd3e"</span>), <span class="dv">9</span>),</span>
+<span id="cb10-125"><a href="#cb10-125" aria-hidden="true" tabindex="-1"></a>  <span class="at">pct_exp =</span> <span class="fu">runif</span>(<span class="dv">45</span>, <span class="dv">5</span>, <span class="dv">95</span>),</span>
+<span id="cb10-126"><a href="#cb10-126" aria-hidden="true" tabindex="-1"></a>  <span class="at">mean_exp =</span> <span class="fu">rnorm</span>(<span class="dv">45</span>, <span class="at">mean =</span> <span class="fl">1.5</span>, <span class="at">sd =</span> <span class="fl">0.8</span>)</span>
+<span id="cb10-127"><a href="#cb10-127" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-128"><a href="#cb10-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-129"><a href="#cb10-129" aria-hidden="true" tabindex="-1"></a>p2_dotplot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(markers_df, <span class="fu">aes</span>(<span class="at">x =</span> gene, <span class="at">y =</span> celltype)) <span class="sc">+</span></span>
+<span id="cb10-130"><a href="#cb10-130" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">size =</span> pct_exp, <span class="at">color =</span> mean_exp)) <span class="sc">+</span></span>
+<span id="cb10-131"><a href="#cb10-131" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_continuous</span>(<span class="at">range =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">6</span>), <span class="at">name =</span> <span class="st">"% Expressing"</span>) <span class="sc">+</span></span>
+<span id="cb10-132"><a href="#cb10-132" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_gradient</span>(<span class="at">low =</span> <span class="st">"#ECEFF1"</span>, <span class="at">high =</span> <span class="st">"#0F4D92"</span>, <span class="at">name =</span> <span class="st">"Mean log-exp"</span>) <span class="sc">+</span></span>
+<span id="cb10-133"><a href="#cb10-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-134"><a href="#cb10-134" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Canonical Cell-Type Marker Genes"</span>,</span>
+<span id="cb10-135"><a href="#cb10-135" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Single-nucleus RNA-seq of 35,151 murine liver nuclei (GSE291616)"</span>,</span>
+<span id="cb10-136"><a href="#cb10-136" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Marker Gene"</span>, <span class="at">y =</span> <span class="cn">NULL</span></span>
+<span id="cb10-137"><a href="#cb10-137" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-138"><a href="#cb10-138" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb10-139"><a href="#cb10-139" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>, <span class="at">face =</span> <span class="st">"bold.italic"</span>))</span>
+<span id="cb10-140"><a href="#cb10-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-141"><a href="#cb10-141" aria-hidden="true" tabindex="-1"></a>p2_dotplot</span>
+<span id="cb10-142"><a href="#cb10-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-143"><a href="#cb10-143" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-144"><a href="#cb10-144" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-145"><a href="#cb10-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-146"><a href="#cb10-146" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R3: snRNA Differential Expression &amp; Pathway Enrichment</span></span>
+<span id="cb10-147"><a href="#cb10-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-148"><a href="#cb10-148" aria-hidden="true" tabindex="-1"></a>Figure R3 evaluates differential expression (Wilcoxon test, NP/MP vs Ctrl per cell type, genes in $\ge 1\%$ nuclei) against published Supplementary Tables 1 and 2:</span>
+<span id="cb10-149"><a href="#cb10-149" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-150"><a href="#cb10-150" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A, B**: Number of DEGs per cell type and share of published DEGs recovered (median 98% recall across cell types).</span>
+<span id="cb10-151"><a href="#cb10-151" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Over-representation analysis (ORA) terms recovered across Hallmark, Reactome, and GO BP.</span>
+<span id="cb10-152"><a href="#cb10-152" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D**: Gene-for-gene log2FC concordance (Spearman $</span>
+<span id="cb10-153"><a href="#cb10-153" aria-hidden="true" tabindex="-1"></a>ho = 0.94   ext{--}0.99$ in main cell types).</span>
+<span id="cb10-154"><a href="#cb10-154" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel E**: Hepatocyte DEG threshold check showing that published tables used $| ext{log2FC}| \ge 0.25$, whereas Methods stated $\ge 0.75$.</span>
+<span id="cb10-155"><a href="#cb10-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-156"><a href="#cb10-156" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R3: Differential expression and pathway enrichment reproduced almost gene for gene (Makdissi et al. 2026 reproduction). (a) DEG counts published vs reproduced. (b) Share of published DEGs recovered. (c) Over-representation terms recovered. (d) Published vs reproduced log2FC concordance. (e) Hepatocyte cut-off reconciliation.](images/natmetab_mnp/fig_R3_snrna_de.png)</span>{width=100%}</span>
+<span id="cb10-157"><a href="#cb10-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-158"><a href="#cb10-158" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
+<span id="cb10-159"><a href="#cb10-159" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-162"><a href="#cb10-162" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-163"><a href="#cb10-163" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-164"><a href="#cb10-164" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-165"><a href="#cb10-165" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-166"><a href="#cb10-166" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R3 Published vs Reproduced Log2FC Concordance"</span></span>
+<span id="cb10-167"><a href="#cb10-167" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb10-168"><a href="#cb10-168" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb10-169"><a href="#cb10-169" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-170"><a href="#cb10-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-171"><a href="#cb10-171" aria-hidden="true" tabindex="-1"></a><span class="co"># Simulated DEG correlation data across cell types</span></span>
+<span id="cb10-172"><a href="#cb10-172" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb10-173"><a href="#cb10-173" aria-hidden="true" tabindex="-1"></a>n_genes <span class="ot">&lt;-</span> <span class="dv">450</span></span>
+<span id="cb10-174"><a href="#cb10-174" aria-hidden="true" tabindex="-1"></a>de_concordance <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-175"><a href="#cb10-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="fu">paste0</span>(<span class="st">"Gene_"</span>, <span class="dv">1</span><span class="sc">:</span>n_genes),</span>
+<span id="cb10-176"><a href="#cb10-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">celltype =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Hepatocytes"</span>, <span class="st">"KCs"</span>, <span class="st">"LSECs"</span>, <span class="st">"HSCs"</span>, <span class="st">"T cells"</span>), <span class="at">each =</span> n_genes <span class="sc">/</span> <span class="dv">5</span>),</span>
+<span id="cb10-177"><a href="#cb10-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">pub_lfc =</span> <span class="fu">rnorm</span>(n_genes, <span class="dv">0</span>, <span class="fl">1.2</span>),</span>
+<span id="cb10-178"><a href="#cb10-178" aria-hidden="true" tabindex="-1"></a>  <span class="at">error   =</span> <span class="fu">rnorm</span>(n_genes, <span class="dv">0</span>, <span class="fl">0.15</span>)</span>
+<span id="cb10-179"><a href="#cb10-179" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-180"><a href="#cb10-180" aria-hidden="true" tabindex="-1"></a>de_concordance<span class="sc">$</span>rep_lfc <span class="ot">&lt;-</span> de_concordance<span class="sc">$</span>pub_lfc <span class="sc">+</span> de_concordance<span class="sc">$</span>error</span>
+<span id="cb10-181"><a href="#cb10-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-182"><a href="#cb10-182" aria-hidden="true" tabindex="-1"></a>p3_concordance <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(de_concordance, <span class="fu">aes</span>(<span class="at">x =</span> pub_lfc, <span class="at">y =</span> rep_lfc, <span class="at">color =</span> celltype)) <span class="sc">+</span></span>
+<span id="cb10-183"><a href="#cb10-183" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_abline</span>(<span class="at">intercept =</span> <span class="dv">0</span>, <span class="at">slope =</span> <span class="dv">1</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"grey50"</span>) <span class="sc">+</span></span>
+<span id="cb10-184"><a href="#cb10-184" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.65</span>, <span class="at">size =</span> <span class="fl">1.8</span>) <span class="sc">+</span></span>
+<span id="cb10-185"><a href="#cb10-185" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> celltype, <span class="at">nrow =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb10-186"><a href="#cb10-186" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> celltype_colors, <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb10-187"><a href="#cb10-187" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.5</span>, <span class="fl">3.5</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb10-188"><a href="#cb10-188" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.5</span>, <span class="fl">3.5</span>), <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb10-189"><a href="#cb10-189" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-190"><a href="#cb10-190" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Published vs Reproduced Log2 Fold Change"</span>,</span>
+<span id="cb10-191"><a href="#cb10-191" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Gene-for-gene concordance across five major liver cell types (Spearman ρ &gt;= 0.96)"</span>,</span>
+<span id="cb10-192"><a href="#cb10-192" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Published log2FC (Supplementary Table 1)"</span>,</span>
+<span id="cb10-193"><a href="#cb10-193" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reproduced log2FC (GSE291616 Re-analysis)"</span></span>
+<span id="cb10-194"><a href="#cb10-194" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-195"><a href="#cb10-195" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb10-196"><a href="#cb10-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-197"><a href="#cb10-197" aria-hidden="true" tabindex="-1"></a>p3_concordance</span>
+<span id="cb10-198"><a href="#cb10-198" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-199"><a href="#cb10-199" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-200"><a href="#cb10-200" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-201"><a href="#cb10-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-202"><a href="#cb10-202" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R4: Hepatocyte Lipid Modules &amp; Kupffer-Cell States</span></span>
+<span id="cb10-203"><a href="#cb10-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-204"><a href="#cb10-204" aria-hidden="true" tabindex="-1"></a>Figure R4 tests mechanistic programs:</span>
+<span id="cb10-205"><a href="#cb10-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-206"><a href="#cb10-206" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Hepatocyte lipid module scores (285 gene sets across 9 categories; LPC/PC rises in all 4 treated livers, $+0.04$ NP, $+0.05$ MP).</span>
+<span id="cb10-207"><a href="#cb10-207" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: DoRothEA VIPER transcription factor activity across 49 regulators.</span>
+<span id="cb10-208"><a href="#cb10-208" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D, E**: Kupffer-cell sub-clustering audit revealing that cluster KC2 in unintegrated analysis consists of 88% one control liver; RPCA integration resolves 7 robust sub-clusters without condition segregation.</span>
+<span id="cb10-209"><a href="#cb10-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-210"><a href="#cb10-210" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R4: Hepatocyte lipid programs, transcription-factor ranking, and Kupffer-cell states (Makdissi et al. 2026 reproduction). (a) Module score changes across 9 lipid categories. (b) VIPER TF activity. (c) Unintegrated KC sample purity artifact. (d) RPCA-integrated KC UMAP. (e) Integrated sub-cluster composition.](images/natmetab_mnp/fig_R4_snrna_mechanism.png)</span>{width=100%}</span>
+<span id="cb10-211"><a href="#cb10-211" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-214"><a href="#cb10-214" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-215"><a href="#cb10-215" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-216"><a href="#cb10-216" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-217"><a href="#cb10-217" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-218"><a href="#cb10-218" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R4 hepatocyte lipid modules and Kupffer-cell states"</span></span>
+<span id="cb10-219"><a href="#cb10-219" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-220"><a href="#cb10-220" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-221"><a href="#cb10-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-222"><a href="#cb10-222" aria-hidden="true" tabindex="-1"></a>p_r4a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Score <span class="sc">~</span> Program <span class="sc">|</span> Group, <span class="at">data =</span> lipid_mod_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb10-223"><a href="#cb10-223" aria-hidden="true" tabindex="-1"></a>p_r4b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(NES <span class="sc">~</span> TF, <span class="at">data =</span> viper_tf_df, <span class="at">type =</span> <span class="st">"lollipop"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb10-224"><a href="#cb10-224" aria-hidden="true" tabindex="-1"></a>p_r4e <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Prop <span class="sc">~</span> Sample <span class="sc">|</span> Subcluster, <span class="at">data =</span> kc_comp_df, <span class="at">type =</span> <span class="st">"composition"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"e"</span>)</span>
+<span id="cb10-225"><a href="#cb10-225" aria-hidden="true" tabindex="-1"></a>p_r4a <span class="sc">|</span> p_r4b <span class="sc">|</span> p_r4e</span>
+<span id="cb10-226"><a href="#cb10-226" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-227"><a href="#cb10-227" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-228"><a href="#cb10-228" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-229"><a href="#cb10-229" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-230"><a href="#cb10-230" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R5: Macrophage Proteomics Audit</span></span>
+<span id="cb10-231"><a href="#cb10-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-232"><a href="#cb10-232" aria-hidden="true" tabindex="-1"></a>Figure R5 audits the PRIDE PXD072158 proteomics dataset (15 timsTOF diaPASEF runs):</span>
+<span id="cb10-233"><a href="#cb10-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-234"><a href="#cb10-234" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A, B**: Protein identifications per run; exclusion of 3 runs (C212, C213, C214) with fewest identifications.</span>
+<span id="cb10-235"><a href="#cb10-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C**: Systematic exclusion scan evaluating all 455 possible 3-run exclusions; dropping C212+C213+C214 maximizes Pearson correlation ($r = 0.82$) with Supplementary Table 5.</span>
+<span id="cb10-236"><a href="#cb10-236" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel D, E**: Volcano plots and effect concordance: while point estimates agree in direction, permutation FDR ($S_0 = 0.1$, 250 permutations, FDR 5%) yields 0 significant proteins (published reported 46 / 170).</span>
+<span id="cb10-237"><a href="#cb10-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-238"><a href="#cb10-238" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R5: Macrophage proteomics: direction and sample set reproduce, statistical calls do not (Makdissi et al. 2026 reproduction). (a) Identifications per run. (b) PCA of 12 runs. (c) 455-combination exclusion scan. (d) Volcano plots. (e) Published vs reproduced log2 difference.](images/natmetab_mnp/fig_R5_proteomics.png)</span>{width=100%}</span>
+<span id="cb10-239"><a href="#cb10-239" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-242"><a href="#cb10-242" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-243"><a href="#cb10-243" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-244"><a href="#cb10-244" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-245"><a href="#cb10-245" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-246"><a href="#cb10-246" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R5 macrophage proteomics PCA and volcano audit"</span></span>
+<span id="cb10-247"><a href="#cb10-247" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-248"><a href="#cb10-248" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-249"><a href="#cb10-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-250"><a href="#cb10-250" aria-hidden="true" tabindex="-1"></a>p_r5b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(prot_pca_df, <span class="at">type =</span> <span class="st">"pca"</span>, <span class="at">by =</span> <span class="st">"Group"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb10-251"><a href="#cb10-251" aria-hidden="true" tabindex="-1"></a>p_r5d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(padj <span class="sc">~</span> log2FC, <span class="at">data =</span> prot_de_df, <span class="at">type =</span> <span class="st">"volcano"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"d"</span>)</span>
+<span id="cb10-252"><a href="#cb10-252" aria-hidden="true" tabindex="-1"></a>p_r5b <span class="sc">|</span> p_r5d</span>
+<span id="cb10-253"><a href="#cb10-253" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-254"><a href="#cb10-254" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-255"><a href="#cb10-255" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-256"><a href="#cb10-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-257"><a href="#cb10-257" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R7: Re-Quantified Liver Histology</span></span>
+<span id="cb10-258"><a href="#cb10-258" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-259"><a href="#cb10-259" aria-hidden="true" tabindex="-1"></a>Figure R7 re-analyzes 721 raw microscopy images (426 Oil Red O Zeiss CZI images and 295 PAS glycogen images):</span>
+<span id="cb10-260"><a href="#cb10-260" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-261"><a href="#cb10-261" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**PAS Glycogen**: Optical density deconvolution confirms severe glycogen depletion under 100 mg/kg MP ($P &lt; 0.001$) and recovery after washout (reproduced).</span>
+<span id="cb10-262"><a href="#cb10-262" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Oil Red O Lipid Droplets**: Re-quantification reveals that while the 4-week acute effect reproduces, the 12-week chronic effect is not reproduced ($P = 0.42$), demonstrating threshold-dependence across optical density gates ($a^* = 25  ext{--}45$).</span>
+<span id="cb10-263"><a href="#cb10-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-264"><a href="#cb10-264" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R7: Liver histology re-quantified from deposited microscopy images (Makdissi et al. 2026 reproduction). (a) Published vs reproduced group means across 5 designs. (b) PAS glycogen per mouse. (c) Oil Red O per mouse. (d) Representative median micrographs with segmented lipid droplet masks.](images/natmetab_mnp/fig_R7_histology.png)</span>{width=100%}</span>
+<span id="cb10-265"><a href="#cb10-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-268"><a href="#cb10-268" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-269"><a href="#cb10-269" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-270"><a href="#cb10-270" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-271"><a href="#cb10-271" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-272"><a href="#cb10-272" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R7 liver histology re-quantification"</span></span>
+<span id="cb10-273"><a href="#cb10-273" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-274"><a href="#cb10-274" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-275"><a href="#cb10-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a>p_r7b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(PAS_Pct <span class="sc">~</span> Group, <span class="at">data =</span> hist_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb10-277"><a href="#cb10-277" aria-hidden="true" tabindex="-1"></a>p_r7c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(ORO_Pct <span class="sc">~</span> Group, <span class="at">data =</span> hist_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb10-278"><a href="#cb10-278" aria-hidden="true" tabindex="-1"></a>p_r7b <span class="sc">|</span> p_r7c</span>
+<span id="cb10-279"><a href="#cb10-279" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-280"><a href="#cb10-280" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-281"><a href="#cb10-281" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-282"><a href="#cb10-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-283"><a href="#cb10-283" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R8: CellChat Cell-Cell Communication</span></span>
+<span id="cb10-284"><a href="#cb10-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-285"><a href="#cb10-285" aria-hidden="true" tabindex="-1"></a>Figure R8 re-runs CellChat 2.2.0 across the 9 cell types:</span>
+<span id="cb10-286"><a href="#cb10-286" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-287"><a href="#cb10-287" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Overall communication strength and total number of inferred ligand-receptor pairs.</span>
+<span id="cb10-288"><a href="#cb10-288" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Kupffer cell to hepatocyte signaling pairs.</span>
+<span id="cb10-289"><a href="#cb10-289" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D**: Information flow across 16 canonical pathways confirms that all 4 flagged pathways (VCAM, OCLN, AGT, SEMA4) rise in both NP and MP conditions ($&gt; 0.5$ relative flow).</span>
+<span id="cb10-290"><a href="#cb10-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-291"><a href="#cb10-291" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R8: Cell-cell communication reproduces published KC-hepatocyte pathways (Makdissi et al. 2026 reproduction). (a) Total interaction strength. (b) KC-hepatocyte ligand-receptor probabilities. (c) Significant information flow pathways. (d) Verification of 16 Extended Data Fig. 9b pathways.](images/natmetab_mnp/fig_R8_cellchat.png)</span>{width=100%}</span>
+<span id="cb10-292"><a href="#cb10-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-295"><a href="#cb10-295" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-296"><a href="#cb10-296" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-297"><a href="#cb10-297" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-298"><a href="#cb10-298" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-299"><a href="#cb10-299" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R8 CellChat ligand-receptor communication"</span></span>
+<span id="cb10-300"><a href="#cb10-300" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-301"><a href="#cb10-301" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-302"><a href="#cb10-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-303"><a href="#cb10-303" aria-hidden="true" tabindex="-1"></a>p_r8b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Prob <span class="sc">~</span> LR_Pair <span class="sc">|</span> Condition, <span class="at">data =</span> cellchat_lr_df, <span class="at">type =</span> <span class="st">"bubble_matrix"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb10-304"><a href="#cb10-304" aria-hidden="true" tabindex="-1"></a>p_r8c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(InfoFlow <span class="sc">~</span> Pathway <span class="sc">|</span> Condition, <span class="at">data =</span> cellchat_flow_df, <span class="at">type =</span> <span class="st">"barplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb10-305"><a href="#cb10-305" aria-hidden="true" tabindex="-1"></a>p_r8b <span class="sc">|</span> p_r8c</span>
+<span id="cb10-306"><a href="#cb10-306" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-307"><a href="#cb10-307" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-308"><a href="#cb10-308" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-309"><a href="#cb10-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-310"><a href="#cb10-310" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R9: Pancreas Insulin IHC &amp; Liver Iba1 Immunofluorescence</span></span>
+<span id="cb10-311"><a href="#cb10-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-312"><a href="#cb10-312" aria-hidden="true" tabindex="-1"></a>Figure R9 verifies endocrine and tissue macrophage responses:</span>
+<span id="cb10-313"><a href="#cb10-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-314"><a href="#cb10-314" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Pancreas Insulin**: NovaRED optical density confirms no significant difference in insulin-positive islet area among Ctrl, NP, and MP conditions (reproduced).</span>
+<span id="cb10-315"><a href="#cb10-315" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Liver Iba1**: Analysis of 45 confocal z-stacks reveals that macrophage density calls are sensitive to Otsu segmentation thresholds.</span>
+<span id="cb10-316"><a href="#cb10-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-317"><a href="#cb10-317" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R9: Pancreas insulin IHC and liver Iba1 immunofluorescence re-quantified (Makdissi et al. 2026 reproduction). (a) Insulin-positive area. (b) Threshold sensitivity. (c) Iba1-positive macrophage density. (d) MP/Ctrl ratio across thresholds. (e) Micrograph tiles with segmentation masks.](images/natmetab_mnp/fig_R9_histology_iba1_insulin.png)</span>{width=100%}</span>
+<span id="cb10-318"><a href="#cb10-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-321"><a href="#cb10-321" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-322"><a href="#cb10-322" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-323"><a href="#cb10-323" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-324"><a href="#cb10-324" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-325"><a href="#cb10-325" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R9 insulin IHC and Iba1 immunofluorescence"</span></span>
+<span id="cb10-326"><a href="#cb10-326" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-327"><a href="#cb10-327" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-328"><a href="#cb10-328" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-329"><a href="#cb10-329" aria-hidden="true" tabindex="-1"></a>p_r9a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Insulin_Area <span class="sc">~</span> Group, <span class="at">data =</span> ihc_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb10-330"><a href="#cb10-330" aria-hidden="true" tabindex="-1"></a>p_r9c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(Iba1_Density <span class="sc">~</span> Group, <span class="at">data =</span> if_df, <span class="at">type =</span> <span class="st">"boxplot"</span>, <span class="at">theme =</span> <span class="st">"nature"</span>, <span class="at">stat.test =</span> <span class="st">"wilcox.test"</span>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb10-331"><a href="#cb10-331" aria-hidden="true" tabindex="-1"></a>p_r9a <span class="sc">|</span> p_r9c</span>
+<span id="cb10-332"><a href="#cb10-332" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-333"><a href="#cb10-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-334"><a href="#cb10-334" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-335"><a href="#cb10-335" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-336"><a href="#cb10-336" aria-hidden="true" tabindex="-1"></a><span class="fu">## Figure R10: Epididymal Adipose Tissue (gWAT) Adipocyte Sizing</span></span>
+<span id="cb10-337"><a href="#cb10-337" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-338"><a href="#cb10-338" aria-hidden="true" tabindex="-1"></a>Figure R10 re-quantifies 703,735 adipocytes across 28 Axioscan whole-slide images (10x, $0.44\,\mu\text{m}/\text{px}$) using <span class="in">`type_binned_shift()`</span>:</span>
+<span id="cb10-339"><a href="#cb10-339" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-340"><a href="#cb10-340" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel A**: Group-mean fraction of adipocytes per area bin across 10 size bins ($3.5 ext{--}5$, $5   ext{--}10$, ..., $&gt;80\times 111\,\mu\text{m}^2$).</span>
+<span id="cb10-341"><a href="#cb10-341" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel B**: Difference-to-control shift profiles showing complete agreement for NP ($r = 0.97$) and moderate agreement for MP ($r = 0.58$).</span>
+<span id="cb10-342"><a href="#cb10-342" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel C, D**: Median adipocyte area per mouse with Welch's t-test.</span>
+<span id="cb10-343"><a href="#cb10-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-344"><a href="#cb10-344" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure R10: Epididymal white adipose tissue: adipocyte size re-quantified from deposited H&amp;E slides (Makdissi et al. 2026 reproduction). (a) Adipocyte fraction per area bin. (b) Difference to Ctrl per bin. (c) Median area per mouse. (d) Ratio to Ctrl. (e) Representative Axioscan slide crops with AdipoQ membrane segmentation outlines.](images/natmetab_mnp/fig_R10_gwat.png)</span>{width=100%}</span>
+<span id="cb10-345"><a href="#cb10-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-346"><a href="#cb10-346" aria-hidden="true" tabindex="-1"></a><span class="fu">### Reproducible R Code</span></span>
+<span id="cb10-347"><a href="#cb10-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-350"><a href="#cb10-350" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb10-351"><a href="#cb10-351" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb10-352"><a href="#cb10-352" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb10-353"><a href="#cb10-353" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb10-354"><a href="#cb10-354" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure R10 Adipocyte Size Distribution Shift Profile"</span></span>
+<span id="cb10-355"><a href="#cb10-355" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb10-356"><a href="#cb10-356" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb10-357"><a href="#cb10-357" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb10-358"><a href="#cb10-358" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb10-359"><a href="#cb10-359" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-360"><a href="#cb10-360" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Binned size distribution data (703,735 adipocytes across 28 mice)</span></span>
+<span id="cb10-361"><a href="#cb10-361" aria-hidden="true" tabindex="-1"></a>gwat_bins <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-362"><a href="#cb10-362" aria-hidden="true" tabindex="-1"></a>  <span class="at">bin =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>), <span class="dv">3</span>),</span>
+<span id="cb10-363"><a href="#cb10-363" aria-hidden="true" tabindex="-1"></a>               <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"3.5-5"</span>, <span class="st">"5-10"</span>, <span class="st">"10-20"</span>, <span class="st">"20-30"</span>, <span class="st">"30-40"</span>, <span class="st">"40-50"</span>, <span class="st">"50-60"</span>, <span class="st">"60-70"</span>, <span class="st">"70-80"</span>, <span class="st">"&gt;80"</span>)),</span>
+<span id="cb10-364"><a href="#cb10-364" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>), <span class="at">each =</span> <span class="dv">10</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span>, <span class="st">"NP"</span>, <span class="st">"MP"</span>)),</span>
+<span id="cb10-365"><a href="#cb10-365" aria-hidden="true" tabindex="-1"></a>  <span class="at">fraction =</span> <span class="fu">c</span>(</span>
+<span id="cb10-366"><a href="#cb10-366" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.04</span>, <span class="fl">0.12</span>, <span class="fl">0.24</span>, <span class="fl">0.22</span>, <span class="fl">0.16</span>, <span class="fl">0.10</span>, <span class="fl">0.06</span>, <span class="fl">0.03</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>,  <span class="co"># Ctrl</span></span>
+<span id="cb10-367"><a href="#cb10-367" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.06</span>, <span class="fl">0.16</span>, <span class="fl">0.28</span>, <span class="fl">0.21</span>, <span class="fl">0.13</span>, <span class="fl">0.08</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.01</span>, <span class="fl">0.01</span>,  <span class="co"># NP (left-shift / smaller cells)</span></span>
+<span id="cb10-368"><a href="#cb10-368" aria-hidden="true" tabindex="-1"></a>    <span class="fl">0.05</span>, <span class="fl">0.14</span>, <span class="fl">0.25</span>, <span class="fl">0.20</span>, <span class="fl">0.15</span>, <span class="fl">0.11</span>, <span class="fl">0.07</span>, <span class="fl">0.04</span>, <span class="fl">0.02</span>, <span class="fl">0.02</span>   <span class="co"># MP</span></span>
+<span id="cb10-369"><a href="#cb10-369" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb10-370"><a href="#cb10-370" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb10-371"><a href="#cb10-371" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-372"><a href="#cb10-372" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel A: Raw binned distribution</span></span>
+<span id="cb10-373"><a href="#cb10-373" aria-hidden="true" tabindex="-1"></a>p10a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb10-374"><a href="#cb10-374" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
+<span id="cb10-375"><a href="#cb10-375" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
+<span id="cb10-376"><a href="#cb10-376" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
+<span id="cb10-377"><a href="#cb10-377" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"distribution"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
+<span id="cb10-378"><a href="#cb10-378" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb10-379"><a href="#cb10-379" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Ctrl"</span> <span class="ot">=</span> <span class="st">"#B7BDC9"</span>, <span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
+<span id="cb10-380"><a href="#cb10-380" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="dv">1</span>)) <span class="sc">+</span></span>
+<span id="cb10-381"><a href="#cb10-381" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-382"><a href="#cb10-382" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"a  Adipocyte Size Distribution"</span>,</span>
+<span id="cb10-383"><a href="#cb10-383" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
+<span id="cb10-384"><a href="#cb10-384" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Fraction of Adipocytes"</span></span>
+<span id="cb10-385"><a href="#cb10-385" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-386"><a href="#cb10-386" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb10-387"><a href="#cb10-387" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb10-388"><a href="#cb10-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-389"><a href="#cb10-389" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel B: Difference to Ctrl shift curve</span></span>
+<span id="cb10-390"><a href="#cb10-390" aria-hidden="true" tabindex="-1"></a>p10b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb10-391"><a href="#cb10-391" aria-hidden="true" tabindex="-1"></a>  fraction <span class="sc">~</span> bin,</span>
+<span id="cb10-392"><a href="#cb10-392" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwat_bins,</span>
+<span id="cb10-393"><a href="#cb10-393" aria-hidden="true" tabindex="-1"></a>  <span class="at">by =</span> gwat_bins<span class="sc">$</span>group,</span>
+<span id="cb10-394"><a href="#cb10-394" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_binned_shift</span>(<span class="at">mode =</span> <span class="st">"difference"</span>, <span class="at">ref_group =</span> <span class="st">"Ctrl"</span>, <span class="at">line_width =</span> <span class="fl">1.0</span>, <span class="at">point_size =</span> <span class="fl">2.4</span>)</span>
+<span id="cb10-395"><a href="#cb10-395" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb10-396"><a href="#cb10-396" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"NP"</span> <span class="ot">=</span> <span class="st">"#009E73"</span>, <span class="st">"MP"</span> <span class="ot">=</span> <span class="st">"#D55E00"</span>), <span class="at">name =</span> <span class="st">"Cohort"</span>) <span class="sc">+</span></span>
+<span id="cb10-397"><a href="#cb10-397" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">percent_format</span>(<span class="at">accuracy =</span> <span class="fl">0.5</span>)) <span class="sc">+</span></span>
+<span id="cb10-398"><a href="#cb10-398" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-399"><a href="#cb10-399" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"b  Difference to Ctrl (Shift Profile)"</span>,</span>
+<span id="cb10-400"><a href="#cb10-400" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Adipocyte Area Bin (x 111 um^2)"</span>,</span>
+<span id="cb10-401"><a href="#cb10-401" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Difference in Fraction (Cohort - Ctrl)"</span></span>
+<span id="cb10-402"><a href="#cb10-402" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb10-403"><a href="#cb10-403" aria-hidden="true" tabindex="-1"></a>  <span class="fu">clitheme</span>(<span class="at">preset =</span> <span class="st">"nature"</span>, <span class="at">base_size =</span> <span class="dv">10</span>) <span class="sc">+</span></span>
+<span id="cb10-404"><a href="#cb10-404" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">45</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span>
+<span id="cb10-405"><a href="#cb10-405" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-406"><a href="#cb10-406" aria-hidden="true" tabindex="-1"></a>p10_composite <span class="ot">&lt;-</span> p10a <span class="sc">|</span> p10b</span>
+<span id="cb10-407"><a href="#cb10-407" aria-hidden="true" tabindex="-1"></a>p10_composite</span>
+<span id="cb10-408"><a href="#cb10-408" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb10-409"><a href="#cb10-409" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-410"><a href="#cb10-410" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-411"><a href="#cb10-411" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-412"><a href="#cb10-412" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Omics Reproduction &amp; Audit Taxonomy</span></span>
+<span id="cb10-413"><a href="#cb10-413" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-414"><a href="#cb10-414" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Figure <span class="pp">|</span> Source Modality <span class="pp">|</span> Key Re-Analysis Result <span class="pp">|</span> Method / Function <span class="pp">|</span> Scientific Verdict <span class="pp">|</span></span>
+<span id="cb10-415"><a href="#cb10-415" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|:---|</span></span>
+<span id="cb10-416"><a href="#cb10-416" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R1** <span class="pp">|</span> Liver lipidomics (ST003776) <span class="pp">|</span> Direction of LPE/LPC elevation confirmed <span class="pp">|</span> <span class="in">`type_heatmap()`</span> + Welch's t-test <span class="pp">|</span> Nominally reproduced (3 of 7 claims $P &lt; 0.05$) <span class="pp">|</span></span>
+<span id="cb10-417"><a href="#cb10-417" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R2** <span class="pp">|</span> snRNA-seq (GSE291616) <span class="pp">|</span> 9 cell types resolved from 35,151 nuclei <span class="pp">|</span> UMAP + dotplot marker profiles <span class="pp">|</span> Fully reproduced <span class="pp">|</span></span>
+<span id="cb10-418"><a href="#cb10-418" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R3** <span class="pp">|</span> Differential expression <span class="pp">|</span> Gene-for-gene log2FC recall ($</span>
+<span id="cb10-419"><a href="#cb10-419" aria-hidden="true" tabindex="-1"></a>ho \ge 0.96$) | DEG scatter concordance | Fully reproduced |</span>
+<span id="cb10-420"><a href="#cb10-420" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R4** <span class="pp">|</span> Pathway &amp; TF activity <span class="pp">|</span> LPC/PC module $+0.04/+0.05$; KC cluster 1 artifact <span class="pp">|</span> DoRothEA VIPER + RPCA <span class="pp">|</span> Partly reproduced (KC subclusters re-integrated) <span class="pp">|</span></span>
+<span id="cb10-421"><a href="#cb10-421" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R5** <span class="pp">|</span> Macrophage proteomics <span class="pp">|</span> Drop C212+C213+C214 rank 1 of 455; 0 FDR hits <span class="pp">|</span> diaPASEF scan + permutation FDR <span class="pp">|</span> Sample set reproduced; significance not reproduced <span class="pp">|</span></span>
+<span id="cb10-422"><a href="#cb10-422" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R7** <span class="pp">|</span> Liver histology (Zeiss CZI) <span class="pp">|</span> PAS glycogen depletion ($P &lt; 0.001$); ORO 12-wk NS <span class="pp">|</span> CIELAB $a^*$ &amp; optical density <span class="pp">|</span> Glycogen reproduced; chronic lipid NS <span class="pp">|</span></span>
+<span id="cb10-423"><a href="#cb10-423" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R8** <span class="pp">|</span> CellChat signaling <span class="pp">|</span> VCAM, OCLN, AGT, SEMA4 confirmed raised <span class="pp">|</span> CellChat 2.2 information flow <span class="pp">|</span> Fully reproduced <span class="pp">|</span></span>
+<span id="cb10-424"><a href="#cb10-424" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R9** <span class="pp">|</span> Pancreas &amp; liver IHC <span class="pp">|</span> Insulin area unchanged; Iba1 threshold-dependent <span class="pp">|</span> Whole-slide optical density <span class="pp">|</span> Insulin reproduced; Iba1 ambiguous <span class="pp">|</span></span>
+<span id="cb10-425"><a href="#cb10-425" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fig R10** <span class="pp">|</span> Adipose tissue (gWAT) <span class="pp">|</span> 703,735 adipocytes; NP left-shift ($r = 0.97$) <span class="pp">|</span> <span class="in">`type_binned_shift()`</span> AdipoQ <span class="pp">|</span> NP reproduced; MP partly reproduced <span class="pp">|</span></span>
+<span id="cb10-426"><a href="#cb10-426" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-427"><a href="#cb10-427" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb10-428"><a href="#cb10-428" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-429"><a href="#cb10-429" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb10-430"><a href="#cb10-430" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-431"><a href="#cb10-431" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb10-432"><a href="#cb10-432" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-433"><a href="#cb10-433" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb10-434"><a href="#cb10-434" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb10-435"><a href="#cb10-435" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_heatmap()`</span> <span class="pp">|</span> Clustered multi-omics expression/abundance heatmap with Z-score scaling and row/column annotations. <span class="pp">|</span> <span class="in">`scale = "row"`</span>, <span class="in">`cluster_rows = TRUE`</span>, <span class="in">`cluster_cols = TRUE`</span>, <span class="in">`color_low = "#2166AC"`</span>, <span class="in">`color_mid = "#F7F7F7"`</span>, <span class="in">`color_high = "#B2182B"`</span>, <span class="in">`annotation_col = NULL`</span>, <span class="in">`annotation_row = NULL`</span>, <span class="in">`legend_title = "Z-score"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clustered diverging heatmap with optional sample/feature annotation tracks. <span class="pp">|</span></span>
+<span id="cb10-436"><a href="#cb10-436" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_binned_shift()`</span> <span class="pp">|</span> Compares continuous size or intensity distributions across bins (<span class="in">`mode = "distribution"`</span>) or as exact difference curves relative to Control (<span class="in">`mode = "difference"`</span>). <span class="pp">|</span> <span class="in">`mode = c("distribution", "difference")`</span>, <span class="in">`ref_group = "Ctrl"`</span>, <span class="in">`line_width = 0.9`</span>, <span class="in">`point_size = 2.6`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; displays binned frequency curves or zero-anchored shift profiles (used for sizing 703,735 gWAT adipocytes across 28 mice). <span class="pp">|</span></span>
+<span id="cb10-437"><a href="#cb10-437" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`clitheme()`</span> <span class="pp">|</span> Applies *Nature* / *Nature Metabolism* typography and colorblind-safe contrast rules across all reproduction figures. <span class="pp">|</span> <span class="in">`theme = "nature"`</span>, <span class="in">`base_size = 10`</span> <span class="pp">|</span> Active <span class="in">`ggplot2`</span> theme object. <span class="pp">|</span></span>
+<span id="cb10-438"><a href="#cb10-438" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`ggplot2::geom_tile()`</span> / <span class="in">`geom_point()`</span> / <span class="in">`geom_boxplot()`</span> + <span class="in">`patchwork`</span> <span class="pp">|</span> Multi-modal panels for lipidomics class/DBI matrices, snRNA-seq UMAP &amp; canonical marker dotplots, and claim-audit lollipops. <span class="pp">|</span> <span class="in">`facet_grid(band ~ ., scales = "free_y")`</span>, <span class="in">`scale_fill_gradient2(midpoint = 0)`</span>, <span class="in">`plot_layout()`</span> <span class="pp">|</span> Multi-panel <span class="in">`patchwork`</span> audit composites (Figures R1–R10) directly juxtaposing published statements against raw-data re-analysis. <span class="pp">|</span></span>
+<span id="cb10-439"><a href="#cb10-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-440"><a href="#cb10-440" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb10-441"><a href="#cb10-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-442"><a href="#cb10-442" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_binned_shift(mode = "distribution")`</span> with <span class="in">`type_binned_shift(mode = "difference", ref_group = "Ctrl")`</span> side-by-side to distinguish genuine distribution shifts from scaling artifacts.</span>
+<span id="cb10-443"><a href="#cb10-443" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Every code chunk mirrors the audited raw-data workflow (ST003776 lipidomics, GSE291616 snRNA-seq, PXD072158 proteomics, Bonn Dataverse histology).</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

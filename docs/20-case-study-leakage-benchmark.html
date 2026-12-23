@@ -809,6 +809,33 @@ window.Quarto = {
 <figcaption>Figure 5: Retrospective time-split benchmark frozen at 2014 (a) and individual target score trajectories (b).</figcaption>
 </figure>
 </div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure 5 retrospective time-split benchmark and trajectories</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>p5a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  AUROC <span class="sc">~</span> Model <span class="sc">|</span> Split,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> time_split_df,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_benchmark_bars</span>(<span class="at">ci_low =</span> <span class="st">"CI_lo"</span>, <span class="at">ci_high =</span> <span class="st">"CI_hi"</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"npg"</span>,</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Retrospective Time-Split Benchmark (Frozen 2014)"</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>p5b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Year <span class="sc">|</span> Target,</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> target_traj_df,</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="st">"trajectory"</span>,</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"lancet"</span>,</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Target Score Trajectories Over Time"</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>p5a <span class="sc">|</span> p5b</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </section>
 <section id="pan-disease-generalizability-figure-6" class="level3" data-number="21.5.2">
 <h3 data-number="21.5.2" class="anchored" data-anchor-id="pan-disease-generalizability-figure-6"><span class="header-section-number">21.5.2</span> Pan-Disease Generalizability (Figure 6)</h3>
@@ -818,6 +845,22 @@ window.Quarto = {
 <p><a href="images/leakage_benchmark/fig6_pan_disease.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure 6: Pan-disease cross-validation benchmark across diverse clinical indications."><img src="images/leakage_benchmark/fig6_pan_disease.png" class="img-fluid figure-img" style="width:100.0%" alt="Figure 6: Pan-disease cross-validation benchmark across diverse clinical indications."></a></p>
 <figcaption>Figure 6: Pan-disease cross-validation benchmark across diverse clinical indications.</figcaption>
 </figure>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code: Figure 6 pan-disease cross-validation benchmark</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cliplot</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  AUROC <span class="sc">~</span> Indication <span class="sc">|</span> Pipeline,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> pan_disease_df,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">type_benchmark_bars</span>(<span class="at">ci_low =</span> <span class="st">"CI_lo"</span>, <span class="at">ci_high =</span> <span class="st">"CI_hi"</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme    =</span> <span class="st">"nature"</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette  =</span> <span class="st">"nejm"</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Pan-Disease Cross-Validation Benchmark"</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Leakage-Controlled vs Standard Pipelines Across Clinical Indications"</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 <hr>
 </section>
@@ -1449,337 +1492,384 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Leakage-Controlled Machine Learning &amp; Multi-Omics Target Prioritization</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>This case study demonstrates the replication and grammar specification of publication figures from the leakage-controlled multi-omics drug target prioritization benchmark (*Liu et al.*, *multiomics_paper*).</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>Using the 5-tier data governance architecture, 20,097 protein-coding gene universe, and Open Targets clinical precedence labels, we demonstrate how <span class="in">`cliomicplot`</span> implements attribution plots (<span class="in">`type_attribution()`</span>, <span class="in">`type_shapley()`</span>, <span class="in">`type_stepwise()`</span>), multi-tier benchmark bar charts (<span class="in">`type_benchmark_bars()`</span>), permutation null distribution reference bands, and the open L-frame publication theme (<span class="in">`theme_cli_benchmark()`</span>).</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Study Architecture &amp; 5-Tier Data Governance</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>Machine learning models for drug target prioritization frequently suffer from data leakage and literature confounding:</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**5-Tier Governance Architecture**:</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier B (Biology)**: Genetics, disease transcriptomics, perturbation screens, constraint (<span class="in">`#0F4D92`</span>).</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier D (Druggability)**: AlphaFold structural metrics, cellular localisation, protein family (<span class="in">`#42949E`</span>).</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier A (Research Attention)**: PubMed citation volume, curated network degree, text-mining counts (<span class="in">`#9A4D8E`</span>).</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier C (Clinical Outside Target Disease)**: Approved indications and clinical development outside Atopic Dermatitis (<span class="in">`#E9A6A1`</span>).</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier L (Label-Containing)**: Direct target disease trial evidence and clinical pipeline databases (<span class="in">`#B64342`</span>).</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Programmatic Truth Labels**: Open Targets clinical precedence for Atopic Dermatitis Phase 3+ targets (28 confirmed targets), recording the first trial reach year.</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Rigorous Validation Designs**: 5-fold grouped cross-validation repeated 20 times (LOGO CV over drug target families), retrospective temporal time-splits, and pan-disease cross-fitting.</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 1: Design schematic (a), label audit (b), univariate feature leakage beeswarm (c), and target discovery timeline (d).](images/leakage_benchmark/fig1_design_labels_audit.png)</span>{width=100%}</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### Grammar &amp; Assembly</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1b**: Horizontal bar audit contrasting curated legacy lists against programmatic clinical precedence.</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1c**: Univariate AUROC strip/beeswarm with DeLong 95% confidence intervals and horizontal tier median markers.</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1d**: Timeline scatter plot tracing Phase 3 entry years across target families.</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 1b: Label Audit (Discrepancies Between Hand-Curated and Programmatic Labels)</span></span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>df_audit <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Kept in Label"</span>, <span class="st">"Dropped: Phase &lt;= 2 Only"</span>, </span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"Dropped: Drugged Elsewhere"</span>, <span class="st">"Dropped: Never Drugged"</span>, </span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"Added: AD Phase 3+"</span>),</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(<span class="st">"Kept in Label"</span>, <span class="st">"Dropped: Phase &lt;= 2 Only"</span>, </span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Dropped: Drugged Elsewhere"</span>, <span class="st">"Dropped: Never Drugged"</span>, </span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Added: AD Phase 3+"</span>))),</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">count =</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">6</span>),</span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill_color =</span> <span class="fu">c</span>(<span class="st">"#0F4D92"</span>, <span class="st">"#F6CFCB"</span>, <span class="st">"#E9A6A1"</span>, <span class="st">"#B64342"</span>, <span class="st">"#8BCF8B"</span>)</span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>p_fig1b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_audit, <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> category, <span class="at">fill =</span> fill_color)) <span class="sc">+</span></span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> count), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">26</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of Genes"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Original 34-Gene Label vs. Programmatic Precedence"</span>) <span class="sc">+</span></span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 1c: Univariate Feature Leakage Audit by Governance Tier</span></span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>df_univariate <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">tier =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"L"</span>), <span class="at">each =</span> <span class="dv">25</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"L"</span>)),</span>
-<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.55</span>, <span class="fl">0.04</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.54</span>, <span class="fl">0.03</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.68</span>, <span class="fl">0.06</span>),</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>            <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.72</span>, <span class="fl">0.05</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.94</span>, <span class="fl">0.03</span>))</span>
-<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>p_fig1c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> tier,</span>
-<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_univariate,</span>
-<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"jitter"</span>,</span>
-<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"figures4papers"</span>,</span>
-<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
-<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Per-Feature Leakage Audit Across Governance Tiers"</span>,</span>
-<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Univariate AUROC (Direction-Corrected)"</span>,</span>
-<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Feature Governance Tier"</span></span>
-<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>)</span>
-<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Leakage Decomposition &amp; Exact Shapley Attribution</span></span>
-<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>To isolate how much predictive performance arises from true biology versus leakage mechanisms, the benchmark evaluates the full factorial of 7 mechanisms ($2^7 = 128$ distinct model configurations):</span>
-<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**L**: Label-containing clinical evidence.</span>
-<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**C**: Drug development outside the target disease.</span>
-<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A**: Research attention and publication volume.</span>
-<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**O**: Hand-typed 34-gene training labels.</span>
-<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**U**: Positives forced into candidate gene universe.</span>
-<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Z**: Zero-filling of missing values.</span>
-<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**R**: Ungrouped cross-validation (target family leakage).</span>
-<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 2: Original pipeline reproduction (a), stepwise removal waterfall (b), dual attribution contrast (c), and exact Shapley values (d).](images/leakage_benchmark/fig2_leakage_decomposition.png)</span>{width=100%}</span>
-<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a><span class="fu">### Attribution Mechanics</span></span>
-<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Stepwise Ablation Curve (`style = "stepwise"`)**: Tracks the progressive deterioration of AUROC from 0.990 down to 0.861 as mechanisms are ablated sequentially.</span>
-<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Dual Attribution Contrast (`style = "contrast"`)**: Compares the impact of each mechanism when removed from a fully leaky configuration versus when added to an unaugmented clean configuration.</span>
-<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exact Shapley Values (`style = "shapley"`)**: Calculates the configuration-averaged marginal contribution of each mechanism across all 128 factorial combinations.</span>
-<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 2b: Stepwise Leakage Removal Curve</span></span>
-<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>df_waterfall <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>  <span class="at">step =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"All Mechanisms On"</span>, <span class="st">"− Label Features"</span>, <span class="st">"− Drug Dev. Elsewhere"</span>, </span>
-<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"− Attention Features"</span>, <span class="st">"− 34-Gene Label"</span>, <span class="st">"− Forced Universe"</span>, </span>
-<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"− Zero-Fill"</span>, <span class="st">"Clean Biology"</span>),</span>
-<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a>                <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"All Mechanisms On"</span>, <span class="st">"− Label Features"</span>, <span class="st">"− Drug Dev. Elsewhere"</span>, </span>
-<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"− Attention Features"</span>, <span class="st">"− 34-Gene Label"</span>, <span class="st">"− Forced Universe"</span>, </span>
-<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"− Zero-Fill"</span>, <span class="st">"Clean Biology"</span>)),</span>
-<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc    =</span> <span class="fu">c</span>(<span class="fl">0.990</span>, <span class="fl">0.989</span>, <span class="fl">0.985</span>, <span class="fl">0.951</span>, <span class="fl">0.929</span>, <span class="fl">0.833</span>, <span class="fl">0.842</span>, <span class="fl">0.861</span>),</span>
-<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_lo =</span> <span class="fu">c</span>(<span class="fl">0.982</span>, <span class="fl">0.980</span>, <span class="fl">0.972</span>, <span class="fl">0.910</span>, <span class="fl">0.874</span>, <span class="fl">0.760</span>, <span class="fl">0.782</span>, <span class="fl">0.778</span>),</span>
-<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_hi =</span> <span class="fu">c</span>(<span class="fl">0.997</span>, <span class="fl">0.996</span>, <span class="fl">0.994</span>, <span class="fl">0.981</span>, <span class="fl">0.976</span>, <span class="fl">0.891</span>, <span class="fl">0.897</span>, <span class="fl">0.922</span>)</span>
-<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a>p_fig2b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> step,</span>
-<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_waterfall,</span>
-<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_attribution</span>(</span>
-<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="st">"stepwise"</span>,</span>
-<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line =</span> <span class="fl">0.5</span>,</span>
-<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_low =</span> <span class="st">"auroc_lo"</span>,</span>
-<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_high =</span> <span class="st">"auroc_hi"</span>,</span>
-<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_pos =</span> <span class="st">"#0F4D92"</span>,</span>
-<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size =</span> <span class="fl">4.0</span></span>
-<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
-<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Sequential Removal of Leakage Mechanisms"</span>,</span>
-<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Cross-Validated AUROC (Gradient Boosting)"</span>,</span>
-<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Ablation Step"</span></span>
-<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 2d: Exact Shapley Contributions Across Learners</span></span>
-<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a>df_shapley <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">mechanism =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Label Features (L)"</span>, <span class="st">"Drug Dev. Elsewhere (C)"</span>, </span>
-<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Research Attention (A)"</span>, <span class="st">"34-Gene Label (O)"</span>, </span>
-<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Forced Gene List (U)"</span>, <span class="st">"Ungrouped CV (R)"</span>, </span>
-<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Zero-Fill (Z)"</span>), <span class="dv">2</span>),</span>
-<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a>  <span class="at">shapley   =</span> <span class="fu">c</span>(<span class="fl">0.0318</span>, <span class="fl">0.0195</span>, <span class="fl">0.0279</span>, <span class="fl">0.0294</span>, <span class="fl">0.0211</span>, <span class="fl">0.0034</span>, <span class="sc">-</span><span class="fl">0.0077</span>,</span>
-<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>                <span class="fl">0.0385</span>, <span class="fl">0.0241</span>, <span class="fl">0.0312</span>, <span class="fl">0.0265</span>, <span class="fl">0.0189</span>, <span class="fl">0.0041</span>, <span class="sc">-</span><span class="fl">0.0052</span>),</span>
-<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>  <span class="at">learner   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"hgb"</span>, <span class="st">"lr"</span>), <span class="at">each =</span> <span class="dv">7</span>)</span>
-<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>p_fig2d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>  shapley <span class="sc">~</span> mechanism <span class="sc">|</span> learner,</span>
-<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_shapley,</span>
-<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_attribution</span>(</span>
-<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="st">"shapley"</span>,</span>
-<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line =</span> <span class="dv">0</span>,</span>
-<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">annotate =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">learner_colors =</span> <span class="fu">c</span>(<span class="at">hgb =</span> <span class="st">"#0F4D92"</span>, <span class="at">lr =</span> <span class="st">"#B64342"</span>)</span>
-<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
-<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Shapley Attribution Averaged Over All 128 Set-Ups"</span>,</span>
-<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Leakage Mechanism"</span>,</span>
-<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Marginal Contribution to AUROC"</span></span>
-<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Tier AD Benchmark &amp; Null Bands</span></span>
-<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-166"><a href="#cb5-166" aria-hidden="true" tabindex="-1"></a>Figure 3 presents the primary benchmark of models trained across governance tiers under 5-fold grouped cross-validation:</span>
-<span id="cb5-167"><a href="#cb5-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-168"><a href="#cb5-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-B**: Biology features only.</span>
-<span id="cb5-169"><a href="#cb5-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-D**: Druggability features only.</span>
-<span id="cb5-170"><a href="#cb5-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BD**: Biology + Druggability.</span>
-<span id="cb5-171"><a href="#cb5-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BD+N**: Biology + Druggability + in-fold protein-protein interaction network propagation.</span>
-<span id="cb5-172"><a href="#cb5-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-A**: Research attention features only.</span>
-<span id="cb5-173"><a href="#cb5-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BA**: Biology + Attention.</span>
-<span id="cb5-174"><a href="#cb5-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BDA**: Biology + Druggability + Attention.</span>
-<span id="cb5-175"><a href="#cb5-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-C**: Drug development outside Atopic Dermatitis.</span>
-<span id="cb5-176"><a href="#cb5-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BDAC**: Biology + Druggability + Attention + Outside Indications.</span>
-<span id="cb5-177"><a href="#cb5-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-L / M-ALL**: Models incorporating label-containing features.</span>
-<span id="cb5-178"><a href="#cb5-178" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-179"><a href="#cb5-179" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 3: Tiered model benchmark AUROC with grouped-jackknife CIs and permutation null band (a), log-scale AP lift (b), and cumulative target recovery curves (c).](images/leakage_benchmark/fig3_ad_tier_benchmark.png)</span>{width=100%}</span>
-<span id="cb5-180"><a href="#cb5-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-181"><a href="#cb5-181" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key Visual Features</span></span>
-<span id="cb5-182"><a href="#cb5-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-183"><a href="#cb5-183" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Permutation Null Distribution Band**: Drawn as a neutral shaded horizontal ribbon (<span class="in">`#CFCECE`</span>, alpha = 0.45) spanning $<span class="co">[</span><span class="ot">0.505, 0.549</span><span class="co">]</span>$, denoting empirical chance.</span>
-<span id="cb5-184"><a href="#cb5-184" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Leave-One-Group-Out Jackknife Whiskers**: Black capped whiskers denoting 95% confidence intervals over grouped drug target families.</span>
-<span id="cb5-185"><a href="#cb5-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Logarithmic Scaling for Average Precision Lift**: Captures performance elevation ranging from near-chance ($1.8\times$) up to $700\times$ prevalence lift.</span>
-<span id="cb5-186"><a href="#cb5-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Target Review Budget Curves**: Compares cumulative targets recovered as review capacity scales from $k = 1$ to $5000$ candidate genes.</span>
-<span id="cb5-187"><a href="#cb5-187" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-190"><a href="#cb5-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-191"><a href="#cb5-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-192"><a href="#cb5-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-193"><a href="#cb5-193" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 3a: AUROC Across Model Tiers with Permutation Null Band</span></span>
-<span id="cb5-194"><a href="#cb5-194" aria-hidden="true" tabindex="-1"></a>df_models <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-195"><a href="#cb5-195" aria-hidden="true" tabindex="-1"></a>  <span class="at">feature_set =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"M-B"</span>, <span class="st">"M-D"</span>, <span class="st">"M-BD"</span>, <span class="st">"M-BD+N"</span>, <span class="st">"M-A"</span>, <span class="st">"M-BA"</span>, <span class="st">"M-BDA"</span>, <span class="st">"M-C"</span>, <span class="st">"M-BDAC"</span>, <span class="st">"M-L"</span>),</span>
-<span id="cb5-196"><a href="#cb5-196" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"M-B"</span>, <span class="st">"M-D"</span>, <span class="st">"M-BD"</span>, <span class="st">"M-BD+N"</span>, <span class="st">"M-A"</span>, <span class="st">"M-BA"</span>, <span class="st">"M-BDA"</span>, <span class="st">"M-C"</span>, <span class="st">"M-BDAC"</span>, <span class="st">"M-L"</span>)),</span>
-<span id="cb5-197"><a href="#cb5-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc       =</span> <span class="fu">c</span>(<span class="fl">0.772</span>, <span class="fl">0.766</span>, <span class="fl">0.860</span>, <span class="fl">0.865</span>, <span class="fl">0.911</span>, <span class="fl">0.925</span>, <span class="fl">0.962</span>, <span class="fl">0.892</span>, <span class="fl">0.961</span>, <span class="fl">0.980</span>),</span>
-<span id="cb5-198"><a href="#cb5-198" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_lo    =</span> <span class="fu">c</span>(<span class="fl">0.689</span>, <span class="fl">0.683</span>, <span class="fl">0.781</span>, <span class="fl">0.792</span>, <span class="fl">0.838</span>, <span class="fl">0.862</span>, <span class="fl">0.910</span>, <span class="fl">0.816</span>, <span class="fl">0.915</span>, <span class="fl">0.940</span>),</span>
-<span id="cb5-199"><a href="#cb5-199" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_hi    =</span> <span class="fu">c</span>(<span class="fl">0.847</span>, <span class="fl">0.839</span>, <span class="fl">0.919</span>, <span class="fl">0.928</span>, <span class="fl">0.971</span>, <span class="fl">0.978</span>, <span class="fl">0.991</span>, <span class="fl">0.956</span>, <span class="fl">0.990</span>, <span class="fl">1.000</span>),</span>
-<span id="cb5-200"><a href="#cb5-200" aria-hidden="true" tabindex="-1"></a>  <span class="at">tier_color  =</span> <span class="fu">c</span>(<span class="st">"#0F4D92"</span>, <span class="st">"#42949E"</span>, <span class="st">"#3775BA"</span>, <span class="st">"#8BCF8B"</span>, <span class="st">"#9A4D8E"</span>, </span>
-<span id="cb5-201"><a href="#cb5-201" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"#B370AB"</span>, <span class="st">"#C892C2"</span>, <span class="st">"#E9A6A1"</span>, <span class="st">"#F6CFCB"</span>, <span class="st">"#B64342"</span>)</span>
-<span id="cb5-202"><a href="#cb5-202" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-203"><a href="#cb5-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-204"><a href="#cb5-204" aria-hidden="true" tabindex="-1"></a>p_fig3a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb5-205"><a href="#cb5-205" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> feature_set,</span>
-<span id="cb5-206"><a href="#cb5-206" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_models,</span>
-<span id="cb5-207"><a href="#cb5-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_benchmark_bars</span>(</span>
-<span id="cb5-208"><a href="#cb5-208" aria-hidden="true" tabindex="-1"></a>    <span class="at">null_band       =</span> <span class="fu">c</span>(<span class="fl">0.505</span>, <span class="fl">0.549</span>),</span>
-<span id="cb5-209"><a href="#cb5-209" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_low       =</span> <span class="st">"auroc_lo"</span>,</span>
-<span id="cb5-210"><a href="#cb5-210" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_high      =</span> <span class="st">"auroc_hi"</span>,</span>
-<span id="cb5-211"><a href="#cb5-211" aria-hidden="true" tabindex="-1"></a>    <span class="at">value_labels    =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-212"><a href="#cb5-212" aria-hidden="true" tabindex="-1"></a>    <span class="at">group_sep_lines =</span> <span class="fu">c</span>(<span class="st">"M-A"</span>, <span class="st">"M-C"</span>, <span class="st">"M-L"</span>),</span>
-<span id="cb5-213"><a href="#cb5-213" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_width       =</span> <span class="fl">0.72</span></span>
-<span id="cb5-214"><a href="#cb5-214" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb5-215"><a href="#cb5-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> df_models<span class="sc">$</span>tier_color,</span>
-<span id="cb5-216"><a href="#cb5-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
-<span id="cb5-217"><a href="#cb5-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Multi-Tier Target Prioritisation Benchmark (Atopic Dermatitis)"</span>,</span>
-<span id="cb5-218"><a href="#cb5-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"AUROC (Grouped Jackknife 95% CI)"</span>,</span>
-<span id="cb5-219"><a href="#cb5-219" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Model Governance Tier"</span></span>
-<span id="cb5-220"><a href="#cb5-220" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-221"><a href="#cb5-221" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-222"><a href="#cb5-222" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 3c: Target Recovery Budget Curves</span></span>
-<span id="cb5-223"><a href="#cb5-223" aria-hidden="true" tabindex="-1"></a>df_budget <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-224"><a href="#cb5-224" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">5000</span>), <span class="dv">4</span>),</span>
-<span id="cb5-225"><a href="#cb5-225" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">21</span>, <span class="dv">26</span>,       <span class="co"># M-B (Biology)</span></span>
-<span id="cb5-226"><a href="#cb5-226" aria-hidden="true" tabindex="-1"></a>              <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">26</span>, <span class="dv">28</span>,      <span class="co"># M-BDA (Biology + Druggability + Attention)</span></span>
-<span id="cb5-227"><a href="#cb5-227" aria-hidden="true" tabindex="-1"></a>              <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">19</span>,          <span class="co"># M-0 (Chance)</span></span>
-<span id="cb5-228"><a href="#cb5-228" aria-hidden="true" tabindex="-1"></a>              <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">23</span>, <span class="dv">26</span>, <span class="dv">28</span>, <span class="dv">28</span>),    <span class="co"># M-ALL (Full Model)</span></span>
-<span id="cb5-229"><a href="#cb5-229" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"B+D+A"</span>, <span class="st">"Chance"</span>, <span class="st">"All Features"</span>), <span class="at">each =</span> <span class="dv">9</span>)</span>
-<span id="cb5-230"><a href="#cb5-230" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-231"><a href="#cb5-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-232"><a href="#cb5-232" aria-hidden="true" tabindex="-1"></a>p_fig3c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_budget, <span class="fu">aes</span>(<span class="at">x =</span> k, <span class="at">y =</span> targets, <span class="at">color =</span> model)) <span class="sc">+</span></span>
-<span id="cb5-233"><a href="#cb5-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
-<span id="cb5-234"><a href="#cb5-234" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">5000</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"10"</span>, <span class="st">"100"</span>, <span class="st">"1,000"</span>, <span class="st">"5,000"</span>)) <span class="sc">+</span></span>
-<span id="cb5-235"><a href="#cb5-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb5-236"><a href="#cb5-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Biology (B)"</span> <span class="ot">=</span> <span class="st">"#0F4D92"</span>, <span class="st">"B+D+A"</span> <span class="ot">=</span> <span class="st">"#9A4D8E"</span>, </span>
-<span id="cb5-237"><a href="#cb5-237" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Chance"</span> <span class="ot">=</span> <span class="st">"#767676"</span>, <span class="st">"All Features"</span> <span class="ot">=</span> <span class="st">"#B64342"</span>)) <span class="sc">+</span></span>
-<span id="cb5-238"><a href="#cb5-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Genes Reviewed (Top k)"</span>, <span class="at">y =</span> <span class="st">"Targets Recovered"</span>, <span class="at">title =</span> <span class="st">"Target Recovery by Review Budget"</span>) <span class="sc">+</span></span>
-<span id="cb5-239"><a href="#cb5-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
-<span id="cb5-240"><a href="#cb5-240" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-241"><a href="#cb5-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-242"><a href="#cb5-242" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-243"><a href="#cb5-243" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-244"><a href="#cb5-244" aria-hidden="true" tabindex="-1"></a><span class="fu">## Attention Confounding &amp; Matched Controls</span></span>
-<span id="cb5-245"><a href="#cb5-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-246"><a href="#cb5-246" aria-hidden="true" tabindex="-1"></a>Figure 4 examines how literature attention inflates apparent model performance:</span>
-<span id="cb5-247"><a href="#cb5-247" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-248"><a href="#cb5-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4a**: Target discrimination evaluated against matched negative controls (unmatched controls vs. controls matched on PubMed paper volume vs. controls matched on attention-model scores).</span>
-<span id="cb5-249"><a href="#cb5-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4b**: Target frequency distribution across PubMed publication quintiles, showing that approved targets are overwhelmingly concentrated in the most-studied 20% of genes.</span>
-<span id="cb5-250"><a href="#cb5-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4c**: Proportion of top-100 ranked genes that originate from the highest publication quintile.</span>
-<span id="cb5-251"><a href="#cb5-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-252"><a href="#cb5-252" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 4: Discrimination after attention matching (a), target distribution across PubMed quintiles (b), and attention bias of top-100 predictions (c).](images/leakage_benchmark/fig4_attention.png)</span>{width=100%}</span>
-<span id="cb5-253"><a href="#cb5-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-256"><a href="#cb5-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb5-257"><a href="#cb5-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
-<span id="cb5-258"><a href="#cb5-258" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
-<span id="cb5-259"><a href="#cb5-259" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 4a: AUROC Under Attention Matching</span></span>
-<span id="cb5-260"><a href="#cb5-260" aria-hidden="true" tabindex="-1"></a>df_matched <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-261"><a href="#cb5-261" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"Druggability (D)"</span>, <span class="st">"B+D"</span>, <span class="st">"Attention (A)"</span>, <span class="st">"Clinical (C)"</span>),</span>
-<span id="cb5-262"><a href="#cb5-262" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"Druggability (D)"</span>, <span class="st">"B+D"</span>, <span class="st">"Attention (A)"</span>, <span class="st">"Clinical (C)"</span>))),</span>
-<span id="cb5-263"><a href="#cb5-263" aria-hidden="true" tabindex="-1"></a>  <span class="at">unmatched =</span> <span class="fu">c</span>(<span class="fl">0.772</span>, <span class="fl">0.766</span>, <span class="fl">0.860</span>, <span class="fl">0.911</span>, <span class="fl">0.892</span>),</span>
-<span id="cb5-264"><a href="#cb5-264" aria-hidden="true" tabindex="-1"></a>  <span class="at">matched_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.665</span>, <span class="fl">0.612</span>, <span class="fl">0.741</span>, <span class="fl">0.521</span>, <span class="fl">0.785</span>),</span>
-<span id="cb5-265"><a href="#cb5-265" aria-hidden="true" tabindex="-1"></a>  <span class="at">lo_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.551</span>, <span class="fl">0.508</span>, <span class="fl">0.635</span>, <span class="fl">0.412</span>, <span class="fl">0.672</span>),</span>
-<span id="cb5-266"><a href="#cb5-266" aria-hidden="true" tabindex="-1"></a>  <span class="at">hi_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.764</span>, <span class="fl">0.710</span>, <span class="fl">0.835</span>, <span class="fl">0.631</span>, <span class="fl">0.880</span>)</span>
-<span id="cb5-267"><a href="#cb5-267" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-268"><a href="#cb5-268" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-269"><a href="#cb5-269" aria-hidden="true" tabindex="-1"></a>p_fig4a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_matched) <span class="sc">+</span></span>
-<span id="cb5-270"><a href="#cb5-270" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">y =</span> model, <span class="at">yend =</span> model, <span class="at">x =</span> matched_pubmed, <span class="at">xend =</span> unmatched), <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb5-271"><a href="#cb5-271" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> unmatched, <span class="at">y =</span> model), <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">stroke =</span> <span class="fl">1.0</span>) <span class="sc">+</span></span>
-<span id="cb5-272"><a href="#cb5-272" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">x =</span> matched_pubmed, <span class="at">y =</span> model, <span class="at">xmin =</span> lo_pubmed, <span class="at">xmax =</span> hi_pubmed), </span>
-<span id="cb5-273"><a href="#cb5-273" aria-hidden="true" tabindex="-1"></a>                  <span class="at">size =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">"#0F4D92"</span>, <span class="at">shape =</span> <span class="dv">16</span>) <span class="sc">+</span></span>
-<span id="cb5-274"><a href="#cb5-274" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb5-275"><a href="#cb5-275" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"AUROC"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Discrimination That Research Attention Cannot Explain"</span>) <span class="sc">+</span></span>
-<span id="cb5-276"><a href="#cb5-276" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
-<span id="cb5-277"><a href="#cb5-277" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-278"><a href="#cb5-278" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 4b: Target Concentration in PubMed Publication Quintiles</span></span>
-<span id="cb5-279"><a href="#cb5-279" aria-hidden="true" tabindex="-1"></a>df_strata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb5-280"><a href="#cb5-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">quintile =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Q1 (0–2)"</span>, <span class="st">"Q2 (3–8)"</span>, <span class="st">"Q3 (9–24)"</span>, <span class="st">"Q4 (25–82)"</span>, <span class="st">"Q5 (&gt;=83)"</span>),</span>
-<span id="cb5-281"><a href="#cb5-281" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Q1 (0–2)"</span>, <span class="st">"Q2 (3–8)"</span>, <span class="st">"Q3 (9–24)"</span>, <span class="st">"Q4 (25–82)"</span>, <span class="st">"Q5 (&gt;=83)"</span>)),</span>
-<span id="cb5-282"><a href="#cb5-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">19</span>)</span>
-<span id="cb5-283"><a href="#cb5-283" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-284"><a href="#cb5-284" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-285"><a href="#cb5-285" aria-hidden="true" tabindex="-1"></a>p_fig4b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_strata, <span class="fu">aes</span>(<span class="at">x =</span> quintile, <span class="at">y =</span> targets)) <span class="sc">+</span></span>
-<span id="cb5-286"><a href="#cb5-286" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#9A4D8E"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">width =</span> <span class="fl">0.65</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
-<span id="cb5-287"><a href="#cb5-287" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> targets), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
-<span id="cb5-288"><a href="#cb5-288" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
-<span id="cb5-289"><a href="#cb5-289" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PubMed Volume Quintile (Papers / Gene)"</span>, <span class="at">y =</span> <span class="st">"AD Phase 3+ Targets"</span>, </span>
-<span id="cb5-290"><a href="#cb5-290" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Target Concentration in Heavily Studied Genes"</span>) <span class="sc">+</span></span>
-<span id="cb5-291"><a href="#cb5-291" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
-<span id="cb5-292"><a href="#cb5-292" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb5-293"><a href="#cb5-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-294"><a href="#cb5-294" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-295"><a href="#cb5-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-296"><a href="#cb5-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## Historical Time-Splits &amp; Pan-Disease Generalizability</span></span>
-<span id="cb5-297"><a href="#cb5-297" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-298"><a href="#cb5-298" aria-hidden="true" tabindex="-1"></a><span class="fu">### Partially Retrospective Time-Split (Figure 5)</span></span>
-<span id="cb5-299"><a href="#cb5-299" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-300"><a href="#cb5-300" aria-hidden="true" tabindex="-1"></a>To emulate prospective target discovery, models were trained on evidence accumulated up to 2014 and tested on drugs advancing to Phase 3 trials between 2015 and 2024:</span>
-<span id="cb5-301"><a href="#cb5-301" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-302"><a href="#cb5-302" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 5: Retrospective time-split benchmark frozen at 2014 (a) and individual target score trajectories (b).](images/leakage_benchmark/fig5_ad_time_split.png)</span>{width=100%}</span>
-<span id="cb5-303"><a href="#cb5-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-304"><a href="#cb5-304" aria-hidden="true" tabindex="-1"></a><span class="fu">### Pan-Disease Generalizability (Figure 6)</span></span>
-<span id="cb5-305"><a href="#cb5-305" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-306"><a href="#cb5-306" aria-hidden="true" tabindex="-1"></a>The multiomics benchmark was extended across 15 distinct human diseases (spanning autoimmune, metabolic, and oncology indications), confirming that the leakage hierarchy is disease-agnostic:</span>
-<span id="cb5-307"><a href="#cb5-307" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-308"><a href="#cb5-308" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 6: Pan-disease cross-validation benchmark across diverse clinical indications.](images/leakage_benchmark/fig6_pan_disease.png)</span>{width=100%}</span>
-<span id="cb5-309"><a href="#cb5-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-310"><a href="#cb5-310" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-311"><a href="#cb5-311" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-312"><a href="#cb5-312" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of Figures and Reproducibility</span></span>
-<span id="cb5-313"><a href="#cb5-313" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-314"><a href="#cb5-314" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Benchmark Figure <span class="pp">|</span> Concept &amp; Clinical Question <span class="pp">|</span> <span class="in">`cliomicplot`</span> Implementation <span class="pp">|</span> Key Theme Elements <span class="pp">|</span></span>
-<span id="cb5-315"><a href="#cb5-315" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb5-316"><a href="#cb5-316" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 1** <span class="pp">|</span> 5-Tier Data Architecture &amp; Label Audit <span class="pp">|</span> <span class="in">`cliplot()`</span> + <span class="in">`type_jitter()`</span> <span class="pp">|</span> <span class="in">`theme_cli_benchmark()`</span>, Palette <span class="in">`"figures4papers"`</span> <span class="pp">|</span></span>
-<span id="cb5-317"><a href="#cb5-317" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 2** <span class="pp">|</span> Leakage Decomposition &amp; Exact Shapley <span class="pp">|</span> <span class="in">`type_attribution()`</span> (<span class="in">`style = "stepwise"`</span> / <span class="in">`"shapley"`</span>) <span class="pp">|</span> Baseline reference lines, exact 3-decimal annotations <span class="pp">|</span></span>
-<span id="cb5-318"><a href="#cb5-318" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 3** <span class="pp">|</span> Multi-Tier Benchmark with Jackknife CIs <span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Permutation null band (<span class="in">`c(0.505, 0.549)`</span>), log AP lift <span class="pp">|</span></span>
-<span id="cb5-319"><a href="#cb5-319" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 4** <span class="pp">|</span> Research Attention &amp; Matched Controls <span class="pp">|</span> Custom pointrange + <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Quintile strata, matched control offsets <span class="pp">|</span></span>
-<span id="cb5-320"><a href="#cb5-320" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 5** <span class="pp">|</span> Partially Retrospective Time-Split <span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Historical cutoffs, post-cut drug validation <span class="pp">|</span></span>
-<span id="cb5-321"><a href="#cb5-321" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 6** <span class="pp">|</span> Pan-Disease Cross-Fitting Benchmark <span class="pp">|</span> <span class="in">`cliplot()`</span> + faceting across diseases <span class="pp">|</span> Cross-disease model generalization <span class="pp">|</span></span>
-<span id="cb5-322"><a href="#cb5-322" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-323"><a href="#cb5-323" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb5-324"><a href="#cb5-324" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-325"><a href="#cb5-325" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb5-326"><a href="#cb5-326" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-327"><a href="#cb5-327" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb5-328"><a href="#cb5-328" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-329"><a href="#cb5-329" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb5-330"><a href="#cb5-330" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb5-331"><a href="#cb5-331" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Leakage-controlled vs naive model performance bar chart with null-band shading, error bars, and value labels. <span class="pp">|</span> <span class="in">`null_band = NULL`</span>, <span class="in">`value_labels = TRUE`</span>, <span class="in">`error_low = NULL`</span>, <span class="in">`error_high = NULL`</span>, <span class="in">`bar_width = 0.75`</span>, <span class="in">`cap_size = 0.25`</span>, <span class="in">`label_format = "%.2f"`</span>, <span class="in">`group_sep_lines = NULL`</span>, <span class="in">`log_scale = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws bordered benchmark bars, 95% CI caps, numeric metric labels, and shaded chance/null zones. <span class="pp">|</span></span>
-<span id="cb5-332"><a href="#cb5-332" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_attribution()`</span> (<span class="in">`type_shapley`</span>, <span class="in">`type_stepwise`</span>) <span class="pp">|</span> Decomposes performance inflation into Shapley or stepwise leakage-source attributions across learners (<span class="in">`HGB`</span>, <span class="in">`LR`</span>, <span class="in">`RF`</span>). <span class="pp">|</span> <span class="in">`style = c("shapley", "stepwise", "contrast")`</span>, <span class="in">`reference_line = NULL`</span>, <span class="in">`annotate = TRUE`</span>, <span class="in">`label_format = "%.3f"`</span>, <span class="in">`error_low`</span>, <span class="in">`error_high`</span>, <span class="in">`color_pos = "#B64342"`</span>, <span class="in">`color_neg = "#0F4D92"`</span>, <span class="in">`learner_colors`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders directional attribution bars/points showing how much AUC or accuracy each leakage step adds. <span class="pp">|</span></span>
-<span id="cb5-333"><a href="#cb5-333" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_jitter()`</span> <span class="pp">|</span> Displays fold-level or seed-level cross-validation scores without hiding variance across splits. <span class="pp">|</span> <span class="in">`width = 0.2`</span>, <span class="in">`height = 0`</span>, <span class="in">`alpha`</span>, <span class="in">`size`</span>, <span class="in">`stroke = 0.35`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots individual CV replicate metrics per learner or leakage condition. <span class="pp">|</span></span>
-<span id="cb5-334"><a href="#cb5-334" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theme_cli_benchmark()`</span> <span class="pp">|</span> High-legibility tabular-friendly benchmark theme with horizontal reference rules and crisp facet strips. <span class="pp">|</span> <span class="in">`base_size = 10`</span>, <span class="in">`base_family = ""`</span> <span class="pp">|</span> <span class="in">`ggplot2`</span> theme object tailored for machine-learning benchmark panels. <span class="pp">|</span></span>
-<span id="cb5-335"><a href="#cb5-335" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-336"><a href="#cb5-336" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb5-337"><a href="#cb5-337" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-338"><a href="#cb5-338" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Supply <span class="in">`null_band = c(0.45, 0.55)`</span> on AUROC benchmark panels to anchor visual inspection against random guessing ($0.50$).</span>
-<span id="cb5-339"><a href="#cb5-339" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_benchmark_bars()`</span> with <span class="in">`type_attribution(style = "shapley")`</span> via <span class="in">`patchwork`</span> to show both headline inflation and exact per-mechanism decomposition.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Leakage-Controlled Machine Learning &amp; Multi-Omics Target Prioritization</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>This case study demonstrates the replication and grammar specification of publication figures from the leakage-controlled multi-omics drug target prioritization benchmark (*Liu et al.*, *multiomics_paper*).</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>Using the 5-tier data governance architecture, 20,097 protein-coding gene universe, and Open Targets clinical precedence labels, we demonstrate how <span class="in">`cliomicplot`</span> implements attribution plots (<span class="in">`type_attribution()`</span>, <span class="in">`type_shapley()`</span>, <span class="in">`type_stepwise()`</span>), multi-tier benchmark bar charts (<span class="in">`type_benchmark_bars()`</span>), permutation null distribution reference bands, and the open L-frame publication theme (<span class="in">`theme_cli_benchmark()`</span>).</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">## Study Architecture &amp; 5-Tier Data Governance</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>Machine learning models for drug target prioritization frequently suffer from data leakage and literature confounding:</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**5-Tier Governance Architecture**:</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier B (Biology)**: Genetics, disease transcriptomics, perturbation screens, constraint (<span class="in">`#0F4D92`</span>).</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier D (Druggability)**: AlphaFold structural metrics, cellular localisation, protein family (<span class="in">`#42949E`</span>).</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier A (Research Attention)**: PubMed citation volume, curated network degree, text-mining counts (<span class="in">`#9A4D8E`</span>).</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier C (Clinical Outside Target Disease)**: Approved indications and clinical development outside Atopic Dermatitis (<span class="in">`#E9A6A1`</span>).</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Tier L (Label-Containing)**: Direct target disease trial evidence and clinical pipeline databases (<span class="in">`#B64342`</span>).</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Programmatic Truth Labels**: Open Targets clinical precedence for Atopic Dermatitis Phase 3+ targets (28 confirmed targets), recording the first trial reach year.</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Rigorous Validation Designs**: 5-fold grouped cross-validation repeated 20 times (LOGO CV over drug target families), retrospective temporal time-splits, and pan-disease cross-fitting.</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 1: Design schematic (a), label audit (b), univariate feature leakage beeswarm (c), and target discovery timeline (d).](images/leakage_benchmark/fig1_design_labels_audit.png)</span>{width=100%}</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### Grammar &amp; Assembly</span></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1b**: Horizontal bar audit contrasting curated legacy lists against programmatic clinical precedence.</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1c**: Univariate AUROC strip/beeswarm with DeLong 95% confidence intervals and horizontal tier median markers.</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 1d**: Timeline scatter plot tracing Phase 3 entry years across target families.</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 1b: Label Audit (Discrepancies Between Hand-Curated and Programmatic Labels)</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>df_audit <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">category =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Kept in Label"</span>, <span class="st">"Dropped: Phase &lt;= 2 Only"</span>, </span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"Dropped: Drugged Elsewhere"</span>, <span class="st">"Dropped: Never Drugged"</span>, </span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"Added: AD Phase 3+"</span>),</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(<span class="st">"Kept in Label"</span>, <span class="st">"Dropped: Phase &lt;= 2 Only"</span>, </span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Dropped: Drugged Elsewhere"</span>, <span class="st">"Dropped: Never Drugged"</span>, </span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Added: AD Phase 3+"</span>))),</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">count =</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">6</span>),</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">fill_color =</span> <span class="fu">c</span>(<span class="st">"#0F4D92"</span>, <span class="st">"#F6CFCB"</span>, <span class="st">"#E9A6A1"</span>, <span class="st">"#B64342"</span>, <span class="st">"#8BCF8B"</span>)</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>p_fig1b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_audit, <span class="fu">aes</span>(<span class="at">x =</span> count, <span class="at">y =</span> category, <span class="at">fill =</span> fill_color)) <span class="sc">+</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">color =</span> <span class="st">"black"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> count), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_identity</span>() <span class="sc">+</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">26</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Number of Genes"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Original 34-Gene Label vs. Programmatic Precedence"</span>) <span class="sc">+</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 1c: Univariate Feature Leakage Audit by Governance Tier</span></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>df_univariate <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">tier =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"L"</span>), <span class="at">each =</span> <span class="dv">25</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"B"</span>, <span class="st">"D"</span>, <span class="st">"A"</span>, <span class="st">"C"</span>, <span class="st">"L"</span>)),</span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc =</span> <span class="fu">c</span>(<span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.55</span>, <span class="fl">0.04</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.54</span>, <span class="fl">0.03</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.68</span>, <span class="fl">0.06</span>),</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>            <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.72</span>, <span class="fl">0.05</span>), <span class="fu">rnorm</span>(<span class="dv">25</span>, <span class="fl">0.94</span>, <span class="fl">0.03</span>))</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>p_fig1c <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> tier,</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_univariate,</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"jitter"</span>,</span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"figures4papers"</span>,</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Per-Feature Leakage Audit Across Governance Tiers"</span>,</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Univariate AUROC (Direction-Corrected)"</span>,</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Feature Governance Tier"</span></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>)</span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Leakage Decomposition &amp; Exact Shapley Attribution</span></span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>To isolate how much predictive performance arises from true biology versus leakage mechanisms, the benchmark evaluates the full factorial of 7 mechanisms ($2^7 = 128$ distinct model configurations):</span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**L**: Label-containing clinical evidence.</span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**C**: Drug development outside the target disease.</span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**A**: Research attention and publication volume.</span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**O**: Hand-typed 34-gene training labels.</span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**U**: Positives forced into candidate gene universe.</span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Z**: Zero-filling of missing values.</span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**R**: Ungrouped cross-validation (target family leakage).</span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 2: Original pipeline reproduction (a), stepwise removal waterfall (b), dual attribution contrast (c), and exact Shapley values (d).](images/leakage_benchmark/fig2_leakage_decomposition.png)</span>{width=100%}</span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="fu">### Attribution Mechanics</span></span>
+<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Stepwise Ablation Curve (`style = "stepwise"`)**: Tracks the progressive deterioration of AUROC from 0.990 down to 0.861 as mechanisms are ablated sequentially.</span>
+<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Dual Attribution Contrast (`style = "contrast"`)**: Compares the impact of each mechanism when removed from a fully leaky configuration versus when added to an unaugmented clean configuration.</span>
+<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exact Shapley Values (`style = "shapley"`)**: Calculates the configuration-averaged marginal contribution of each mechanism across all 128 factorial combinations.</span>
+<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 2b: Stepwise Leakage Removal Curve</span></span>
+<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a>df_waterfall <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a>  <span class="at">step =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"All Mechanisms On"</span>, <span class="st">"− Label Features"</span>, <span class="st">"− Drug Dev. Elsewhere"</span>, </span>
+<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"− Attention Features"</span>, <span class="st">"− 34-Gene Label"</span>, <span class="st">"− Forced Universe"</span>, </span>
+<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"− Zero-Fill"</span>, <span class="st">"Clean Biology"</span>),</span>
+<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>                <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"All Mechanisms On"</span>, <span class="st">"− Label Features"</span>, <span class="st">"− Drug Dev. Elsewhere"</span>, </span>
+<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"− Attention Features"</span>, <span class="st">"− 34-Gene Label"</span>, <span class="st">"− Forced Universe"</span>, </span>
+<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"− Zero-Fill"</span>, <span class="st">"Clean Biology"</span>)),</span>
+<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc    =</span> <span class="fu">c</span>(<span class="fl">0.990</span>, <span class="fl">0.989</span>, <span class="fl">0.985</span>, <span class="fl">0.951</span>, <span class="fl">0.929</span>, <span class="fl">0.833</span>, <span class="fl">0.842</span>, <span class="fl">0.861</span>),</span>
+<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_lo =</span> <span class="fu">c</span>(<span class="fl">0.982</span>, <span class="fl">0.980</span>, <span class="fl">0.972</span>, <span class="fl">0.910</span>, <span class="fl">0.874</span>, <span class="fl">0.760</span>, <span class="fl">0.782</span>, <span class="fl">0.778</span>),</span>
+<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_hi =</span> <span class="fu">c</span>(<span class="fl">0.997</span>, <span class="fl">0.996</span>, <span class="fl">0.994</span>, <span class="fl">0.981</span>, <span class="fl">0.976</span>, <span class="fl">0.891</span>, <span class="fl">0.897</span>, <span class="fl">0.922</span>)</span>
+<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>p_fig2b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> step,</span>
+<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_waterfall,</span>
+<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_attribution</span>(</span>
+<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="st">"stepwise"</span>,</span>
+<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line =</span> <span class="fl">0.5</span>,</span>
+<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_low =</span> <span class="st">"auroc_lo"</span>,</span>
+<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_high =</span> <span class="st">"auroc_hi"</span>,</span>
+<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a>    <span class="at">color_pos =</span> <span class="st">"#0F4D92"</span>,</span>
+<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size =</span> <span class="fl">4.0</span></span>
+<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
+<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Sequential Removal of Leakage Mechanisms"</span>,</span>
+<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Cross-Validated AUROC (Gradient Boosting)"</span>,</span>
+<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Ablation Step"</span></span>
+<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 2d: Exact Shapley Contributions Across Learners</span></span>
+<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a>df_shapley <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a>  <span class="at">mechanism =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Label Features (L)"</span>, <span class="st">"Drug Dev. Elsewhere (C)"</span>, </span>
+<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Research Attention (A)"</span>, <span class="st">"34-Gene Label (O)"</span>, </span>
+<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Forced Gene List (U)"</span>, <span class="st">"Ungrouped CV (R)"</span>, </span>
+<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a>                     <span class="st">"Zero-Fill (Z)"</span>), <span class="dv">2</span>),</span>
+<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a>  <span class="at">shapley   =</span> <span class="fu">c</span>(<span class="fl">0.0318</span>, <span class="fl">0.0195</span>, <span class="fl">0.0279</span>, <span class="fl">0.0294</span>, <span class="fl">0.0211</span>, <span class="fl">0.0034</span>, <span class="sc">-</span><span class="fl">0.0077</span>,</span>
+<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a>                <span class="fl">0.0385</span>, <span class="fl">0.0241</span>, <span class="fl">0.0312</span>, <span class="fl">0.0265</span>, <span class="fl">0.0189</span>, <span class="fl">0.0041</span>, <span class="sc">-</span><span class="fl">0.0052</span>),</span>
+<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>  <span class="at">learner   =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"hgb"</span>, <span class="st">"lr"</span>), <span class="at">each =</span> <span class="dv">7</span>)</span>
+<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>p_fig2d <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a>  shapley <span class="sc">~</span> mechanism <span class="sc">|</span> learner,</span>
+<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_shapley,</span>
+<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_attribution</span>(</span>
+<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>    <span class="at">style =</span> <span class="st">"shapley"</span>,</span>
+<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line =</span> <span class="dv">0</span>,</span>
+<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">annotate =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">learner_colors =</span> <span class="fu">c</span>(<span class="at">hgb =</span> <span class="st">"#0F4D92"</span>, <span class="at">lr =</span> <span class="st">"#B64342"</span>)</span>
+<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
+<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Shapley Attribution Averaged Over All 128 Set-Ups"</span>,</span>
+<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Leakage Mechanism"</span>,</span>
+<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Marginal Contribution to AUROC"</span></span>
+<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Tier AD Benchmark &amp; Null Bands</span></span>
+<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a>Figure 3 presents the primary benchmark of models trained across governance tiers under 5-fold grouped cross-validation:</span>
+<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-B**: Biology features only.</span>
+<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-D**: Druggability features only.</span>
+<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BD**: Biology + Druggability.</span>
+<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BD+N**: Biology + Druggability + in-fold protein-protein interaction network propagation.</span>
+<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-A**: Research attention features only.</span>
+<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BA**: Biology + Attention.</span>
+<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BDA**: Biology + Druggability + Attention.</span>
+<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-C**: Drug development outside Atopic Dermatitis.</span>
+<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-BDAC**: Biology + Druggability + Attention + Outside Indications.</span>
+<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**M-L / M-ALL**: Models incorporating label-containing features.</span>
+<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 3: Tiered model benchmark AUROC with grouped-jackknife CIs and permutation null band (a), log-scale AP lift (b), and cumulative target recovery curves (c).](images/leakage_benchmark/fig3_ad_tier_benchmark.png)</span>{width=100%}</span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key Visual Features</span></span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Permutation Null Distribution Band**: Drawn as a neutral shaded horizontal ribbon (<span class="in">`#CFCECE`</span>, alpha = 0.45) spanning $<span class="co">[</span><span class="ot">0.505, 0.549</span><span class="co">]</span>$, denoting empirical chance.</span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Leave-One-Group-Out Jackknife Whiskers**: Black capped whiskers denoting 95% confidence intervals over grouped drug target families.</span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Logarithmic Scaling for Average Precision Lift**: Captures performance elevation ranging from near-chance ($1.8\times$) up to $700\times$ prevalence lift.</span>
+<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Target Review Budget Curves**: Compares cumulative targets recovered as review capacity scales from $k = 1$ to $5000$ candidate genes.</span>
+<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 3a: AUROC Across Model Tiers with Permutation Null Band</span></span>
+<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>df_models <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>  <span class="at">feature_set =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"M-B"</span>, <span class="st">"M-D"</span>, <span class="st">"M-BD"</span>, <span class="st">"M-BD+N"</span>, <span class="st">"M-A"</span>, <span class="st">"M-BA"</span>, <span class="st">"M-BDA"</span>, <span class="st">"M-C"</span>, <span class="st">"M-BDAC"</span>, <span class="st">"M-L"</span>),</span>
+<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>                       <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"M-B"</span>, <span class="st">"M-D"</span>, <span class="st">"M-BD"</span>, <span class="st">"M-BD+N"</span>, <span class="st">"M-A"</span>, <span class="st">"M-BA"</span>, <span class="st">"M-BDA"</span>, <span class="st">"M-C"</span>, <span class="st">"M-BDAC"</span>, <span class="st">"M-L"</span>)),</span>
+<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc       =</span> <span class="fu">c</span>(<span class="fl">0.772</span>, <span class="fl">0.766</span>, <span class="fl">0.860</span>, <span class="fl">0.865</span>, <span class="fl">0.911</span>, <span class="fl">0.925</span>, <span class="fl">0.962</span>, <span class="fl">0.892</span>, <span class="fl">0.961</span>, <span class="fl">0.980</span>),</span>
+<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_lo    =</span> <span class="fu">c</span>(<span class="fl">0.689</span>, <span class="fl">0.683</span>, <span class="fl">0.781</span>, <span class="fl">0.792</span>, <span class="fl">0.838</span>, <span class="fl">0.862</span>, <span class="fl">0.910</span>, <span class="fl">0.816</span>, <span class="fl">0.915</span>, <span class="fl">0.940</span>),</span>
+<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>  <span class="at">auroc_hi    =</span> <span class="fu">c</span>(<span class="fl">0.847</span>, <span class="fl">0.839</span>, <span class="fl">0.919</span>, <span class="fl">0.928</span>, <span class="fl">0.971</span>, <span class="fl">0.978</span>, <span class="fl">0.991</span>, <span class="fl">0.956</span>, <span class="fl">0.990</span>, <span class="fl">1.000</span>),</span>
+<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a>  <span class="at">tier_color  =</span> <span class="fu">c</span>(<span class="st">"#0F4D92"</span>, <span class="st">"#42949E"</span>, <span class="st">"#3775BA"</span>, <span class="st">"#8BCF8B"</span>, <span class="st">"#9A4D8E"</span>, </span>
+<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"#B370AB"</span>, <span class="st">"#C892C2"</span>, <span class="st">"#E9A6A1"</span>, <span class="st">"#F6CFCB"</span>, <span class="st">"#B64342"</span>)</span>
+<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a>p_fig3a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a>  auroc <span class="sc">~</span> feature_set,</span>
+<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> df_models,</span>
+<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_benchmark_bars</span>(</span>
+<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a>    <span class="at">null_band       =</span> <span class="fu">c</span>(<span class="fl">0.505</span>, <span class="fl">0.549</span>),</span>
+<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_low       =</span> <span class="st">"auroc_lo"</span>,</span>
+<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a>    <span class="at">error_high      =</span> <span class="st">"auroc_hi"</span>,</span>
+<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a>    <span class="at">value_labels    =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a>    <span class="at">group_sep_lines =</span> <span class="fu">c</span>(<span class="st">"M-A"</span>, <span class="st">"M-C"</span>, <span class="st">"M-L"</span>),</span>
+<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a>    <span class="at">bar_width       =</span> <span class="fl">0.72</span></span>
+<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> df_models<span class="sc">$</span>tier_color,</span>
+<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme =</span> <span class="st">"benchmark"</span>,</span>
+<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Multi-Tier Target Prioritisation Benchmark (Atopic Dermatitis)"</span>,</span>
+<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"AUROC (Grouped Jackknife 95% CI)"</span>,</span>
+<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Model Governance Tier"</span></span>
+<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 3c: Target Recovery Budget Curves</span></span>
+<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a>df_budget <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a>  <span class="at">k =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">500</span>, <span class="dv">1000</span>, <span class="dv">2000</span>, <span class="dv">5000</span>), <span class="dv">4</span>),</span>
+<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">21</span>, <span class="dv">26</span>,       <span class="co"># M-B (Biology)</span></span>
+<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a>              <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">26</span>, <span class="dv">28</span>,      <span class="co"># M-BDA (Biology + Druggability + Attention)</span></span>
+<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>              <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">12</span>, <span class="dv">19</span>,          <span class="co"># M-0 (Chance)</span></span>
+<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a>              <span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">23</span>, <span class="dv">26</span>, <span class="dv">28</span>, <span class="dv">28</span>),    <span class="co"># M-ALL (Full Model)</span></span>
+<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"B+D+A"</span>, <span class="st">"Chance"</span>, <span class="st">"All Features"</span>), <span class="at">each =</span> <span class="dv">9</span>)</span>
+<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>p_fig3c <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_budget, <span class="fu">aes</span>(<span class="at">x =</span> k, <span class="at">y =</span> targets, <span class="at">color =</span> model)) <span class="sc">+</span></span>
+<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_log10</span>(<span class="at">breaks =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">5000</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"10"</span>, <span class="st">"100"</span>, <span class="st">"1,000"</span>, <span class="st">"5,000"</span>)) <span class="sc">+</span></span>
+<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="dv">100</span>, <span class="at">linetype =</span> <span class="st">"dotted"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Biology (B)"</span> <span class="ot">=</span> <span class="st">"#0F4D92"</span>, <span class="st">"B+D+A"</span> <span class="ot">=</span> <span class="st">"#9A4D8E"</span>, </span>
+<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>                                <span class="st">"Chance"</span> <span class="ot">=</span> <span class="st">"#767676"</span>, <span class="st">"All Features"</span> <span class="ot">=</span> <span class="st">"#B64342"</span>)) <span class="sc">+</span></span>
+<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Genes Reviewed (Top k)"</span>, <span class="at">y =</span> <span class="st">"Targets Recovered"</span>, <span class="at">title =</span> <span class="st">"Target Recovery by Review Budget"</span>) <span class="sc">+</span></span>
+<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
+<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a><span class="fu">## Attention Confounding &amp; Matched Controls</span></span>
+<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a>Figure 4 examines how literature attention inflates apparent model performance:</span>
+<span id="cb7-247"><a href="#cb7-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4a**: Target discrimination evaluated against matched negative controls (unmatched controls vs. controls matched on PubMed paper volume vs. controls matched on attention-model scores).</span>
+<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4b**: Target frequency distribution across PubMed publication quintiles, showing that approved targets are overwhelmingly concentrated in the most-studied 20% of genes.</span>
+<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Panel 4c**: Proportion of top-100 ranked genes that originate from the highest publication quintile.</span>
+<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 4: Discrimination after attention matching (a), target distribution across PubMed quintiles (b), and attention bias of top-100 predictions (c).](images/leakage_benchmark/fig4_attention.png)</span>{width=100%}</span>
+<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 4a: AUROC Under Attention Matching</span></span>
+<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>df_matched <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a>  <span class="at">model =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"Druggability (D)"</span>, <span class="st">"B+D"</span>, <span class="st">"Attention (A)"</span>, <span class="st">"Clinical (C)"</span>),</span>
+<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a>                 <span class="at">levels =</span> <span class="fu">rev</span>(<span class="fu">c</span>(<span class="st">"Biology (B)"</span>, <span class="st">"Druggability (D)"</span>, <span class="st">"B+D"</span>, <span class="st">"Attention (A)"</span>, <span class="st">"Clinical (C)"</span>))),</span>
+<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a>  <span class="at">unmatched =</span> <span class="fu">c</span>(<span class="fl">0.772</span>, <span class="fl">0.766</span>, <span class="fl">0.860</span>, <span class="fl">0.911</span>, <span class="fl">0.892</span>),</span>
+<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a>  <span class="at">matched_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.665</span>, <span class="fl">0.612</span>, <span class="fl">0.741</span>, <span class="fl">0.521</span>, <span class="fl">0.785</span>),</span>
+<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a>  <span class="at">lo_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.551</span>, <span class="fl">0.508</span>, <span class="fl">0.635</span>, <span class="fl">0.412</span>, <span class="fl">0.672</span>),</span>
+<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a>  <span class="at">hi_pubmed =</span> <span class="fu">c</span>(<span class="fl">0.764</span>, <span class="fl">0.710</span>, <span class="fl">0.835</span>, <span class="fl">0.631</span>, <span class="fl">0.880</span>)</span>
+<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a>p_fig4a <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_matched) <span class="sc">+</span></span>
+<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">y =</span> model, <span class="at">yend =</span> model, <span class="at">x =</span> matched_pubmed, <span class="at">xend =</span> unmatched), <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">x =</span> unmatched, <span class="at">y =</span> model), <span class="at">size =</span> <span class="fl">3.5</span>, <span class="at">shape =</span> <span class="dv">21</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">stroke =</span> <span class="fl">1.0</span>) <span class="sc">+</span></span>
+<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_pointrange</span>(<span class="fu">aes</span>(<span class="at">x =</span> matched_pubmed, <span class="at">y =</span> model, <span class="at">xmin =</span> lo_pubmed, <span class="at">xmax =</span> hi_pubmed), </span>
+<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a>                  <span class="at">size =</span> <span class="fl">0.6</span>, <span class="at">color =</span> <span class="st">"#0F4D92"</span>, <span class="at">shape =</span> <span class="dv">16</span>) <span class="sc">+</span></span>
+<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fl">0.5</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#767676"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"AUROC"</span>, <span class="at">y =</span> <span class="cn">NULL</span>, <span class="at">title =</span> <span class="st">"Discrimination That Research Attention Cannot Explain"</span>) <span class="sc">+</span></span>
+<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
+<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-278"><a href="#cb7-278" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel 4b: Target Concentration in PubMed Publication Quintiles</span></span>
+<span id="cb7-279"><a href="#cb7-279" aria-hidden="true" tabindex="-1"></a>df_strata <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-280"><a href="#cb7-280" aria-hidden="true" tabindex="-1"></a>  <span class="at">quintile =</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="st">"Q1 (0–2)"</span>, <span class="st">"Q2 (3–8)"</span>, <span class="st">"Q3 (9–24)"</span>, <span class="st">"Q4 (25–82)"</span>, <span class="st">"Q5 (&gt;=83)"</span>),</span>
+<span id="cb7-281"><a href="#cb7-281" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Q1 (0–2)"</span>, <span class="st">"Q2 (3–8)"</span>, <span class="st">"Q3 (9–24)"</span>, <span class="st">"Q4 (25–82)"</span>, <span class="st">"Q5 (&gt;=83)"</span>)),</span>
+<span id="cb7-282"><a href="#cb7-282" aria-hidden="true" tabindex="-1"></a>  <span class="at">targets =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">6</span>, <span class="dv">19</span>)</span>
+<span id="cb7-283"><a href="#cb7-283" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-284"><a href="#cb7-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-285"><a href="#cb7-285" aria-hidden="true" tabindex="-1"></a>p_fig4b <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(df_strata, <span class="fu">aes</span>(<span class="at">x =</span> quintile, <span class="at">y =</span> targets)) <span class="sc">+</span></span>
+<span id="cb7-286"><a href="#cb7-286" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#9A4D8E"</span>, <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">width =</span> <span class="fl">0.65</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>) <span class="sc">+</span></span>
+<span id="cb7-287"><a href="#cb7-287" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> targets), <span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.5</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span></span>
+<span id="cb7-288"><a href="#cb7-288" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">22</span>), <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb7-289"><a href="#cb7-289" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"PubMed Volume Quintile (Papers / Gene)"</span>, <span class="at">y =</span> <span class="st">"AD Phase 3+ Targets"</span>, </span>
+<span id="cb7-290"><a href="#cb7-290" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Target Concentration in Heavily Studied Genes"</span>) <span class="sc">+</span></span>
+<span id="cb7-291"><a href="#cb7-291" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_cli_benchmark</span>(<span class="at">base_size =</span> <span class="dv">10</span>)</span>
+<span id="cb7-292"><a href="#cb7-292" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-293"><a href="#cb7-293" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-294"><a href="#cb7-294" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-295"><a href="#cb7-295" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-296"><a href="#cb7-296" aria-hidden="true" tabindex="-1"></a><span class="fu">## Historical Time-Splits &amp; Pan-Disease Generalizability</span></span>
+<span id="cb7-297"><a href="#cb7-297" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-298"><a href="#cb7-298" aria-hidden="true" tabindex="-1"></a><span class="fu">### Partially Retrospective Time-Split (Figure 5)</span></span>
+<span id="cb7-299"><a href="#cb7-299" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-300"><a href="#cb7-300" aria-hidden="true" tabindex="-1"></a>To emulate prospective target discovery, models were trained on evidence accumulated up to 2014 and tested on drugs advancing to Phase 3 trials between 2015 and 2024:</span>
+<span id="cb7-301"><a href="#cb7-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-302"><a href="#cb7-302" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 5: Retrospective time-split benchmark frozen at 2014 (a) and individual target score trajectories (b).](images/leakage_benchmark/fig5_ad_time_split.png)</span>{width=100%}</span>
+<span id="cb7-303"><a href="#cb7-303" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-306"><a href="#cb7-306" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-307"><a href="#cb7-307" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-308"><a href="#cb7-308" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-309"><a href="#cb7-309" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb7-310"><a href="#cb7-310" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure 5 retrospective time-split benchmark and trajectories"</span></span>
+<span id="cb7-311"><a href="#cb7-311" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb7-312"><a href="#cb7-312" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb7-313"><a href="#cb7-313" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-314"><a href="#cb7-314" aria-hidden="true" tabindex="-1"></a>p5a <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-315"><a href="#cb7-315" aria-hidden="true" tabindex="-1"></a>  AUROC <span class="sc">~</span> Model <span class="sc">|</span> Split,</span>
+<span id="cb7-316"><a href="#cb7-316" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> time_split_df,</span>
+<span id="cb7-317"><a href="#cb7-317" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="fu">type_benchmark_bars</span>(<span class="at">ci_low =</span> <span class="st">"CI_lo"</span>, <span class="at">ci_high =</span> <span class="st">"CI_hi"</span>),</span>
+<span id="cb7-318"><a href="#cb7-318" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb7-319"><a href="#cb7-319" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"npg"</span>,</span>
+<span id="cb7-320"><a href="#cb7-320" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Retrospective Time-Split Benchmark (Frozen 2014)"</span></span>
+<span id="cb7-321"><a href="#cb7-321" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb7-322"><a href="#cb7-322" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-323"><a href="#cb7-323" aria-hidden="true" tabindex="-1"></a>p5b <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb7-324"><a href="#cb7-324" aria-hidden="true" tabindex="-1"></a>  Score <span class="sc">~</span> Year <span class="sc">|</span> Target,</span>
+<span id="cb7-325"><a href="#cb7-325" aria-hidden="true" tabindex="-1"></a>  <span class="at">data    =</span> target_traj_df,</span>
+<span id="cb7-326"><a href="#cb7-326" aria-hidden="true" tabindex="-1"></a>  <span class="at">type    =</span> <span class="st">"trajectory"</span>,</span>
+<span id="cb7-327"><a href="#cb7-327" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb7-328"><a href="#cb7-328" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette =</span> <span class="st">"lancet"</span>,</span>
+<span id="cb7-329"><a href="#cb7-329" aria-hidden="true" tabindex="-1"></a>  <span class="at">title   =</span> <span class="st">"Target Score Trajectories Over Time"</span></span>
+<span id="cb7-330"><a href="#cb7-330" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb7-331"><a href="#cb7-331" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-332"><a href="#cb7-332" aria-hidden="true" tabindex="-1"></a>p5a <span class="sc">|</span> p5b</span>
+<span id="cb7-333"><a href="#cb7-333" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-334"><a href="#cb7-334" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-335"><a href="#cb7-335" aria-hidden="true" tabindex="-1"></a><span class="fu">### Pan-Disease Generalizability (Figure 6)</span></span>
+<span id="cb7-336"><a href="#cb7-336" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-337"><a href="#cb7-337" aria-hidden="true" tabindex="-1"></a>The multiomics benchmark was extended across 15 distinct human diseases (spanning autoimmune, metabolic, and oncology indications), confirming that the leakage hierarchy is disease-agnostic:</span>
+<span id="cb7-338"><a href="#cb7-338" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-339"><a href="#cb7-339" aria-hidden="true" tabindex="-1"></a><span class="al">![Figure 6: Pan-disease cross-validation benchmark across diverse clinical indications.](images/leakage_benchmark/fig6_pan_disease.png)</span>{width=100%}</span>
+<span id="cb7-340"><a href="#cb7-340" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-343"><a href="#cb7-343" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb7-344"><a href="#cb7-344" aria-hidden="true" tabindex="-1"></a><span class="co">#| eval: false</span></span>
+<span id="cb7-345"><a href="#cb7-345" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: true</span></span>
+<span id="cb7-346"><a href="#cb7-346" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb7-347"><a href="#cb7-347" aria-hidden="true" tabindex="-1"></a><span class="co">#| code-summary: "Show R code: Figure 6 pan-disease cross-validation benchmark"</span></span>
+<span id="cb7-348"><a href="#cb7-348" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb7-349"><a href="#cb7-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-350"><a href="#cb7-350" aria-hidden="true" tabindex="-1"></a><span class="fu">cliplot</span>(</span>
+<span id="cb7-351"><a href="#cb7-351" aria-hidden="true" tabindex="-1"></a>  AUROC <span class="sc">~</span> Indication <span class="sc">|</span> Pipeline,</span>
+<span id="cb7-352"><a href="#cb7-352" aria-hidden="true" tabindex="-1"></a>  <span class="at">data     =</span> pan_disease_df,</span>
+<span id="cb7-353"><a href="#cb7-353" aria-hidden="true" tabindex="-1"></a>  <span class="at">type     =</span> <span class="fu">type_benchmark_bars</span>(<span class="at">ci_low =</span> <span class="st">"CI_lo"</span>, <span class="at">ci_high =</span> <span class="st">"CI_hi"</span>),</span>
+<span id="cb7-354"><a href="#cb7-354" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme    =</span> <span class="st">"nature"</span>,</span>
+<span id="cb7-355"><a href="#cb7-355" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette  =</span> <span class="st">"nejm"</span>,</span>
+<span id="cb7-356"><a href="#cb7-356" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Pan-Disease Cross-Validation Benchmark"</span>,</span>
+<span id="cb7-357"><a href="#cb7-357" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Leakage-Controlled vs Standard Pipelines Across Clinical Indications"</span></span>
+<span id="cb7-358"><a href="#cb7-358" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-359"><a href="#cb7-359" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb7-360"><a href="#cb7-360" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-361"><a href="#cb7-361" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-362"><a href="#cb7-362" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-363"><a href="#cb7-363" aria-hidden="true" tabindex="-1"></a><span class="fu">## Summary of Figures and Reproducibility</span></span>
+<span id="cb7-364"><a href="#cb7-364" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-365"><a href="#cb7-365" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Benchmark Figure <span class="pp">|</span> Concept &amp; Clinical Question <span class="pp">|</span> <span class="in">`cliomicplot`</span> Implementation <span class="pp">|</span> Key Theme Elements <span class="pp">|</span></span>
+<span id="cb7-366"><a href="#cb7-366" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-367"><a href="#cb7-367" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 1** <span class="pp">|</span> 5-Tier Data Architecture &amp; Label Audit <span class="pp">|</span> <span class="in">`cliplot()`</span> + <span class="in">`type_jitter()`</span> <span class="pp">|</span> <span class="in">`theme_cli_benchmark()`</span>, Palette <span class="in">`"figures4papers"`</span> <span class="pp">|</span></span>
+<span id="cb7-368"><a href="#cb7-368" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 2** <span class="pp">|</span> Leakage Decomposition &amp; Exact Shapley <span class="pp">|</span> <span class="in">`type_attribution()`</span> (<span class="in">`style = "stepwise"`</span> / <span class="in">`"shapley"`</span>) <span class="pp">|</span> Baseline reference lines, exact 3-decimal annotations <span class="pp">|</span></span>
+<span id="cb7-369"><a href="#cb7-369" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 3** <span class="pp">|</span> Multi-Tier Benchmark with Jackknife CIs <span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Permutation null band (<span class="in">`c(0.505, 0.549)`</span>), log AP lift <span class="pp">|</span></span>
+<span id="cb7-370"><a href="#cb7-370" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 4** <span class="pp">|</span> Research Attention &amp; Matched Controls <span class="pp">|</span> Custom pointrange + <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Quintile strata, matched control offsets <span class="pp">|</span></span>
+<span id="cb7-371"><a href="#cb7-371" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 5** <span class="pp">|</span> Partially Retrospective Time-Split <span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Historical cutoffs, post-cut drug validation <span class="pp">|</span></span>
+<span id="cb7-372"><a href="#cb7-372" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Figure 6** <span class="pp">|</span> Pan-Disease Cross-Fitting Benchmark <span class="pp">|</span> <span class="in">`cliplot()`</span> + faceting across diseases <span class="pp">|</span> Cross-disease model generalization <span class="pp">|</span></span>
+<span id="cb7-373"><a href="#cb7-373" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-374"><a href="#cb7-374" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb7-375"><a href="#cb7-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-376"><a href="#cb7-376" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb7-377"><a href="#cb7-377" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-378"><a href="#cb7-378" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb7-379"><a href="#cb7-379" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-380"><a href="#cb7-380" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb7-381"><a href="#cb7-381" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb7-382"><a href="#cb7-382" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_benchmark_bars()`</span> <span class="pp">|</span> Leakage-controlled vs naive model performance bar chart with null-band shading, error bars, and value labels. <span class="pp">|</span> <span class="in">`null_band = NULL`</span>, <span class="in">`value_labels = TRUE`</span>, <span class="in">`error_low = NULL`</span>, <span class="in">`error_high = NULL`</span>, <span class="in">`bar_width = 0.75`</span>, <span class="in">`cap_size = 0.25`</span>, <span class="in">`label_format = "%.2f"`</span>, <span class="in">`group_sep_lines = NULL`</span>, <span class="in">`log_scale = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws bordered benchmark bars, 95% CI caps, numeric metric labels, and shaded chance/null zones. <span class="pp">|</span></span>
+<span id="cb7-383"><a href="#cb7-383" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_attribution()`</span> (<span class="in">`type_shapley`</span>, <span class="in">`type_stepwise`</span>) <span class="pp">|</span> Decomposes performance inflation into Shapley or stepwise leakage-source attributions across learners (<span class="in">`HGB`</span>, <span class="in">`LR`</span>, <span class="in">`RF`</span>). <span class="pp">|</span> <span class="in">`style = c("shapley", "stepwise", "contrast")`</span>, <span class="in">`reference_line = NULL`</span>, <span class="in">`annotate = TRUE`</span>, <span class="in">`label_format = "%.3f"`</span>, <span class="in">`error_low`</span>, <span class="in">`error_high`</span>, <span class="in">`color_pos = "#B64342"`</span>, <span class="in">`color_neg = "#0F4D92"`</span>, <span class="in">`learner_colors`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders directional attribution bars/points showing how much AUC or accuracy each leakage step adds. <span class="pp">|</span></span>
+<span id="cb7-384"><a href="#cb7-384" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_jitter()`</span> <span class="pp">|</span> Displays fold-level or seed-level cross-validation scores without hiding variance across splits. <span class="pp">|</span> <span class="in">`width = 0.2`</span>, <span class="in">`height = 0`</span>, <span class="in">`alpha`</span>, <span class="in">`size`</span>, <span class="in">`stroke = 0.35`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; plots individual CV replicate metrics per learner or leakage condition. <span class="pp">|</span></span>
+<span id="cb7-385"><a href="#cb7-385" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`theme_cli_benchmark()`</span> <span class="pp">|</span> High-legibility tabular-friendly benchmark theme with horizontal reference rules and crisp facet strips. <span class="pp">|</span> <span class="in">`base_size = 10`</span>, <span class="in">`base_family = ""`</span> <span class="pp">|</span> <span class="in">`ggplot2`</span> theme object tailored for machine-learning benchmark panels. <span class="pp">|</span></span>
+<span id="cb7-386"><a href="#cb7-386" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-387"><a href="#cb7-387" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb7-388"><a href="#cb7-388" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-389"><a href="#cb7-389" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Supply <span class="in">`null_band = c(0.45, 0.55)`</span> on AUROC benchmark panels to anchor visual inspection against random guessing ($0.50$).</span>
+<span id="cb7-390"><a href="#cb7-390" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Pair <span class="in">`type_benchmark_bars()`</span> with <span class="in">`type_attribution(style = "shapley")`</span> via <span class="in">`patchwork`</span> to show both headline inflation and exact per-mechanism decomposition.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
