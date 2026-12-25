@@ -58,7 +58,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -451,6 +470,7 @@ window.Quarto = {
   <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">11.4.1</span> Core Functions and Key Options</a></li>
   <li><a href="#working-with-the-output" id="toc-working-with-the-output" class="nav-link" data-scroll-target="#working-with-the-output"><span class="header-section-number">11.4.2</span> Working with the Output</a></li>
   </ul></li>
+  <li><a href="#multi-omics-prediction-causal-mediation" id="toc-multi-omics-prediction-causal-mediation" class="nav-link" data-scroll-target="#multi-omics-prediction-causal-mediation"><span class="header-section-number">11.5</span> Multi-Omics Prediction &amp; Causal Mediation</a></li>
   </ul>
 </nav>
     </div>
@@ -658,11 +678,63 @@ window.Quarto = {
 <li>In <code>type_bubble_matrix()</code>, supply raw FDR <span class="math inline">q</span>-values in <code>size_col</code> (the function transforms them to <span class="math inline">-\log_{10} q</span> internally) and clamp extreme fold changes via <code>limits = c(-3, 3)</code>.</li>
 <li>In <code>type_sharing_heatmap()</code>, match <code>shared_label</code> exactly to the positive string level in <code>status_col</code> (e.g., <code>"Shared (Transmitted)"</code>).</li>
 </ul>
+<hr>
+</section>
+</section>
+<section id="multi-omics-prediction-causal-mediation" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="multi-omics-prediction-causal-mediation"><span class="header-section-number">11.5</span> Multi-Omics Prediction &amp; Causal Mediation</h2>
+<p>Inspired by integrated microbiome–metabolomics–imaging prediction workflows <span class="citation" data-cites="huang2025integrating">(<a href="references.html#ref-huang2025integrating" role="doc-biblioref"><span class="nocase">Huang et al.</span> 2025</a>)</span> (<code>J. Inflamm. Res.</code> 2025), <code>cliomicplot</code> provides <code>type_lefse()</code>, <code>type_mediation()</code>, <code>type_calibration()</code>, and <code>type_dca()</code> alongside <code>generate_demo_multiomics_prediction()</code>:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>mo <span class="ot">&lt;-</span> <span class="fu">generate_demo_multiomics_prediction</span>(<span class="at">n =</span> <span class="dv">300</span>L)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>pa <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(LDA <span class="sc">~</span> Taxon <span class="sc">|</span> Group, <span class="at">data =</span> mo<span class="sc">$</span>lefse_df,</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_lefse</span>(<span class="at">lda_cutoff =</span> <span class="fl">2.0</span>, <span class="at">two_sided =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">xlab =</span> <span class="st">"LDA score (log10)"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"Gut Microbiome LEfSe"</span>) <span class="sc">+</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>))</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>pb <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>mediation_df, <span class="at">type =</span> <span class="fu">type_mediation</span>(<span class="at">box_size =</span> <span class="fl">5.6</span>),</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Causal Mediation Pathway"</span>)</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>pred_df,</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_calibration</span>(<span class="at">predictors =</span> <span class="fu">c</span>(<span class="st">"Microbiome"</span>, <span class="st">"Metabolomics"</span>, <span class="st">"MRE"</span>, <span class="st">"Integrated"</span>),</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">response =</span> <span class="st">"BowelDamage"</span>),</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Model Calibration"</span>) <span class="sc">+</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>pd <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>pred_df,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_dca</span>(<span class="at">predictors =</span> <span class="fu">c</span>(<span class="st">"Microbiome"</span>, <span class="st">"Metabolomics"</span>, <span class="st">"MRE"</span>, <span class="st">"Integrated"</span>),</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>                              <span class="at">response =</span> <span class="st">"BowelDamage"</span>),</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Decision Curve Analysis"</span>) <span class="sc">+</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>(pa <span class="sc">|</span> pb) <span class="sc">/</span> (pc <span class="sc">|</span> pd) <span class="sc">+</span> <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="10-microbiome-and-dyad-sharing_files/figure-html/multiomics-prediction-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="10-microbiome-and-dyad-sharing_files/figure-html/multiomics-prediction-demo-1.png" class="img-fluid figure-img" width="2760"></a></p>
+</figure>
+</div>
+</div>
+</div>
 
 
 <!-- -->
 
-</section>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-huang2025integrating" class="csl-entry" role="listitem">
+<span class="nocase">Huang, Lili, Jixin Meng, et al.</span> 2025. <span>“Integrating Gut Microbiome and Metabolomics with Magnetic Resonance Enterography to Advance Bowel Damage Prediction in Crohn’s Disease.”</span> <em>Journal of Inflammation Research</em> 18: 7631–49. <a href="https://doi.org/10.2147/JIR.S524671">https://doi.org/10.2147/JIR.S524671</a>.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1174,132 +1246,171 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Microbiome Abundance and Dyad Sharing Visualizations</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>Microbiome profiling requires visualizing relative abundances across taxonomic ranks and tracking shared strain transmission across clinical dyads. This chapter covers clinical severity stratification by host genetics, differential abundance bubble matrices, and circular dyad sharing heatmaps.</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Clinical Severity Stratification by Host Genetics</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>In cohort studies of atopic dermatitis, host genetic lesions (such as *FLG* loss-of-function variants) interact with microbial colonization. Here, clinical eczema severity (SCORAD index) is compared across disease subgroups with overlaid patient jitter and rank-sum tests:</span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r clinical-scorad, fig.width=7.5, fig.height=4.8}</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>cohort_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subgroup =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"AD (FLG Wildtype)"</span>, <span class="st">"AD (FLG Mutant)"</span>), <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">45</span>, <span class="dv">28</span>)),</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"AD (FLG Wildtype)"</span>, <span class="st">"AD (FLG Mutant)"</span>)),</span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">SCORAD =</span> <span class="fu">c</span>(</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="at">mean =</span> <span class="fl">3.5</span>, <span class="at">sd =</span> <span class="fl">2.0</span>)),</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">5</span>, <span class="fu">rnorm</span>(<span class="dv">45</span>, <span class="at">mean =</span> <span class="fl">24.2</span>, <span class="at">sd =</span> <span class="fl">7.5</span>)),</span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">12</span>, <span class="fu">rnorm</span>(<span class="dv">28</span>, <span class="at">mean =</span> <span class="fl">38.6</span>, <span class="at">sd =</span> <span class="fl">9.2</span>))</span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>p_scorad <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  SCORAD <span class="sc">~</span> Subgroup,</span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> cohort_df,</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">by        =</span> <span class="st">"Subgroup"</span>,</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"boxplot"</span>,</span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette   =</span> <span class="st">"nature"</span>,</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend    =</span> <span class="st">"none"</span>,</span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.test =</span> <span class="st">"kruskal.test"</span>,</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">title     =</span> <span class="st">"Clinical SCORAD Severity by Host FLG Genotype"</span>,</span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab      =</span> <span class="st">"Objective SCORAD Index"</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>p_scorad</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Differential Abundance Bubble Matrices: `type = "bubble_matrix"`</span></span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>Differential abundance tests report both directional effect size (signed $\log_2\text{FC}$) and statistical significance ($-\log_{10} q$). <span class="in">`type_bubble_matrix()`</span> renders both across anatomical sampling sites and study visits:</span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bubble-matrix-demo, fig.width=8.5, fig.height=5.2}</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"S. aureus"</span>, <span class="st">"S. epidermidis"</span>, <span class="st">"S. hominis"</span>, <span class="st">"C. acnes"</span>,</span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>             <span class="st">"M. restricta"</span>, <span class="st">"P. melaninogenica"</span>, <span class="st">"V. parvula"</span>, <span class="st">"S. mitis"</span>)</span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>comparisons <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cheek (T1)"</span>, <span class="st">"Forehead (T1)"</span>, <span class="st">"Antecubital (T1)"</span>, <span class="st">"Antecubital (T3)"</span>)</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>da_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Species =</span> species, <span class="at">Comparison =</span> comparisons, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>da_df<span class="sc">$</span>log2FC <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.3</span>, <span class="sc">-</span><span class="fl">1.9</span>, <span class="sc">-</span><span class="fl">1.2</span>, <span class="sc">-</span><span class="fl">1.8</span>, <span class="fl">1.4</span>, <span class="fl">2.7</span>, <span class="fl">1.8</span>, <span class="sc">-</span><span class="fl">0.3</span>,</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.8</span>, <span class="sc">-</span><span class="fl">2.1</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">0.9</span>, <span class="fl">2.0</span>, <span class="fl">1.4</span>, <span class="sc">-</span><span class="fl">0.2</span>,</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.1</span>, <span class="sc">-</span><span class="fl">0.7</span>, <span class="sc">-</span><span class="fl">0.3</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>, <span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">0.1</span>,</span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.8</span>, <span class="sc">-</span><span class="fl">2.5</span>, <span class="sc">-</span><span class="fl">1.3</span>, <span class="sc">-</span><span class="fl">2.3</span>, <span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">2.3</span>, <span class="sc">-</span><span class="fl">0.5</span></span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>da_df<span class="sc">$</span>qval <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.5e-4</span>, <span class="fl">2.8e-3</span>, <span class="fl">0.07</span>, <span class="fl">3.1e-4</span>, <span class="fl">0.02</span>, <span class="fl">3.8e-5</span>, <span class="fl">7.5e-4</span>, <span class="fl">0.65</span>,</span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.2e-4</span>, <span class="fl">1.5e-3</span>, <span class="fl">0.11</span>, <span class="fl">1.2e-3</span>, <span class="fl">0.05</span>, <span class="fl">2.8e-4</span>, <span class="fl">1.9e-3</span>, <span class="fl">0.72</span>,</span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.02</span>,   <span class="fl">0.12</span>,   <span class="fl">0.42</span>, <span class="fl">0.08</span>,   <span class="fl">0.28</span>, <span class="fl">0.03</span>,   <span class="fl">0.10</span>,   <span class="fl">0.88</span>,</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.8e-5</span>, <span class="fl">3.9e-4</span>, <span class="fl">0.01</span>, <span class="fl">9.8e-5</span>, <span class="fl">0.007</span>, <span class="fl">1.5e-5</span>, <span class="fl">4.8e-4</span>, <span class="fl">0.42</span></span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>p_bubble <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>  Species <span class="sc">~</span> Comparison,</span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> da_df,</span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_bubble_matrix</span>(</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_col =</span> <span class="st">"qval"</span>,</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill_col =</span> <span class="st">"log2FC"</span>,</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_size =</span> <span class="fl">2.0</span>,</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_size =</span> <span class="fl">7.0</span>,</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette  =</span> <span class="st">"nature"</span></span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Cutaneous Metagenomic Differential Abundance"</span>,</span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Circle size = -log10(q-value); fill color = signed log2(Fold Change)"</span></span>
-<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a>p_bubble</span>
-<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mother-Infant Dyad Strain Transmission Heatmap: `type = "sharing_heatmap"`</span></span>
-<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a>Bacterial vertical transmission and strain persistence across early infancy are evaluated across mother-infant dyads. <span class="in">`type_sharing_heatmap()`</span> summarizes binary dyad sharing patterns across species:</span>
-<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r sharing-demo, fig.width=8.0, fig.height=4.2}</span></span>
-<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a>dyads <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Dyad "</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">14</span>))</span>
-<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a>taxa <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"S. epidermidis ST2"</span>, <span class="st">"S. epidermidis ST5"</span>, <span class="st">"S. hominis ST1"</span>,</span>
-<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>          <span class="st">"C. acnes IA"</span>, <span class="st">"C. acnes II"</span>, <span class="st">"M. restricta ST4"</span>)</span>
-<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a>dyad_data <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Taxon =</span> taxa, <span class="at">Dyad =</span> dyads, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a>dyad_data<span class="sc">$</span>Transmission <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
-<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">runif</span>(<span class="fu">nrow</span>(dyad_data)) <span class="sc">&gt;</span> <span class="fl">0.44</span>, <span class="st">"Shared (Transmitted)"</span>, <span class="st">"Not shared"</span></span>
-<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a>p_share <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>  Taxon <span class="sc">~</span> Dyad,</span>
-<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dyad_data,</span>
-<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_sharing_heatmap</span>(</span>
-<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">status_col     =</span> <span class="st">"Transmission"</span>,</span>
-<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">shared_label   =</span> <span class="st">"Shared (Transmitted)"</span>,</span>
-<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">shared_color   =</span> <span class="st">"#E64B35"</span>,</span>
-<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">unshared_color =</span> <span class="st">"#EDF1F7"</span>,</span>
-<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend_title   =</span> <span class="st">"Dyad Status"</span></span>
-<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset =</span> <span class="st">"nature"</span>,</span>
-<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"Mother-Infant Bacterial Strain Transmission at 12 Months"</span></span>
-<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>p_share</span>
-<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(..., type = "boxplot", stat.test = "kruskal.test")`</span> <span class="pp">|</span> Stratified clinical severity boxplot with overlaid jitter and rank-sum omnibus test. <span class="pp">|</span> <span class="in">`by`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`legend = "none"`</span>, <span class="in">`stat.test = "kruskal.test"`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object showing subgroup medians, IQRs, raw observations, and Kruskal-Wallis *P*-value. <span class="pp">|</span></span>
-<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bubble_matrix()`</span> <span class="pp">|</span> Microbial differential abundance matrix encoding $-\log_{10}(q)$ by bubble size and signed $\log_2\text{FC}$ by fill color. <span class="pp">|</span> <span class="in">`size_col = NULL`</span>, <span class="in">`fill_col = NULL`</span>, <span class="in">`min_size = 1.5`</span>, <span class="in">`max_size = 6.5`</span>, <span class="in">`midpoint = 0`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`limits = c(-2, 2)`</span>, <span class="in">`border_color = "grey30"`</span>, <span class="in">`reorder_by = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clean grid of bordered bubbles with dual size ($-\log_{10} q$) and diverging $\log_2\text{FC}$ legends. <span class="pp">|</span></span>
-<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_sharing_heatmap()`</span> <span class="pp">|</span> Binary mother-infant dyad strain transmission or strain-sharing presence/absence tile matrix. <span class="pp">|</span> <span class="in">`status_col = NULL`</span>, <span class="in">`shared_label = "Shared"`</span>, <span class="in">`shared_color = "#E64B35"`</span>, <span class="in">`unshared_color = "#F0F3F8"`</span>, <span class="in">`na_color = "white"`</span>, <span class="in">`border_color = "#DCE2EC"`</span>, <span class="in">`legend_title = "Dyad Status"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders crisp two-tone binary sharing tiles across taxa and dyads. <span class="pp">|</span></span>
-<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_bubble_matrix()`</span>, supply raw FDR $q$-values in <span class="in">`size_col`</span> (the function transforms them to $-\log_{10} q$ internally) and clamp extreme fold changes via <span class="in">`limits = c(-3, 3)`</span>.</span>
-<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_sharing_heatmap()`</span>, match <span class="in">`shared_label`</span> exactly to the positive string level in <span class="in">`status_col`</span> (e.g., <span class="in">`"Shared (Transmitted)"`</span>).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Microbiome Abundance and Dyad Sharing Visualizations</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>Microbiome profiling requires visualizing relative abundances across taxonomic ranks and tracking shared strain transmission across clinical dyads. This chapter covers clinical severity stratification by host genetics, differential abundance bubble matrices, and circular dyad sharing heatmaps.</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Clinical Severity Stratification by Host Genetics</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>In cohort studies of atopic dermatitis, host genetic lesions (such as *FLG* loss-of-function variants) interact with microbial colonization. Here, clinical eczema severity (SCORAD index) is compared across disease subgroups with overlaid patient jitter and rank-sum tests:</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="in">```{r clinical-scorad, fig.width=7.5, fig.height=4.8}</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>cohort_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">Subgroup =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"AD (FLG Wildtype)"</span>, <span class="st">"AD (FLG Mutant)"</span>), <span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">45</span>, <span class="dv">28</span>)),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Healthy Control"</span>, <span class="st">"AD (FLG Wildtype)"</span>, <span class="st">"AD (FLG Mutant)"</span>)),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">SCORAD =</span> <span class="fu">c</span>(</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">0</span>, <span class="fu">rnorm</span>(<span class="dv">35</span>, <span class="at">mean =</span> <span class="fl">3.5</span>, <span class="at">sd =</span> <span class="fl">2.0</span>)),</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">5</span>, <span class="fu">rnorm</span>(<span class="dv">45</span>, <span class="at">mean =</span> <span class="fl">24.2</span>, <span class="at">sd =</span> <span class="fl">7.5</span>)),</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pmax</span>(<span class="dv">12</span>, <span class="fu">rnorm</span>(<span class="dv">28</span>, <span class="at">mean =</span> <span class="fl">38.6</span>, <span class="at">sd =</span> <span class="fl">9.2</span>))</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>p_scorad <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  SCORAD <span class="sc">~</span> Subgroup,</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">data      =</span> cohort_df,</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">by        =</span> <span class="st">"Subgroup"</span>,</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">type      =</span> <span class="st">"boxplot"</span>,</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  <span class="at">palette   =</span> <span class="st">"nature"</span>,</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend    =</span> <span class="st">"none"</span>,</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="at">stat.test =</span> <span class="st">"kruskal.test"</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>  <span class="at">title     =</span> <span class="st">"Clinical SCORAD Severity by Host FLG Genotype"</span>,</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab      =</span> <span class="st">"Objective SCORAD Index"</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>p_scorad</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## Differential Abundance Bubble Matrices: `type = "bubble_matrix"`</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>Differential abundance tests report both directional effect size (signed $\log_2\text{FC}$) and statistical significance ($-\log_{10} q$). <span class="in">`type_bubble_matrix()`</span> renders both across anatomical sampling sites and study visits:</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a><span class="in">```{r bubble-matrix-demo, fig.width=8.5, fig.height=5.2}</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>species <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"S. aureus"</span>, <span class="st">"S. epidermidis"</span>, <span class="st">"S. hominis"</span>, <span class="st">"C. acnes"</span>,</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>             <span class="st">"M. restricta"</span>, <span class="st">"P. melaninogenica"</span>, <span class="st">"V. parvula"</span>, <span class="st">"S. mitis"</span>)</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>comparisons <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Cheek (T1)"</span>, <span class="st">"Forehead (T1)"</span>, <span class="st">"Antecubital (T1)"</span>, <span class="st">"Antecubital (T3)"</span>)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>da_df <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Species =</span> species, <span class="at">Comparison =</span> comparisons, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>da_df<span class="sc">$</span>log2FC <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.3</span>, <span class="sc">-</span><span class="fl">1.9</span>, <span class="sc">-</span><span class="fl">1.2</span>, <span class="sc">-</span><span class="fl">1.8</span>, <span class="fl">1.4</span>, <span class="fl">2.7</span>, <span class="fl">1.8</span>, <span class="sc">-</span><span class="fl">0.3</span>,</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.8</span>, <span class="sc">-</span><span class="fl">2.1</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">0.9</span>, <span class="fl">2.0</span>, <span class="fl">1.4</span>, <span class="sc">-</span><span class="fl">0.2</span>,</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.1</span>, <span class="sc">-</span><span class="fl">0.7</span>, <span class="sc">-</span><span class="fl">0.3</span>, <span class="sc">-</span><span class="fl">0.8</span>, <span class="fl">0.5</span>, <span class="fl">1.0</span>, <span class="fl">0.8</span>, <span class="sc">-</span><span class="fl">0.1</span>,</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.8</span>, <span class="sc">-</span><span class="fl">2.5</span>, <span class="sc">-</span><span class="fl">1.3</span>, <span class="sc">-</span><span class="fl">2.3</span>, <span class="fl">1.6</span>, <span class="fl">3.1</span>, <span class="fl">2.3</span>, <span class="sc">-</span><span class="fl">0.5</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>da_df<span class="sc">$</span>qval <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>  <span class="fl">1.5e-4</span>, <span class="fl">2.8e-3</span>, <span class="fl">0.07</span>, <span class="fl">3.1e-4</span>, <span class="fl">0.02</span>, <span class="fl">3.8e-5</span>, <span class="fl">7.5e-4</span>, <span class="fl">0.65</span>,</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>  <span class="fl">7.2e-4</span>, <span class="fl">1.5e-3</span>, <span class="fl">0.11</span>, <span class="fl">1.2e-3</span>, <span class="fl">0.05</span>, <span class="fl">2.8e-4</span>, <span class="fl">1.9e-3</span>, <span class="fl">0.72</span>,</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>  <span class="fl">0.02</span>,   <span class="fl">0.12</span>,   <span class="fl">0.42</span>, <span class="fl">0.08</span>,   <span class="fl">0.28</span>, <span class="fl">0.03</span>,   <span class="fl">0.10</span>,   <span class="fl">0.88</span>,</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>  <span class="fl">2.8e-5</span>, <span class="fl">3.9e-4</span>, <span class="fl">0.01</span>, <span class="fl">9.8e-5</span>, <span class="fl">0.007</span>, <span class="fl">1.5e-5</span>, <span class="fl">4.8e-4</span>, <span class="fl">0.42</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>p_bubble <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  Species <span class="sc">~</span> Comparison,</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> da_df,</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_bubble_matrix</span>(</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>    <span class="at">size_col =</span> <span class="st">"qval"</span>,</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill_col =</span> <span class="st">"log2FC"</span>,</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a>    <span class="at">min_size =</span> <span class="fl">2.0</span>,</span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a>    <span class="at">max_size =</span> <span class="fl">7.0</span>,</span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette  =</span> <span class="st">"nature"</span></span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb5-74"><a href="#cb5-74" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Cutaneous Metagenomic Differential Abundance"</span>,</span>
+<span id="cb5-75"><a href="#cb5-75" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Circle size = -log10(q-value); fill color = signed log2(Fold Change)"</span></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a>p_bubble</span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a><span class="fu">## Mother-Infant Dyad Strain Transmission Heatmap: `type = "sharing_heatmap"`</span></span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>Bacterial vertical transmission and strain persistence across early infancy are evaluated across mother-infant dyads. <span class="in">`type_sharing_heatmap()`</span> summarizes binary dyad sharing patterns across species:</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a><span class="in">```{r sharing-demo, fig.width=8.0, fig.height=4.2}</span></span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>dyads <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"Dyad "</span>, <span class="fu">sprintf</span>(<span class="st">"%02d"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">14</span>))</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>taxa <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"S. epidermidis ST2"</span>, <span class="st">"S. epidermidis ST5"</span>, <span class="st">"S. hominis ST1"</span>,</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>          <span class="st">"C. acnes IA"</span>, <span class="st">"C. acnes II"</span>, <span class="st">"M. restricta ST4"</span>)</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>dyad_data <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">Taxon =</span> taxa, <span class="at">Dyad =</span> dyads, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a>dyad_data<span class="sc">$</span>Transmission <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(</span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a>  <span class="fu">runif</span>(<span class="fu">nrow</span>(dyad_data)) <span class="sc">&gt;</span> <span class="fl">0.44</span>, <span class="st">"Shared (Transmitted)"</span>, <span class="st">"Not shared"</span></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>p_share <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a>  Taxon <span class="sc">~</span> Dyad,</span>
+<span id="cb5-97"><a href="#cb5-97" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> dyad_data,</span>
+<span id="cb5-98"><a href="#cb5-98" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_sharing_heatmap</span>(</span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a>    <span class="at">status_col     =</span> <span class="st">"Transmission"</span>,</span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a>    <span class="at">shared_label   =</span> <span class="st">"Shared (Transmitted)"</span>,</span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a>    <span class="at">shared_color   =</span> <span class="st">"#E64B35"</span>,</span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a>    <span class="at">unshared_color =</span> <span class="st">"#EDF1F7"</span>,</span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend_title   =</span> <span class="st">"Dyad Status"</span></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset =</span> <span class="st">"nature"</span>,</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"Mother-Infant Bacterial Strain Transmission at 12 Months"</span></span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>p_share</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`cliplot(..., type = "boxplot", stat.test = "kruskal.test")`</span> <span class="pp">|</span> Stratified clinical severity boxplot with overlaid jitter and rank-sum omnibus test. <span class="pp">|</span> <span class="in">`by`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`legend = "none"`</span>, <span class="in">`stat.test = "kruskal.test"`</span> <span class="pp">|</span> <span class="in">`ggplot`</span> object showing subgroup medians, IQRs, raw observations, and Kruskal-Wallis *P*-value. <span class="pp">|</span></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_bubble_matrix()`</span> <span class="pp">|</span> Microbial differential abundance matrix encoding $-\log_{10}(q)$ by bubble size and signed $\log_2\text{FC}$ by fill color. <span class="pp">|</span> <span class="in">`size_col = NULL`</span>, <span class="in">`fill_col = NULL`</span>, <span class="in">`min_size = 1.5`</span>, <span class="in">`max_size = 6.5`</span>, <span class="in">`midpoint = 0`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`limits = c(-2, 2)`</span>, <span class="in">`border_color = "grey30"`</span>, <span class="in">`reorder_by = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders a clean grid of bordered bubbles with dual size ($-\log_{10} q$) and diverging $\log_2\text{FC}$ legends. <span class="pp">|</span></span>
+<span id="cb5-121"><a href="#cb5-121" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_sharing_heatmap()`</span> <span class="pp">|</span> Binary mother-infant dyad strain transmission or strain-sharing presence/absence tile matrix. <span class="pp">|</span> <span class="in">`status_col = NULL`</span>, <span class="in">`shared_label = "Shared"`</span>, <span class="in">`shared_color = "#E64B35"`</span>, <span class="in">`unshared_color = "#F0F3F8"`</span>, <span class="in">`na_color = "white"`</span>, <span class="in">`border_color = "#DCE2EC"`</span>, <span class="in">`legend_title = "Dyad Status"`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders crisp two-tone binary sharing tiles across taxa and dyads. <span class="pp">|</span></span>
+<span id="cb5-122"><a href="#cb5-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-123"><a href="#cb5-123" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb5-124"><a href="#cb5-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-125"><a href="#cb5-125" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_bubble_matrix()`</span>, supply raw FDR $q$-values in <span class="in">`size_col`</span> (the function transforms them to $-\log_{10} q$ internally) and clamp extreme fold changes via <span class="in">`limits = c(-3, 3)`</span>.</span>
+<span id="cb5-126"><a href="#cb5-126" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_sharing_heatmap()`</span>, match <span class="in">`shared_label`</span> exactly to the positive string level in <span class="in">`status_col`</span> (e.g., <span class="in">`"Shared (Transmitted)"`</span>).</span>
+<span id="cb5-127"><a href="#cb5-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-128"><a href="#cb5-128" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb5-129"><a href="#cb5-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-130"><a href="#cb5-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Omics Prediction &amp; Causal Mediation</span></span>
+<span id="cb5-131"><a href="#cb5-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-132"><a href="#cb5-132" aria-hidden="true" tabindex="-1"></a>Inspired by integrated microbiome–metabolomics–imaging prediction workflows <span class="co">[</span><span class="ot">@huang2025integrating</span><span class="co">]</span> (<span class="in">`J. Inflamm. Res.`</span> 2025), <span class="in">`cliomicplot`</span> provides <span class="in">`type_lefse()`</span>, <span class="in">`type_mediation()`</span>, <span class="in">`type_calibration()`</span>, and <span class="in">`type_dca()`</span> alongside <span class="in">`generate_demo_multiomics_prediction()`</span>:</span>
+<span id="cb5-133"><a href="#cb5-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-134"><a href="#cb5-134" aria-hidden="true" tabindex="-1"></a><span class="in">```{r multiomics-prediction-demo, fig.width=9.2, fig.height=8.2}</span></span>
+<span id="cb5-135"><a href="#cb5-135" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb5-136"><a href="#cb5-136" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-137"><a href="#cb5-137" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb5-138"><a href="#cb5-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-139"><a href="#cb5-139" aria-hidden="true" tabindex="-1"></a>mo <span class="ot">&lt;-</span> <span class="fu">generate_demo_multiomics_prediction</span>(<span class="at">n =</span> <span class="dv">300</span>L)</span>
+<span id="cb5-140"><a href="#cb5-140" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb5-141"><a href="#cb5-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-142"><a href="#cb5-142" aria-hidden="true" tabindex="-1"></a>pa <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(LDA <span class="sc">~</span> Taxon <span class="sc">|</span> Group, <span class="at">data =</span> mo<span class="sc">$</span>lefse_df,</span>
+<span id="cb5-143"><a href="#cb5-143" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_lefse</span>(<span class="at">lda_cutoff =</span> <span class="fl">2.0</span>, <span class="at">two_sided =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb5-144"><a href="#cb5-144" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">xlab =</span> <span class="st">"LDA score (log10)"</span>,</span>
+<span id="cb5-145"><a href="#cb5-145" aria-hidden="true" tabindex="-1"></a>              <span class="at">title =</span> <span class="st">"Gut Microbiome LEfSe"</span>) <span class="sc">+</span></span>
+<span id="cb5-146"><a href="#cb5-146" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb5-147"><a href="#cb5-147" aria-hidden="true" tabindex="-1"></a>        <span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"italic"</span>))</span>
+<span id="cb5-148"><a href="#cb5-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-149"><a href="#cb5-149" aria-hidden="true" tabindex="-1"></a>pb <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>mediation_df, <span class="at">type =</span> <span class="fu">type_mediation</span>(<span class="at">box_size =</span> <span class="fl">5.6</span>),</span>
+<span id="cb5-150"><a href="#cb5-150" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Causal Mediation Pathway"</span>)</span>
+<span id="cb5-151"><a href="#cb5-151" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-152"><a href="#cb5-152" aria-hidden="true" tabindex="-1"></a>pc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>pred_df,</span>
+<span id="cb5-153"><a href="#cb5-153" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_calibration</span>(<span class="at">predictors =</span> <span class="fu">c</span>(<span class="st">"Microbiome"</span>, <span class="st">"Metabolomics"</span>, <span class="st">"MRE"</span>, <span class="st">"Integrated"</span>),</span>
+<span id="cb5-154"><a href="#cb5-154" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">response =</span> <span class="st">"BowelDamage"</span>),</span>
+<span id="cb5-155"><a href="#cb5-155" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Model Calibration"</span>) <span class="sc">+</span></span>
+<span id="cb5-156"><a href="#cb5-156" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb5-157"><a href="#cb5-157" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-158"><a href="#cb5-158" aria-hidden="true" tabindex="-1"></a>pd <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(mo<span class="sc">$</span>pred_df,</span>
+<span id="cb5-159"><a href="#cb5-159" aria-hidden="true" tabindex="-1"></a>              <span class="at">type =</span> <span class="fu">type_dca</span>(<span class="at">predictors =</span> <span class="fu">c</span>(<span class="st">"Microbiome"</span>, <span class="st">"Metabolomics"</span>, <span class="st">"MRE"</span>, <span class="st">"Integrated"</span>),</span>
+<span id="cb5-160"><a href="#cb5-160" aria-hidden="true" tabindex="-1"></a>                              <span class="at">response =</span> <span class="st">"BowelDamage"</span>),</span>
+<span id="cb5-161"><a href="#cb5-161" aria-hidden="true" tabindex="-1"></a>              <span class="at">palette =</span> <span class="st">"biologics"</span>, <span class="at">title =</span> <span class="st">"Decision Curve Analysis"</span>) <span class="sc">+</span></span>
+<span id="cb5-162"><a href="#cb5-162" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>, <span class="at">legend.title =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb5-163"><a href="#cb5-163" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-164"><a href="#cb5-164" aria-hidden="true" tabindex="-1"></a>(pa <span class="sc">|</span> pb) <span class="sc">/</span> (pc <span class="sc">|</span> pd) <span class="sc">+</span> <span class="fu">plot_annotation</span>(<span class="at">tag_levels =</span> <span class="st">"a"</span>)</span>
+<span id="cb5-165"><a href="#cb5-165" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});

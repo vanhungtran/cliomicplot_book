@@ -467,7 +467,10 @@ window.Quarto = {
   <li><a href="#cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc" id="toc-cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc" class="nav-link" data-scroll-target="#cis-pqtl-mendelian-randomization-and-colocalization-type_mr_coloc"><span class="header-section-number">10.3</span> Cis-pQTL Mendelian Randomization and Colocalization: <code>type_mr_coloc()</code></a></li>
   <li><a href="#single-cell-immune-lineage-composition-type_composition" id="toc-single-cell-immune-lineage-composition-type_composition" class="nav-link" data-scroll-target="#single-cell-immune-lineage-composition-type_composition"><span class="header-section-number">10.4</span> Single-Cell Immune Lineage Composition: <code>type_composition()</code></a></li>
   <li><a href="#paired-pre-vs-post-intervention-trajectories-type_slope" id="toc-paired-pre-vs-post-intervention-trajectories-type_slope" class="nav-link" data-scroll-target="#paired-pre-vs-post-intervention-trajectories-type_slope"><span class="header-section-number">10.5</span> Paired Pre-vs-Post Intervention Trajectories: <code>type_slope()</code></a></li>
-  <li><a href="#tumor-clonal-evolution-type-fishplot-type-phylo_tree" id="toc-tumor-clonal-evolution-type-fishplot-type-phylo_tree" class="nav-link" data-scroll-target="#tumor-clonal-evolution-type-fishplot-type-phylo_tree"><span class="header-section-number">10.6</span> Tumor Clonal Evolution: <code>type = "fishplot"</code> &amp; <code>type = "phylo_tree"</code></a></li>
+  <li><a href="#tumor-clonal-evolution-type-fishplot-type-phylo_tree" id="toc-tumor-clonal-evolution-type-fishplot-type-phylo_tree" class="nav-link" data-scroll-target="#tumor-clonal-evolution-type-fishplot-type-phylo_tree"><span class="header-section-number">10.6</span> Tumor Clonal Evolution: <code>type = "fishplot"</code> &amp; <code>type = "phylo_tree"</code></a>
+  <ul class="collapse">
+  <li><a href="#tumor-evolutionary-modes-borderless-nested-fishplots" id="toc-tumor-evolutionary-modes-borderless-nested-fishplots" class="nav-link" data-scroll-target="#tumor-evolutionary-modes-borderless-nested-fishplots"><span class="header-section-number">10.6.1</span> Tumor Evolutionary Modes: Borderless Nested Fishplots</a></li>
+  </ul></li>
   <li><a href="#chapter-reference-functions-options-and-outputs" id="toc-chapter-reference-functions-options-and-outputs" class="nav-link" data-scroll-target="#chapter-reference-functions-options-and-outputs"><span class="header-section-number">10.7</span> Chapter Reference: Functions, Options, and Outputs</a>
   <ul class="collapse">
   <li><a href="#core-functions-and-key-options" id="toc-core-functions-and-key-options" class="nav-link" data-scroll-target="#core-functions-and-key-options"><span class="header-section-number">10.7.1</span> Core Functions and Key Options</a></li>
@@ -796,7 +799,49 @@ window.Quarto = {
 </div>
 </div>
 </div>
+<section id="tumor-evolutionary-modes-borderless-nested-fishplots" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="tumor-evolutionary-modes-borderless-nested-fishplots"><span class="header-section-number">10.6.1</span> Tumor Evolutionary Modes: Borderless Nested Fishplots</h3>
+<p><code>generate_demo_evolution_modes()</code> and <code>type_fishplot(axes = FALSE, border_color = NA, passengers = FALSE)</code> compare the five canonical modes of tumor evolution—linear, natural selection, neutral evolution, punctuated evolution, and the unified sequential model:</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">generate_demo_evolution_modes</span>()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>make_ev_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(item, title_txt, tag_txt) {</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cliplot</span>(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    size <span class="sc">~</span> time <span class="sc">|</span> clone,</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> item<span class="sc">$</span>fish_df,</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="fu">type_fishplot</span>(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="at">parent =</span> <span class="st">"parent"</span>, <span class="at">events =</span> item<span class="sc">$</span>events_df,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>      <span class="at">passengers =</span> <span class="cn">FALSE</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">border_color =</span> <span class="cn">NA</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.92</span>, <span class="at">palette =</span> item<span class="sc">$</span>palette</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title_txt, <span class="at">tag =</span> tag_txt) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">11</span>),</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>, <span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>pA <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>linear, <span class="st">"Linear evolution"</span>, <span class="st">"A"</span>)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>pB <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>selection, <span class="st">"ITH generated by</span><span class="sc">\n</span><span class="st">natural selection"</span>, <span class="st">"B"</span>)</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>pC <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>neutral, <span class="st">"ITH generated by</span><span class="sc">\n</span><span class="st">neutral evolution"</span>, <span class="st">"C"</span>)</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>pD <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>punctuated, <span class="st">"Punctuated evolution"</span>, <span class="st">"D"</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>pE <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>unified, <span class="st">"Unified sequential model"</span>, <span class="st">"E"</span>)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>(pA <span class="sc">|</span> pB) <span class="sc">/</span> (pC <span class="sc">|</span> pD) <span class="sc">/</span> pE <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><a href="09-genomics-and-mgwas_files/figure-html/evolution-modes-demo-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="09-genomics-and-mgwas_files/figure-html/evolution-modes-demo-1.png" class="img-fluid figure-img" width="2250"></a></p>
+</figure>
+</div>
+</div>
+</div>
 <hr>
+</section>
 </section>
 <section id="chapter-reference-functions-options-and-outputs" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="chapter-reference-functions-options-and-outputs"><span class="header-section-number">10.7</span> Chapter Reference: Functions, Options, and Outputs</h2>
@@ -1378,283 +1423,316 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Statistical Genetics and Multi-Omics Functional Mapping</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>Genome-Wide Association Studies (GWAS), Microbial GWAS (mGWAS), and Proteomic Quantitative Trait Loci (pQTL) map genetic variants to organism-level phenotypes, microbial virulence, and molecular cellular targets. <span class="in">`cliomicplot`</span> provides chromosomal Manhattan architectures, two-sample Mendelian Randomization colocalization matrices, single-cell lineage composition tracks, and paired intervention trajectories.</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Chromosome Human GWAS: `p ~ bp | chr`</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>In human genetics, variants are distributed across chromosomes 1 through 22. Alternating chromosome colors and standard significance thresholds ($\tau_{\text{GWAS}} = 5 \times 10^{-8}$ and suggestive $1 \times 10^{-5}$) mark genome-wide hits:</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>$$\tau_{\text{GWAS}} = -\log_{10}(5 \times 10^{-8}) \approx 7.30$$</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r manhattan-multi-demo, fig.width=8.5, fig.height=4.8}</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>n_snps <span class="ot">&lt;-</span> <span class="dv">600</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>chroms <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">each =</span> <span class="dv">120</span>), <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>bps <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">seq</span>(<span class="fl">1e5</span>, <span class="fl">2e7</span>, <span class="at">length.out =</span> <span class="dv">120</span>), <span class="dv">5</span>)</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>pvals <span class="ot">&lt;-</span> <span class="fu">runif</span>(n_snps, <span class="fl">0.001</span>, <span class="fl">1.0</span>)</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>snps <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"rs"</span>, <span class="dv">1000</span><span class="sc">:</span>(<span class="dv">1000</span> <span class="sc">+</span> n_snps <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Inject genome-wide significant lead variants</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>lead_hits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">185</span>, <span class="dv">312</span>, <span class="dv">450</span>)</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>pvals[lead_hits] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.1e-9</span>, <span class="fl">4.8e-11</span>, <span class="fl">1.2e-8</span>, <span class="fl">3.5e-10</span>)</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>gwas_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">chr =</span> chroms,</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">bp  =</span> bps,</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">p   =</span> pvals,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">snp =</span> snps</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>p_gwas <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">~</span> bp <span class="sc">|</span> chr,</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwas_df,</span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_manhattan</span>(</span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">threshold       =</span> <span class="fl">5e-8</span>,</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_hits      =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size      =</span> <span class="fl">1.5</span></span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Genome-Wide Association Study (GWAS)"</span>,</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Chromosomal distribution of variant associations with suggestive and genome-wide thresholds"</span>,</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Chromosome"</span>,</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(<span class="sc">-</span>log[<span class="dv">10</span>]<span class="sc">~</span><span class="fu">italic</span>(P))</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>p_gwas</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## Microbial GWAS (mGWAS) Along Bacterial Genomes</span></span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>Microbial GWAS evaluates single nucleotide variants along circular bacterial chromosomes (e.g. *Staphylococcus aureus*, ~2.8 Mb):</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r manhattan-bacterial-demo, fig.width=8.0, fig.height=4.2}</span></span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>mgwas_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">pos  =</span> <span class="fu">seq</span>(<span class="dv">2000</span>, <span class="dv">400000</span>, <span class="at">by =</span> <span class="dv">2500</span>),</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">qval =</span> <span class="fu">runif</span>(<span class="dv">160</span>, <span class="fl">0.02</span>, <span class="fl">1.0</span>),</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="st">""</span>,</span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a><span class="co"># Insert significant virulence and resistance alleles</span></span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>hit_positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">68</span>, <span class="dv">114</span>, <span class="dv">142</span>)</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>mgwas_df<span class="sc">$</span>qval[hit_positions] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.2e-5</span>, <span class="fl">8.4e-6</span>, <span class="fl">4.1e-7</span>, <span class="fl">1.9e-5</span>)</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>mgwas_df<span class="sc">$</span>gene[hit_positions] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"agrA"</span>, <span class="st">"mecA"</span>, <span class="st">"tsst-1"</span>, <span class="st">"ebpS"</span>)</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>p_mgwas <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>  qval <span class="sc">~</span> pos,</span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> mgwas_df,</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_manhattan</span>(</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">threshold  =</span> <span class="fl">0.01</span>,</span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_col  =</span> <span class="st">"gene"</span>,</span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
-<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab       =</span> <span class="st">"Staphylococcus aureus Genome Position (bp)"</span>,</span>
-<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab       =</span> <span class="fu">expression</span>(<span class="sc">-</span>log[<span class="dv">10</span>]<span class="sc">~</span><span class="fu">italic</span>(q))</span>
-<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset =</span> <span class="st">"science"</span>,</span>
-<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"Microbial GWAS: Virulence Variants Associated with Disease Severity"</span></span>
-<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>p_mgwas</span>
-<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cis-pQTL Mendelian Randomization and Colocalization: `type_mr_coloc()`</span></span>
-<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>Translating GWAS risk variants into actionable therapeutic targets requires distinguishing causal proteins from bystander biomarkers. Two-sample Mendelian Randomization (MR) uses cis-protein quantitative trait loci (cis-pQTLs) as genetic instruments:</span>
-<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>$$b_{\text{MR}} = \frac{\hat{\beta}_{\text{outcome}}}{\hat{\beta}_{\text{exposure}}}$$</span>
-<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>The standard error is estimated using the second-order delta method:</span>
-<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>$$\text{SE}(b_{\text{MR}}) \approx \sqrt{\frac{\sigma_y^2}{\beta_x^2} + \frac{\beta_y^2 \sigma_x^2}{\beta_x^4}}$$</span>
-<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-95"><a href="#cb7-95" aria-hidden="true" tabindex="-1"></a>Because high linkage disequilibrium (LD) can cause distinct causal variants to appear correlated (especially within the Major Histocompatibility Complex, MHC/HLA), Bayesian colocalization (*coloc.abf*) calculates posterior probabilities for five competing hypotheses:</span>
-<span id="cb7-96"><a href="#cb7-96" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-97"><a href="#cb7-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_0$**: Neither trait has a genetic association in the region.</span>
-<span id="cb7-98"><a href="#cb7-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_1$ / $H_2$**: Only the molecular exposure ($H_1$) or disease outcome ($H_2$) is associated.</span>
-<span id="cb7-99"><a href="#cb7-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_3$**: Both traits are associated, but driven by **two distinct causal variants** ($\text{PP.H3} \ge 0.80$). This indicates an LD artifact or pleiotropic confounding.</span>
-<span id="cb7-100"><a href="#cb7-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_4$**: Both traits share **one common causal variant** ($\text{PP.H4} \ge 0.80$).</span>
-<span id="cb7-101"><a href="#cb7-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-102"><a href="#cb7-102" aria-hidden="true" tabindex="-1"></a><span class="in">`type_mr_coloc()`</span> integrates these statistical criteria into a publication-ready matrix:</span>
-<span id="cb7-103"><a href="#cb7-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-104"><a href="#cb7-104" aria-hidden="true" tabindex="-1"></a><span class="in">```{r pqtl-mr-coloc-demo, fig.width=8.8, fig.height=6.2}</span></span>
-<span id="cb7-105"><a href="#cb7-105" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pqtl_mr_coloc)</span>
-<span id="cb7-106"><a href="#cb7-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-107"><a href="#cb7-107" aria-hidden="true" tabindex="-1"></a><span class="co"># Cis-pQTL MR &amp; Colocalization heatmap (UKB-PPP to FinnGen R12)</span></span>
-<span id="cb7-108"><a href="#cb7-108" aria-hidden="true" tabindex="-1"></a>p_mr <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-109"><a href="#cb7-109" aria-hidden="true" tabindex="-1"></a>  symbol <span class="sc">~</span> label_short,</span>
-<span id="cb7-110"><a href="#cb7-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pqtl_mr_coloc,</span>
-<span id="cb7-111"><a href="#cb7-111" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_mr_coloc</span>(</span>
-<span id="cb7-112"><a href="#cb7-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">set_col              =</span> <span class="st">"set_label"</span>,</span>
-<span id="cb7-113"><a href="#cb7-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">family_col           =</span> <span class="st">"family_label"</span>,</span>
-<span id="cb7-114"><a href="#cb7-114" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_threshold          =</span> <span class="fl">0.05</span>,</span>
-<span id="cb7-115"><a href="#cb7-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">bonferroni           =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb7-116"><a href="#cb7-116" aria-hidden="true" tabindex="-1"></a>    <span class="at">coloc_threshold      =</span> <span class="fl">0.80</span>,</span>
-<span id="cb7-117"><a href="#cb7-117" aria-hidden="true" tabindex="-1"></a>    <span class="at">discordant_threshold =</span> <span class="fl">0.80</span>,</span>
-<span id="cb7-118"><a href="#cb7-118" aria-hidden="true" tabindex="-1"></a>    <span class="at">text_size            =</span> <span class="fl">1.9</span>,</span>
-<span id="cb7-119"><a href="#cb7-119" aria-hidden="true" tabindex="-1"></a>    <span class="at">glyph_size           =</span> <span class="fl">0.95</span></span>
-<span id="cb7-120"><a href="#cb7-120" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-121"><a href="#cb7-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Cis-pQTL Mendelian Randomization &amp; Colocalization Matrix"</span>,</span>
-<span id="cb7-122"><a href="#cb7-122" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Plasma Proteome Signatures of CD8 T-Cell Aging States vs Clinical Endpoints (Terekhova et al., Immunity 2026)"</span>,</span>
-<span id="cb7-123"><a href="#cb7-123" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme    =</span> <span class="st">"minimal"</span></span>
-<span id="cb7-124"><a href="#cb7-124" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-125"><a href="#cb7-125" aria-hidden="true" tabindex="-1"></a>p_mr</span>
-<span id="cb7-126"><a href="#cb7-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-127"><a href="#cb7-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-128"><a href="#cb7-128" aria-hidden="true" tabindex="-1"></a>In this analysis:</span>
-<span id="cb7-129"><a href="#cb7-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**IL7R**: Carries robust colocalization ($\text{PP.H4} &gt; 0.95$) with atopic dermatitis ($\text{OR} = 1.075$, $P = 9.3 \times 10^{-13}$), asthma ($\text{OR} = 1.045$, $P = 2.1 \times 10^{-8}$), and psoriasis ($\text{OR} = 1.075$, $P = 2.6 \times 10^{-6}$) through missense variant rs6897932.</span>
-<span id="cb7-130"><a href="#cb7-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**CD27**: Associated with increased risk of heart failure ($\text{OR} = 1.178$, $P = 4.7 \times 10^{-6}$, $\text{PP.H4} = 0.990$) via rs25680.</span>
-<span id="cb7-131"><a href="#cb7-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**LTB**: Displays extreme significance ($P = 1.2 \times 10^{-29}$ for rheumatoid arthritis, $P = 3.4 \times 10^{-26}$ for type 1 diabetes) but $\text{PP.H3} = 1.000$. Because LTB resides in the MHC, these associations represent LD artifacts and are appropriately displayed in muted italicized gray text.</span>
-<span id="cb7-132"><a href="#cb7-132" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-133"><a href="#cb7-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Single-Cell Immune Lineage Composition: `type_composition()`</span></span>
-<span id="cb7-134"><a href="#cb7-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-135"><a href="#cb7-135" aria-hidden="true" tabindex="-1"></a>Single-cell transcriptomics often tracks changes in cellular proportions across patient cohorts and treatment arms. However, standard ggplot2 limitations allow only one fill scale per plot, preventing concurrent visualization of cell lineages and patient clinical phenotypes.</span>
-<span id="cb7-136"><a href="#cb7-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-137"><a href="#cb7-137" aria-hidden="true" tabindex="-1"></a><span class="in">`type_composition()`</span> resolves this by plotting stacked leukocyte proportions with an independent phenotypic metadata track along the base of the bars:</span>
-<span id="cb7-138"><a href="#cb7-138" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-139"><a href="#cb7-139" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cell-composition-demo, fig.width=8.8, fig.height=5.6}</span></span>
-<span id="cb7-140"><a href="#cb7-140" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(immune_cell_composition)</span>
-<span id="cb7-141"><a href="#cb7-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-142"><a href="#cb7-142" aria-hidden="true" tabindex="-1"></a><span class="co"># Focus on three clinical series (atopic dermatitis, vascular disease, asthma)</span></span>
-<span id="cb7-143"><a href="#cb7-143" aria-hidden="true" tabindex="-1"></a>demo_cohorts <span class="ot">&lt;-</span> <span class="fu">subset</span>(</span>
-<span id="cb7-144"><a href="#cb7-144" aria-hidden="true" tabindex="-1"></a>  immune_cell_composition,</span>
-<span id="cb7-145"><a href="#cb7-145" aria-hidden="true" tabindex="-1"></a>  dataset <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"GSE183953"</span>, <span class="st">"GSE272294"</span>, <span class="st">"GSE288147"</span>)</span>
-<span id="cb7-146"><a href="#cb7-146" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-147"><a href="#cb7-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-148"><a href="#cb7-148" aria-hidden="true" tabindex="-1"></a>p_comp <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-149"><a href="#cb7-149" aria-hidden="true" tabindex="-1"></a>  share <span class="sc">~</span> gsm,</span>
-<span id="cb7-150"><a href="#cb7-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> demo_cohorts,</span>
-<span id="cb7-151"><a href="#cb7-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_composition</span>(</span>
-<span id="cb7-152"><a href="#cb7-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">lineage_col      =</span> <span class="st">"lineage"</span>,</span>
-<span id="cb7-153"><a href="#cb7-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">track_col        =</span> <span class="st">"group"</span>,</span>
-<span id="cb7-154"><a href="#cb7-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">facet_col        =</span> <span class="st">"dataset"</span>,</span>
-<span id="cb7-155"><a href="#cb7-155" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette          =</span> <span class="st">"nature"</span>,</span>
-<span id="cb7-156"><a href="#cb7-156" aria-hidden="true" tabindex="-1"></a>    <span class="at">lineage_name     =</span> <span class="st">"Leukocyte Lineage"</span>,</span>
-<span id="cb7-157"><a href="#cb7-157" aria-hidden="true" tabindex="-1"></a>    <span class="at">track_name       =</span> <span class="st">"Clinical Cohort / Status"</span>,</span>
-<span id="cb7-158"><a href="#cb7-158" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_percentages =</span> <span class="cn">TRUE</span></span>
-<span id="cb7-159"><a href="#cb7-159" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-160"><a href="#cb7-160" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Single-Cell Leukocyte Composition with Integrated Clinical Phenotype Track"</span>,</span>
-<span id="cb7-161"><a href="#cb7-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Lineage Fractions Across Allergic and Vascular Blood Series (NCBI GEO)"</span>,</span>
-<span id="cb7-162"><a href="#cb7-162" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Individual Blood Libraries (Grouped by Disease Strata)"</span>,</span>
-<span id="cb7-163"><a href="#cb7-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="st">"Percentage of Total Leukocytes"</span></span>
-<span id="cb7-164"><a href="#cb7-164" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-165"><a href="#cb7-165" aria-hidden="true" tabindex="-1"></a>p_comp</span>
-<span id="cb7-166"><a href="#cb7-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-167"><a href="#cb7-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-168"><a href="#cb7-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Paired Pre-vs-Post Intervention Trajectories: `type_slope()`</span></span>
-<span id="cb7-169"><a href="#cb7-169" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-170"><a href="#cb7-170" aria-hidden="true" tabindex="-1"></a>For paired clinical cohorts (e.g. patients evaluated before and after targeted biologic therapy or lipid lowering), <span class="in">`type_slope()`</span> provides paired trajectory lines with horizontal reference thresholds:</span>
-<span id="cb7-171"><a href="#cb7-171" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-172"><a href="#cb7-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r paired-trajectory-demo, fig.width=8.0, fig.height=4.6}</span></span>
-<span id="cb7-173"><a href="#cb7-173" aria-hidden="true" tabindex="-1"></a><span class="co"># Paired GZMK / GZMB balance in blood before and after treatment</span></span>
-<span id="cb7-174"><a href="#cb7-174" aria-hidden="true" tabindex="-1"></a>paired_demo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb7-175"><a href="#cb7-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">donor     =</span> <span class="fu">rep</span>(<span class="fu">paste0</span>(<span class="st">"PT"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>), <span class="at">each =</span> <span class="dv">2</span>),</span>
-<span id="cb7-176"><a href="#cb7-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">timepoint =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>), <span class="dv">8</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>)),</span>
-<span id="cb7-177"><a href="#cb7-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">balance   =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.84</span>, <span class="sc">-</span><span class="fl">1.41</span>,  <span class="sc">-</span><span class="fl">1.80</span>, <span class="sc">-</span><span class="fl">0.10</span>,  <span class="sc">-</span><span class="fl">2.01</span>, <span class="sc">-</span><span class="fl">1.99</span>,  <span class="sc">-</span><span class="fl">1.49</span>, <span class="sc">-</span><span class="fl">1.52</span>,</span>
-<span id="cb7-178"><a href="#cb7-178" aria-hidden="true" tabindex="-1"></a>                 <span class="fl">0.03</span>,  <span class="fl">0.38</span>,   <span class="fl">0.44</span>,  <span class="fl">0.12</span>,  <span class="sc">-</span><span class="fl">0.22</span>, <span class="sc">-</span><span class="fl">0.15</span>,   <span class="fl">1.49</span>,  <span class="fl">1.12</span>),</span>
-<span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>  <span class="at">cohort    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Atopic Dermatitis (Dupilumab)"</span>, <span class="st">"Atherosclerosis (Lipid Lowering)"</span>), <span class="at">each =</span> <span class="dv">8</span>)</span>
-<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>p_slope <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>  balance <span class="sc">~</span> timepoint <span class="sc">|</span> cohort,</span>
-<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> paired_demo,</span>
-<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_slope</span>(</span>
-<span id="cb7-186"><a href="#cb7-186" aria-hidden="true" tabindex="-1"></a>    <span class="at">pair                     =</span> <span class="st">"donor"</span>,</span>
-<span id="cb7-187"><a href="#cb7-187" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line           =</span> <span class="dv">0</span>,</span>
-<span id="cb7-188"><a href="#cb7-188" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_linetype  =</span> <span class="st">"dashed"</span>,</span>
-<span id="cb7-189"><a href="#cb7-189" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_linewidth =</span> <span class="fl">0.45</span>,</span>
-<span id="cb7-190"><a href="#cb7-190" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_color     =</span> <span class="st">"grey50"</span>,</span>
-<span id="cb7-191"><a href="#cb7-191" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth                =</span> <span class="fl">0.85</span>,</span>
-<span id="cb7-192"><a href="#cb7-192" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size               =</span> <span class="fl">2.8</span></span>
-<span id="cb7-193"><a href="#cb7-193" aria-hidden="true" tabindex="-1"></a>  ),</span>
-<span id="cb7-194"><a href="#cb7-194" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Paired Cellular Balance Before and After Therapy"</span>,</span>
-<span id="cb7-195"><a href="#cb7-195" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Horizontal Zero Line Marks GZMK+ vs GZMB+ Effector-Memory T-Cell Equivalence"</span>,</span>
-<span id="cb7-196"><a href="#cb7-196" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Clinical Time Point"</span>,</span>
-<span id="cb7-197"><a href="#cb7-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(log[<span class="dv">2</span>]<span class="sc">~</span><span class="st">"(GZMK+ / GZMB+ Ratio)"</span>)</span>
-<span id="cb7-198"><a href="#cb7-198" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb7-199"><a href="#cb7-199" aria-hidden="true" tabindex="-1"></a>p_slope</span>
-<span id="cb7-200"><a href="#cb7-200" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-201"><a href="#cb7-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-202"><a href="#cb7-202" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb7-203"><a href="#cb7-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-204"><a href="#cb7-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tumor Clonal Evolution: `type = "fishplot"` &amp; `type = "phylo_tree"`</span></span>
-<span id="cb7-205"><a href="#cb7-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-206"><a href="#cb7-206" aria-hidden="true" tabindex="-1"></a>Modeled after @sng2026genomic (*Nature Reviews Gastroenterology &amp; Hepatology* 2026, colorectal cancer genomic and epigenomic evolution), <span class="in">`type_fishplot()`</span> (alias <span class="in">`type_clonal_evolution()`</span>) and <span class="in">`type_phylo_tree()`</span> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<span class="in">`Adenoma`</span> $t_1$ / <span class="in">`Carcinoma`</span> $t_2$), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</span>
-<span id="cb7-207"><a href="#cb7-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-208"><a href="#cb7-208" aria-hidden="true" tabindex="-1"></a><span class="in">```{r clonal-evolution-demo, fig.width=9.5, fig.height=7.8, message=FALSE, warning=FALSE}</span></span>
-<span id="cb7-209"><a href="#cb7-209" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
-<span id="cb7-210"><a href="#cb7-210" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb7-211"><a href="#cb7-211" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
-<span id="cb7-212"><a href="#cb7-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-213"><a href="#cb7-213" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">generate_demo_clonal_evolution</span>()</span>
-<span id="cb7-214"><a href="#cb7-214" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
-<span id="cb7-215"><a href="#cb7-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-216"><a href="#cb7-216" aria-hidden="true" tabindex="-1"></a>p_fish <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
-<span id="cb7-217"><a href="#cb7-217" aria-hidden="true" tabindex="-1"></a>  size <span class="sc">~</span> time <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>fish_df,</span>
-<span id="cb7-218"><a href="#cb7-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_fishplot</span>(<span class="at">landmarks =</span> d<span class="sc">$</span>landmarks_df, <span class="at">events =</span> d<span class="sc">$</span>events_df)</span>
-<span id="cb7-219"><a href="#cb7-219" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
-<span id="cb7-220"><a href="#cb7-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-221"><a href="#cb7-221" aria-hidden="true" tabindex="-1"></a>p_hm <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>expr_df, <span class="fu">aes</span>(Sample, Gene, <span class="at">fill =</span> Expression)) <span class="sc">+</span></span>
-<span id="cb7-222"><a href="#cb7-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
-<span id="cb7-223"><a href="#cb7-223" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"plasma"</span>, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.9</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">name =</span> <span class="st">"Gene</span><span class="sc">\n</span><span class="st">expression"</span>) <span class="sc">+</span></span>
-<span id="cb7-224"><a href="#cb7-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"High plasticity"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb7-225"><a href="#cb7-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
-<span id="cb7-226"><a href="#cb7-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.5</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
-<span id="cb7-227"><a href="#cb7-227" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.key.height =</span> <span class="fu">unit</span>(<span class="dv">4</span>, <span class="st">"mm"</span>), <span class="at">legend.key.width =</span> <span class="fu">unit</span>(<span class="fl">2.8</span>, <span class="st">"mm"</span>))</span>
-<span id="cb7-228"><a href="#cb7-228" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-229"><a href="#cb7-229" aria-hidden="true" tabindex="-1"></a>p_top <span class="ot">&lt;-</span> (p_fish <span class="sc">|</span> p_hm) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="fl">4.6</span>, <span class="fl">1.0</span>))</span>
-<span id="cb7-230"><a href="#cb7-230" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-231"><a href="#cb7-231" aria-hidden="true" tabindex="-1"></a>p_tb <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>tree_branched, <span class="at">type =</span> <span class="fu">type_phylo_tree</span>(<span class="at">scale_bar =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
-<span id="cb7-232"><a href="#cb7-232" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
-<span id="cb7-233"><a href="#cb7-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-234"><a href="#cb7-234" aria-hidden="true" tabindex="-1"></a>p_tc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>tree_sweep, <span class="at">type =</span> <span class="fu">type_phylo_tree</span>()) <span class="sc">+</span></span>
-<span id="cb7-235"><a href="#cb7-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">3.55</span>, <span class="at">xmax =</span> <span class="fl">4.45</span>, <span class="at">ymin =</span> <span class="fl">0.35</span>, <span class="at">ymax =</span> <span class="fl">0.95</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#555555"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb7-236"><a href="#cb7-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">4.0</span>, <span class="at">y =</span> <span class="fl">1.05</span>, <span class="at">label =</span> <span class="st">"Extinct</span><span class="sc">\n</span><span class="st">subclone"</span>, <span class="at">size =</span> <span class="fl">2.6</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
-<span id="cb7-237"><a href="#cb7-237" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">5.4</span>, <span class="at">xmax =</span> <span class="fl">6.0</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="fl">0.72</span>, <span class="at">ymax =</span> <span class="fl">0.72</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#555555"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb7-238"><a href="#cb7-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">5.7</span>, <span class="at">y =</span> <span class="fl">0.88</span>, <span class="at">label =</span> <span class="st">"Passenger</span><span class="sc">\n</span><span class="st">mutations"</span>, <span class="at">size =</span> <span class="fl">2.6</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
-<span id="cb7-239"><a href="#cb7-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
-<span id="cb7-240"><a href="#cb7-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-241"><a href="#cb7-241" aria-hidden="true" tabindex="-1"></a>p_vd <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>vaf_early, <span class="fu">aes</span>(VAF, <span class="at">fill =</span> Clone)) <span class="sc">+</span></span>
-<span id="cb7-242"><a href="#cb7-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">34</span>, <span class="at">position =</span> <span class="st">"identity"</span>, <span class="at">alpha =</span> <span class="fl">0.82</span>) <span class="sc">+</span></span>
-<span id="cb7-243"><a href="#cb7-243" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Neutral tail"</span> <span class="ot">=</span> <span class="st">"#8E99A4"</span>, <span class="st">"PIK3CA"</span> <span class="ot">=</span> <span class="st">"#9DD84B"</span>, <span class="st">"KRAS"</span> <span class="ot">=</span> <span class="st">"#E6B422"</span>, <span class="st">"Clonal peak"</span> <span class="ot">=</span> <span class="st">"#45B3B8"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb7-244"><a href="#cb7-244" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.38</span>, <span class="at">y =</span> <span class="dv">145</span>, <span class="at">label =</span> <span class="st">"Clonal peak"</span>, <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
-<span id="cb7-245"><a href="#cb7-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"d"</span>, <span class="at">x =</span> <span class="st">"VAF"</span>, <span class="at">y =</span> <span class="st">"Number of mutations"</span>) <span class="sc">+</span></span>
-<span id="cb7-246"><a href="#cb7-246" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">9.5</span>) <span class="sc">+</span></span>
-<span id="cb7-247"><a href="#cb7-247" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(), <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
-<span id="cb7-248"><a href="#cb7-248" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-249"><a href="#cb7-249" aria-hidden="true" tabindex="-1"></a>p_ve <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>vaf_late, <span class="fu">aes</span>(VAF, <span class="at">fill =</span> Clone)) <span class="sc">+</span></span>
-<span id="cb7-250"><a href="#cb7-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">34</span>, <span class="at">position =</span> <span class="st">"identity"</span>, <span class="at">alpha =</span> <span class="fl">0.86</span>) <span class="sc">+</span></span>
-<span id="cb7-251"><a href="#cb7-251" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Passenger tail"</span> <span class="ot">=</span> <span class="st">"#C0392B"</span>, <span class="st">"Clonal peak"</span> <span class="ot">=</span> <span class="st">"#F28E2B"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
-<span id="cb7-252"><a href="#cb7-252" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.38</span>, <span class="at">y =</span> <span class="dv">165</span>, <span class="at">label =</span> <span class="st">"Clonal peak"</span>, <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
-<span id="cb7-253"><a href="#cb7-253" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"e"</span>, <span class="at">x =</span> <span class="st">"VAF"</span>, <span class="at">y =</span> <span class="st">"Number of mutations"</span>) <span class="sc">+</span></span>
-<span id="cb7-254"><a href="#cb7-254" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">9.5</span>) <span class="sc">+</span></span>
-<span id="cb7-255"><a href="#cb7-255" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(), <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
-<span id="cb7-256"><a href="#cb7-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-257"><a href="#cb7-257" aria-hidden="true" tabindex="-1"></a>p_top <span class="sc">/</span> (p_tb <span class="sc">|</span> p_tc) <span class="sc">/</span> (p_vd <span class="sc">|</span> p_ve) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">1.65</span>, <span class="fl">0.72</span>, <span class="fl">0.88</span>))</span>
-<span id="cb7-258"><a href="#cb7-258" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb7-259"><a href="#cb7-259" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-260"><a href="#cb7-260" aria-hidden="true" tabindex="-1"></a>---</span>
-<span id="cb7-261"><a href="#cb7-261" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-262"><a href="#cb7-262" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
-<span id="cb7-263"><a href="#cb7-263" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-264"><a href="#cb7-264" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
-<span id="cb7-265"><a href="#cb7-265" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-266"><a href="#cb7-266" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
-<span id="cb7-267"><a href="#cb7-267" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
-<span id="cb7-268"><a href="#cb7-268" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_manhattan()`</span> <span class="pp">|</span> Genome-wide association (GWAS / mGWAS) Manhattan plot across chromosomes with lead-locus labeling. <span class="pp">|</span> <span class="in">`threshold = 0.05`</span>, <span class="in">`is_already_log10 = FALSE`</span>, <span class="in">`point_size = 1.2`</span>, <span class="in">`chr_colors = c("#2B5C8F", "#82B0D2")`</span>, <span class="in">`highlight_color = "#E64B35"`</span>, <span class="in">`label_hits = TRUE`</span>, <span class="in">`label_col = NULL`</span>, <span class="in">`max_overlaps = 25`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders alternating chromosome blocks, significance threshold line, highlighted lead variants, and repelled locus labels. <span class="pp">|</span></span>
-<span id="cb7-269"><a href="#cb7-269" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mr_coloc()`</span> <span class="pp">|</span> Proteome-wide Mendelian randomization and colocalization (PP.H4 / PP.H3) evidence grid. <span class="pp">|</span> <span class="in">`beta_col`</span>, <span class="in">`se_col`</span>, <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, <span class="in">`pp3_col`</span>, <span class="in">`fdr_col`</span>, <span class="in">`p_threshold = 0.05`</span>, <span class="in">`bonferroni = TRUE`</span>, <span class="in">`coloc_threshold = 0.8`</span>, <span class="in">`discordant_threshold = 0.8`</span>, <span class="in">`colors = c("#2166AC", "white", "#B2182B")`</span>, <span class="in">`limits = c(-6, 6)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws a diverging Wald-ratio $z$-score matrix overlaid with triangle glyphs marking strong colocalization ($\text{PP.H4} \ge 0.8$) and discordance flags. <span class="pp">|</span></span>
-<span id="cb7-270"><a href="#cb7-270" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_composition()`</span> <span class="pp">|</span> Stacked relative-abundance / cell-lineage composition bars with an aligned clinical cohort track. <span class="pp">|</span> <span class="in">`sample_col`</span>, <span class="in">`lineage_col`</span>, <span class="in">`share_col`</span>, <span class="in">`track_col`</span>, <span class="in">`facet_col`</span>, <span class="in">`track_y = -0.05`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`show_percentages = TRUE`</span>, <span class="in">`reorder_by_track = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders 100% stacked sample bars ordered by clinical phenotype track with a bottom phenotype ribbon. <span class="pp">|</span></span>
-<span id="cb7-271"><a href="#cb7-271" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_slope()`</span> <span class="pp">|</span> Paired immune-ageing or pre/post trajectory comparisons across matched donors. <span class="pp">|</span> <span class="in">`pair`</span>, <span class="in">`color_by`</span>, <span class="in">`linewidth = 0.65`</span>, <span class="in">`point_size = 2.6`</span>, <span class="in">`reference_line = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders paired slopes connecting matched observations. <span class="pp">|</span></span>
-<span id="cb7-272"><a href="#cb7-272" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_fishplot()`</span> / <span class="in">`type_phylo_tree()`</span> <span class="pp">|</span> Nested Muller/fishplot clonal evolution and clonal phylogenetic trees (<span class="in">`generate_demo_clonal_evolution()`</span>). <span class="pp">|</span> <span class="in">`parent`</span>, <span class="in">`landmarks`</span>, <span class="in">`events`</span>, <span class="in">`passengers = TRUE`</span>, <span class="in">`extinct`</span>, <span class="in">`scale_bar = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> objects for multi-panel tumor evolution and VAF composites. <span class="pp">|</span></span>
-<span id="cb7-273"><a href="#cb7-273" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-274"><a href="#cb7-274" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
-<span id="cb7-275"><a href="#cb7-275" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-276"><a href="#cb7-276" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_manhattan()`</span>, set <span class="in">`threshold = 5e-8`</span> for standard human GWAS or <span class="in">`1e-5`</span> for suggestive mGWAS loci; set <span class="in">`is_already_log10 = TRUE`</span> if the y-column is already $-\log_{10}(P)$.</span>
-<span id="cb7-277"><a href="#cb7-277" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_mr_coloc()`</span>, columns for <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, and <span class="in">`pp3_col`</span> can be auto-detected from standard summary tables or named explicitly for full reproducibility.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Statistical Genetics and Multi-Omics Functional Mapping</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>Genome-Wide Association Studies (GWAS), Microbial GWAS (mGWAS), and Proteomic Quantitative Trait Loci (pQTL) map genetic variants to organism-level phenotypes, microbial virulence, and molecular cellular targets. <span class="in">`cliomicplot`</span> provides chromosomal Manhattan architectures, two-sample Mendelian Randomization colocalization matrices, single-cell lineage composition tracks, and paired intervention trajectories.</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">## Multi-Chromosome Human GWAS: `p ~ bp | chr`</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>In human genetics, variants are distributed across chromosomes 1 through 22. Alternating chromosome colors and standard significance thresholds ($\tau_{\text{GWAS}} = 5 \times 10^{-8}$ and suggestive $1 \times 10^{-5}$) mark genome-wide hits:</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>$$\tau_{\text{GWAS}} = -\log_{10}(5 \times 10^{-8}) \approx 7.30$$</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="in">```{r manhattan-multi-demo, fig.width=8.5, fig.height=4.8}</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>n_snps <span class="ot">&lt;-</span> <span class="dv">600</span></span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>chroms <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">each =</span> <span class="dv">120</span>), <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>bps <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">seq</span>(<span class="fl">1e5</span>, <span class="fl">2e7</span>, <span class="at">length.out =</span> <span class="dv">120</span>), <span class="dv">5</span>)</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>pvals <span class="ot">&lt;-</span> <span class="fu">runif</span>(n_snps, <span class="fl">0.001</span>, <span class="fl">1.0</span>)</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>snps <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"rs"</span>, <span class="dv">1000</span><span class="sc">:</span>(<span class="dv">1000</span> <span class="sc">+</span> n_snps <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Inject genome-wide significant lead variants</span></span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>lead_hits <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">185</span>, <span class="dv">312</span>, <span class="dv">450</span>)</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>pvals[lead_hits] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.1e-9</span>, <span class="fl">4.8e-11</span>, <span class="fl">1.2e-8</span>, <span class="fl">3.5e-10</span>)</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>gwas_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">chr =</span> chroms,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>  <span class="at">bp  =</span> bps,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">p   =</span> pvals,</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">snp =</span> snps</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>p_gwas <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>  p <span class="sc">~</span> bp <span class="sc">|</span> chr,</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> gwas_df,</span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_manhattan</span>(</span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">threshold       =</span> <span class="fl">5e-8</span>,</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_hits      =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size      =</span> <span class="fl">1.5</span></span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Genome-Wide Association Study (GWAS)"</span>,</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Chromosomal distribution of variant associations with suggestive and genome-wide thresholds"</span>,</span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Chromosome"</span>,</span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(<span class="sc">-</span>log[<span class="dv">10</span>]<span class="sc">~</span><span class="fu">italic</span>(P))</span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>p_gwas</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-51"><a href="#cb8-51" aria-hidden="true" tabindex="-1"></a><span class="fu">## Microbial GWAS (mGWAS) Along Bacterial Genomes</span></span>
+<span id="cb8-52"><a href="#cb8-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-53"><a href="#cb8-53" aria-hidden="true" tabindex="-1"></a>Microbial GWAS evaluates single nucleotide variants along circular bacterial chromosomes (e.g. *Staphylococcus aureus*, ~2.8 Mb):</span>
+<span id="cb8-54"><a href="#cb8-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-55"><a href="#cb8-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r manhattan-bacterial-demo, fig.width=8.0, fig.height=4.2}</span></span>
+<span id="cb8-56"><a href="#cb8-56" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb8-57"><a href="#cb8-57" aria-hidden="true" tabindex="-1"></a>mgwas_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-58"><a href="#cb8-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">pos  =</span> <span class="fu">seq</span>(<span class="dv">2000</span>, <span class="dv">400000</span>, <span class="at">by =</span> <span class="dv">2500</span>),</span>
+<span id="cb8-59"><a href="#cb8-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">qval =</span> <span class="fu">runif</span>(<span class="dv">160</span>, <span class="fl">0.02</span>, <span class="fl">1.0</span>),</span>
+<span id="cb8-60"><a href="#cb8-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> <span class="st">""</span>,</span>
+<span id="cb8-61"><a href="#cb8-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb8-62"><a href="#cb8-62" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-63"><a href="#cb8-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-64"><a href="#cb8-64" aria-hidden="true" tabindex="-1"></a><span class="co"># Insert significant virulence and resistance alleles</span></span>
+<span id="cb8-65"><a href="#cb8-65" aria-hidden="true" tabindex="-1"></a>hit_positions <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">22</span>, <span class="dv">68</span>, <span class="dv">114</span>, <span class="dv">142</span>)</span>
+<span id="cb8-66"><a href="#cb8-66" aria-hidden="true" tabindex="-1"></a>mgwas_df<span class="sc">$</span>qval[hit_positions] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">3.2e-5</span>, <span class="fl">8.4e-6</span>, <span class="fl">4.1e-7</span>, <span class="fl">1.9e-5</span>)</span>
+<span id="cb8-67"><a href="#cb8-67" aria-hidden="true" tabindex="-1"></a>mgwas_df<span class="sc">$</span>gene[hit_positions] <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"agrA"</span>, <span class="st">"mecA"</span>, <span class="st">"tsst-1"</span>, <span class="st">"ebpS"</span>)</span>
+<span id="cb8-68"><a href="#cb8-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-69"><a href="#cb8-69" aria-hidden="true" tabindex="-1"></a>p_mgwas <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-70"><a href="#cb8-70" aria-hidden="true" tabindex="-1"></a>  qval <span class="sc">~</span> pos,</span>
+<span id="cb8-71"><a href="#cb8-71" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> mgwas_df,</span>
+<span id="cb8-72"><a href="#cb8-72" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_manhattan</span>(</span>
+<span id="cb8-73"><a href="#cb8-73" aria-hidden="true" tabindex="-1"></a>    <span class="at">threshold  =</span> <span class="fl">0.01</span>,</span>
+<span id="cb8-74"><a href="#cb8-74" aria-hidden="true" tabindex="-1"></a>    <span class="at">label_col  =</span> <span class="st">"gene"</span>,</span>
+<span id="cb8-75"><a href="#cb8-75" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size =</span> <span class="fl">1.4</span>,</span>
+<span id="cb8-76"><a href="#cb8-76" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlab       =</span> <span class="st">"Staphylococcus aureus Genome Position (bp)"</span>,</span>
+<span id="cb8-77"><a href="#cb8-77" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab       =</span> <span class="fu">expression</span>(<span class="sc">-</span>log[<span class="dv">10</span>]<span class="sc">~</span><span class="fu">italic</span>(q))</span>
+<span id="cb8-78"><a href="#cb8-78" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>  <span class="at">preset =</span> <span class="st">"science"</span>,</span>
+<span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>  <span class="at">title  =</span> <span class="st">"Microbial GWAS: Virulence Variants Associated with Disease Severity"</span></span>
+<span id="cb8-81"><a href="#cb8-81" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-82"><a href="#cb8-82" aria-hidden="true" tabindex="-1"></a>p_mgwas</span>
+<span id="cb8-83"><a href="#cb8-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-84"><a href="#cb8-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-85"><a href="#cb8-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Cis-pQTL Mendelian Randomization and Colocalization: `type_mr_coloc()`</span></span>
+<span id="cb8-86"><a href="#cb8-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-87"><a href="#cb8-87" aria-hidden="true" tabindex="-1"></a>Translating GWAS risk variants into actionable therapeutic targets requires distinguishing causal proteins from bystander biomarkers. Two-sample Mendelian Randomization (MR) uses cis-protein quantitative trait loci (cis-pQTLs) as genetic instruments:</span>
+<span id="cb8-88"><a href="#cb8-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-89"><a href="#cb8-89" aria-hidden="true" tabindex="-1"></a>$$b_{\text{MR}} = \frac{\hat{\beta}_{\text{outcome}}}{\hat{\beta}_{\text{exposure}}}$$</span>
+<span id="cb8-90"><a href="#cb8-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-91"><a href="#cb8-91" aria-hidden="true" tabindex="-1"></a>The standard error is estimated using the second-order delta method:</span>
+<span id="cb8-92"><a href="#cb8-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-93"><a href="#cb8-93" aria-hidden="true" tabindex="-1"></a>$$\text{SE}(b_{\text{MR}}) \approx \sqrt{\frac{\sigma_y^2}{\beta_x^2} + \frac{\beta_y^2 \sigma_x^2}{\beta_x^4}}$$</span>
+<span id="cb8-94"><a href="#cb8-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-95"><a href="#cb8-95" aria-hidden="true" tabindex="-1"></a>Because high linkage disequilibrium (LD) can cause distinct causal variants to appear correlated (especially within the Major Histocompatibility Complex, MHC/HLA), Bayesian colocalization (*coloc.abf*) calculates posterior probabilities for five competing hypotheses:</span>
+<span id="cb8-96"><a href="#cb8-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-97"><a href="#cb8-97" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_0$**: Neither trait has a genetic association in the region.</span>
+<span id="cb8-98"><a href="#cb8-98" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_1$ / $H_2$**: Only the molecular exposure ($H_1$) or disease outcome ($H_2$) is associated.</span>
+<span id="cb8-99"><a href="#cb8-99" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_3$**: Both traits are associated, but driven by **two distinct causal variants** ($\text{PP.H3} \ge 0.80$). This indicates an LD artifact or pleiotropic confounding.</span>
+<span id="cb8-100"><a href="#cb8-100" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$H_4$**: Both traits share **one common causal variant** ($\text{PP.H4} \ge 0.80$).</span>
+<span id="cb8-101"><a href="#cb8-101" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-102"><a href="#cb8-102" aria-hidden="true" tabindex="-1"></a><span class="in">`type_mr_coloc()`</span> integrates these statistical criteria into a publication-ready matrix:</span>
+<span id="cb8-103"><a href="#cb8-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-104"><a href="#cb8-104" aria-hidden="true" tabindex="-1"></a><span class="in">```{r pqtl-mr-coloc-demo, fig.width=8.8, fig.height=6.2}</span></span>
+<span id="cb8-105"><a href="#cb8-105" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pqtl_mr_coloc)</span>
+<span id="cb8-106"><a href="#cb8-106" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-107"><a href="#cb8-107" aria-hidden="true" tabindex="-1"></a><span class="co"># Cis-pQTL MR &amp; Colocalization heatmap (UKB-PPP to FinnGen R12)</span></span>
+<span id="cb8-108"><a href="#cb8-108" aria-hidden="true" tabindex="-1"></a>p_mr <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-109"><a href="#cb8-109" aria-hidden="true" tabindex="-1"></a>  symbol <span class="sc">~</span> label_short,</span>
+<span id="cb8-110"><a href="#cb8-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> pqtl_mr_coloc,</span>
+<span id="cb8-111"><a href="#cb8-111" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_mr_coloc</span>(</span>
+<span id="cb8-112"><a href="#cb8-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">set_col              =</span> <span class="st">"set_label"</span>,</span>
+<span id="cb8-113"><a href="#cb8-113" aria-hidden="true" tabindex="-1"></a>    <span class="at">family_col           =</span> <span class="st">"family_label"</span>,</span>
+<span id="cb8-114"><a href="#cb8-114" aria-hidden="true" tabindex="-1"></a>    <span class="at">p_threshold          =</span> <span class="fl">0.05</span>,</span>
+<span id="cb8-115"><a href="#cb8-115" aria-hidden="true" tabindex="-1"></a>    <span class="at">bonferroni           =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb8-116"><a href="#cb8-116" aria-hidden="true" tabindex="-1"></a>    <span class="at">coloc_threshold      =</span> <span class="fl">0.80</span>,</span>
+<span id="cb8-117"><a href="#cb8-117" aria-hidden="true" tabindex="-1"></a>    <span class="at">discordant_threshold =</span> <span class="fl">0.80</span>,</span>
+<span id="cb8-118"><a href="#cb8-118" aria-hidden="true" tabindex="-1"></a>    <span class="at">text_size            =</span> <span class="fl">1.9</span>,</span>
+<span id="cb8-119"><a href="#cb8-119" aria-hidden="true" tabindex="-1"></a>    <span class="at">glyph_size           =</span> <span class="fl">0.95</span></span>
+<span id="cb8-120"><a href="#cb8-120" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-121"><a href="#cb8-121" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Cis-pQTL Mendelian Randomization &amp; Colocalization Matrix"</span>,</span>
+<span id="cb8-122"><a href="#cb8-122" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Plasma Proteome Signatures of CD8 T-Cell Aging States vs Clinical Endpoints (Terekhova et al., Immunity 2026)"</span>,</span>
+<span id="cb8-123"><a href="#cb8-123" aria-hidden="true" tabindex="-1"></a>  <span class="at">theme    =</span> <span class="st">"minimal"</span></span>
+<span id="cb8-124"><a href="#cb8-124" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-125"><a href="#cb8-125" aria-hidden="true" tabindex="-1"></a>p_mr</span>
+<span id="cb8-126"><a href="#cb8-126" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-127"><a href="#cb8-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-128"><a href="#cb8-128" aria-hidden="true" tabindex="-1"></a>In this analysis:</span>
+<span id="cb8-129"><a href="#cb8-129" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**IL7R**: Carries robust colocalization ($\text{PP.H4} &gt; 0.95$) with atopic dermatitis ($\text{OR} = 1.075$, $P = 9.3 \times 10^{-13}$), asthma ($\text{OR} = 1.045$, $P = 2.1 \times 10^{-8}$), and psoriasis ($\text{OR} = 1.075$, $P = 2.6 \times 10^{-6}$) through missense variant rs6897932.</span>
+<span id="cb8-130"><a href="#cb8-130" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**CD27**: Associated with increased risk of heart failure ($\text{OR} = 1.178$, $P = 4.7 \times 10^{-6}$, $\text{PP.H4} = 0.990$) via rs25680.</span>
+<span id="cb8-131"><a href="#cb8-131" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**LTB**: Displays extreme significance ($P = 1.2 \times 10^{-29}$ for rheumatoid arthritis, $P = 3.4 \times 10^{-26}$ for type 1 diabetes) but $\text{PP.H3} = 1.000$. Because LTB resides in the MHC, these associations represent LD artifacts and are appropriately displayed in muted italicized gray text.</span>
+<span id="cb8-132"><a href="#cb8-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-133"><a href="#cb8-133" aria-hidden="true" tabindex="-1"></a><span class="fu">## Single-Cell Immune Lineage Composition: `type_composition()`</span></span>
+<span id="cb8-134"><a href="#cb8-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-135"><a href="#cb8-135" aria-hidden="true" tabindex="-1"></a>Single-cell transcriptomics often tracks changes in cellular proportions across patient cohorts and treatment arms. However, standard ggplot2 limitations allow only one fill scale per plot, preventing concurrent visualization of cell lineages and patient clinical phenotypes.</span>
+<span id="cb8-136"><a href="#cb8-136" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-137"><a href="#cb8-137" aria-hidden="true" tabindex="-1"></a><span class="in">`type_composition()`</span> resolves this by plotting stacked leukocyte proportions with an independent phenotypic metadata track along the base of the bars:</span>
+<span id="cb8-138"><a href="#cb8-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-139"><a href="#cb8-139" aria-hidden="true" tabindex="-1"></a><span class="in">```{r cell-composition-demo, fig.width=8.8, fig.height=5.6}</span></span>
+<span id="cb8-140"><a href="#cb8-140" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(immune_cell_composition)</span>
+<span id="cb8-141"><a href="#cb8-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-142"><a href="#cb8-142" aria-hidden="true" tabindex="-1"></a><span class="co"># Focus on three clinical series (atopic dermatitis, vascular disease, asthma)</span></span>
+<span id="cb8-143"><a href="#cb8-143" aria-hidden="true" tabindex="-1"></a>demo_cohorts <span class="ot">&lt;-</span> <span class="fu">subset</span>(</span>
+<span id="cb8-144"><a href="#cb8-144" aria-hidden="true" tabindex="-1"></a>  immune_cell_composition,</span>
+<span id="cb8-145"><a href="#cb8-145" aria-hidden="true" tabindex="-1"></a>  dataset <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"GSE183953"</span>, <span class="st">"GSE272294"</span>, <span class="st">"GSE288147"</span>)</span>
+<span id="cb8-146"><a href="#cb8-146" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-147"><a href="#cb8-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-148"><a href="#cb8-148" aria-hidden="true" tabindex="-1"></a>p_comp <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-149"><a href="#cb8-149" aria-hidden="true" tabindex="-1"></a>  share <span class="sc">~</span> gsm,</span>
+<span id="cb8-150"><a href="#cb8-150" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> demo_cohorts,</span>
+<span id="cb8-151"><a href="#cb8-151" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_composition</span>(</span>
+<span id="cb8-152"><a href="#cb8-152" aria-hidden="true" tabindex="-1"></a>    <span class="at">lineage_col      =</span> <span class="st">"lineage"</span>,</span>
+<span id="cb8-153"><a href="#cb8-153" aria-hidden="true" tabindex="-1"></a>    <span class="at">track_col        =</span> <span class="st">"group"</span>,</span>
+<span id="cb8-154"><a href="#cb8-154" aria-hidden="true" tabindex="-1"></a>    <span class="at">facet_col        =</span> <span class="st">"dataset"</span>,</span>
+<span id="cb8-155"><a href="#cb8-155" aria-hidden="true" tabindex="-1"></a>    <span class="at">palette          =</span> <span class="st">"nature"</span>,</span>
+<span id="cb8-156"><a href="#cb8-156" aria-hidden="true" tabindex="-1"></a>    <span class="at">lineage_name     =</span> <span class="st">"Leukocyte Lineage"</span>,</span>
+<span id="cb8-157"><a href="#cb8-157" aria-hidden="true" tabindex="-1"></a>    <span class="at">track_name       =</span> <span class="st">"Clinical Cohort / Status"</span>,</span>
+<span id="cb8-158"><a href="#cb8-158" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_percentages =</span> <span class="cn">TRUE</span></span>
+<span id="cb8-159"><a href="#cb8-159" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-160"><a href="#cb8-160" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Single-Cell Leukocyte Composition with Integrated Clinical Phenotype Track"</span>,</span>
+<span id="cb8-161"><a href="#cb8-161" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Lineage Fractions Across Allergic and Vascular Blood Series (NCBI GEO)"</span>,</span>
+<span id="cb8-162"><a href="#cb8-162" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Individual Blood Libraries (Grouped by Disease Strata)"</span>,</span>
+<span id="cb8-163"><a href="#cb8-163" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="st">"Percentage of Total Leukocytes"</span></span>
+<span id="cb8-164"><a href="#cb8-164" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-165"><a href="#cb8-165" aria-hidden="true" tabindex="-1"></a>p_comp</span>
+<span id="cb8-166"><a href="#cb8-166" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-167"><a href="#cb8-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-168"><a href="#cb8-168" aria-hidden="true" tabindex="-1"></a><span class="fu">## Paired Pre-vs-Post Intervention Trajectories: `type_slope()`</span></span>
+<span id="cb8-169"><a href="#cb8-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-170"><a href="#cb8-170" aria-hidden="true" tabindex="-1"></a>For paired clinical cohorts (e.g. patients evaluated before and after targeted biologic therapy or lipid lowering), <span class="in">`type_slope()`</span> provides paired trajectory lines with horizontal reference thresholds:</span>
+<span id="cb8-171"><a href="#cb8-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-172"><a href="#cb8-172" aria-hidden="true" tabindex="-1"></a><span class="in">```{r paired-trajectory-demo, fig.width=8.0, fig.height=4.6}</span></span>
+<span id="cb8-173"><a href="#cb8-173" aria-hidden="true" tabindex="-1"></a><span class="co"># Paired GZMK / GZMB balance in blood before and after treatment</span></span>
+<span id="cb8-174"><a href="#cb8-174" aria-hidden="true" tabindex="-1"></a>paired_demo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb8-175"><a href="#cb8-175" aria-hidden="true" tabindex="-1"></a>  <span class="at">donor     =</span> <span class="fu">rep</span>(<span class="fu">paste0</span>(<span class="st">"PT"</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>), <span class="at">each =</span> <span class="dv">2</span>),</span>
+<span id="cb8-176"><a href="#cb8-176" aria-hidden="true" tabindex="-1"></a>  <span class="at">timepoint =</span> <span class="fu">factor</span>(<span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>), <span class="dv">8</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Before"</span>, <span class="st">"After"</span>)),</span>
+<span id="cb8-177"><a href="#cb8-177" aria-hidden="true" tabindex="-1"></a>  <span class="at">balance   =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.84</span>, <span class="sc">-</span><span class="fl">1.41</span>,  <span class="sc">-</span><span class="fl">1.80</span>, <span class="sc">-</span><span class="fl">0.10</span>,  <span class="sc">-</span><span class="fl">2.01</span>, <span class="sc">-</span><span class="fl">1.99</span>,  <span class="sc">-</span><span class="fl">1.49</span>, <span class="sc">-</span><span class="fl">1.52</span>,</span>
+<span id="cb8-178"><a href="#cb8-178" aria-hidden="true" tabindex="-1"></a>                 <span class="fl">0.03</span>,  <span class="fl">0.38</span>,   <span class="fl">0.44</span>,  <span class="fl">0.12</span>,  <span class="sc">-</span><span class="fl">0.22</span>, <span class="sc">-</span><span class="fl">0.15</span>,   <span class="fl">1.49</span>,  <span class="fl">1.12</span>),</span>
+<span id="cb8-179"><a href="#cb8-179" aria-hidden="true" tabindex="-1"></a>  <span class="at">cohort    =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"Atopic Dermatitis (Dupilumab)"</span>, <span class="st">"Atherosclerosis (Lipid Lowering)"</span>), <span class="at">each =</span> <span class="dv">8</span>)</span>
+<span id="cb8-180"><a href="#cb8-180" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-181"><a href="#cb8-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-182"><a href="#cb8-182" aria-hidden="true" tabindex="-1"></a>p_slope <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-183"><a href="#cb8-183" aria-hidden="true" tabindex="-1"></a>  balance <span class="sc">~</span> timepoint <span class="sc">|</span> cohort,</span>
+<span id="cb8-184"><a href="#cb8-184" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> paired_demo,</span>
+<span id="cb8-185"><a href="#cb8-185" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_slope</span>(</span>
+<span id="cb8-186"><a href="#cb8-186" aria-hidden="true" tabindex="-1"></a>    <span class="at">pair                     =</span> <span class="st">"donor"</span>,</span>
+<span id="cb8-187"><a href="#cb8-187" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line           =</span> <span class="dv">0</span>,</span>
+<span id="cb8-188"><a href="#cb8-188" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_linetype  =</span> <span class="st">"dashed"</span>,</span>
+<span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_linewidth =</span> <span class="fl">0.45</span>,</span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a>    <span class="at">reference_line_color     =</span> <span class="st">"grey50"</span>,</span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth                =</span> <span class="fl">0.85</span>,</span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>    <span class="at">point_size               =</span> <span class="fl">2.8</span></span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>  ),</span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>  <span class="at">title    =</span> <span class="st">"Paired Cellular Balance Before and After Therapy"</span>,</span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a>  <span class="at">subtitle =</span> <span class="st">"Horizontal Zero Line Marks GZMK+ vs GZMB+ Effector-Memory T-Cell Equivalence"</span>,</span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab     =</span> <span class="st">"Clinical Time Point"</span>,</span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab     =</span> <span class="fu">expression</span>(log[<span class="dv">2</span>]<span class="sc">~</span><span class="st">"(GZMK+ / GZMB+ Ratio)"</span>)</span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a>p_slope</span>
+<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-201"><a href="#cb8-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-202"><a href="#cb8-202" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-203"><a href="#cb8-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-204"><a href="#cb8-204" aria-hidden="true" tabindex="-1"></a><span class="fu">## Tumor Clonal Evolution: `type = "fishplot"` &amp; `type = "phylo_tree"`</span></span>
+<span id="cb8-205"><a href="#cb8-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-206"><a href="#cb8-206" aria-hidden="true" tabindex="-1"></a>Modeled after @sng2026genomic (*Nature Reviews Gastroenterology &amp; Hepatology* 2026, colorectal cancer genomic and epigenomic evolution), <span class="in">`type_fishplot()`</span> (alias <span class="in">`type_clonal_evolution()`</span>) and <span class="in">`type_phylo_tree()`</span> assemble multi-panel tumor evolution figures combining nested Muller/fishplot trajectories, driver-mutation callouts, stage landmarks (<span class="in">`Adenoma`</span> $t_1$ / <span class="in">`Carcinoma`</span> $t_2$), high-plasticity expression heatmaps, clonal phylogenetic trees, and variant allele frequency (VAF) histograms:</span>
+<span id="cb8-207"><a href="#cb8-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-208"><a href="#cb8-208" aria-hidden="true" tabindex="-1"></a><span class="in">```{r clonal-evolution-demo, fig.width=9.5, fig.height=7.8, message=FALSE, warning=FALSE}</span></span>
+<span id="cb8-209"><a href="#cb8-209" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cliomicplot)</span>
+<span id="cb8-210"><a href="#cb8-210" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb8-211"><a href="#cb8-211" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork)</span>
+<span id="cb8-212"><a href="#cb8-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-213"><a href="#cb8-213" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">generate_demo_clonal_evolution</span>()</span>
+<span id="cb8-214"><a href="#cb8-214" aria-hidden="true" tabindex="-1"></a><span class="fu">clitheme</span>(<span class="st">"nature"</span>)</span>
+<span id="cb8-215"><a href="#cb8-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-216"><a href="#cb8-216" aria-hidden="true" tabindex="-1"></a>p_fish <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(</span>
+<span id="cb8-217"><a href="#cb8-217" aria-hidden="true" tabindex="-1"></a>  size <span class="sc">~</span> time <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>fish_df,</span>
+<span id="cb8-218"><a href="#cb8-218" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="fu">type_fishplot</span>(<span class="at">landmarks =</span> d<span class="sc">$</span>landmarks_df, <span class="at">events =</span> d<span class="sc">$</span>events_df)</span>
+<span id="cb8-219"><a href="#cb8-219" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"a"</span>)</span>
+<span id="cb8-220"><a href="#cb8-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-221"><a href="#cb8-221" aria-hidden="true" tabindex="-1"></a>p_hm <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>expr_df, <span class="fu">aes</span>(Sample, Gene, <span class="at">fill =</span> Expression)) <span class="sc">+</span></span>
+<span id="cb8-222"><a href="#cb8-222" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_tile</span>() <span class="sc">+</span></span>
+<span id="cb8-223"><a href="#cb8-223" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_viridis_c</span>(<span class="at">option =</span> <span class="st">"plasma"</span>, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.9</span>), <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"High"</span>), <span class="at">name =</span> <span class="st">"Gene</span><span class="sc">\n</span><span class="st">expression"</span>) <span class="sc">+</span></span>
+<span id="cb8-224"><a href="#cb8-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"High plasticity"</span>, <span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb8-225"><a href="#cb8-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>(<span class="at">base_size =</span> <span class="dv">9</span>) <span class="sc">+</span></span>
+<span id="cb8-226"><a href="#cb8-226" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="fl">8.5</span>, <span class="at">face =</span> <span class="st">"bold"</span>, <span class="at">hjust =</span> <span class="fl">0.5</span>),</span>
+<span id="cb8-227"><a href="#cb8-227" aria-hidden="true" tabindex="-1"></a>        <span class="at">legend.key.height =</span> <span class="fu">unit</span>(<span class="dv">4</span>, <span class="st">"mm"</span>), <span class="at">legend.key.width =</span> <span class="fu">unit</span>(<span class="fl">2.8</span>, <span class="st">"mm"</span>))</span>
+<span id="cb8-228"><a href="#cb8-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-229"><a href="#cb8-229" aria-hidden="true" tabindex="-1"></a>p_top <span class="ot">&lt;-</span> (p_fish <span class="sc">|</span> p_hm) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">widths =</span> <span class="fu">c</span>(<span class="fl">4.6</span>, <span class="fl">1.0</span>))</span>
+<span id="cb8-230"><a href="#cb8-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-231"><a href="#cb8-231" aria-hidden="true" tabindex="-1"></a>p_tb <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>tree_branched, <span class="at">type =</span> <span class="fu">type_phylo_tree</span>(<span class="at">scale_bar =</span> <span class="cn">TRUE</span>)) <span class="sc">+</span></span>
+<span id="cb8-232"><a href="#cb8-232" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"b"</span>)</span>
+<span id="cb8-233"><a href="#cb8-233" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-234"><a href="#cb8-234" aria-hidden="true" tabindex="-1"></a>p_tc <span class="ot">&lt;-</span> <span class="fu">cliplot</span>(y <span class="sc">~</span> x <span class="sc">|</span> clone, <span class="at">data =</span> d<span class="sc">$</span>tree_sweep, <span class="at">type =</span> <span class="fu">type_phylo_tree</span>()) <span class="sc">+</span></span>
+<span id="cb8-235"><a href="#cb8-235" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">3.55</span>, <span class="at">xmax =</span> <span class="fl">4.45</span>, <span class="at">ymin =</span> <span class="fl">0.35</span>, <span class="at">ymax =</span> <span class="fl">0.95</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#555555"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb8-236"><a href="#cb8-236" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">4.0</span>, <span class="at">y =</span> <span class="fl">1.05</span>, <span class="at">label =</span> <span class="st">"Extinct</span><span class="sc">\n</span><span class="st">subclone"</span>, <span class="at">size =</span> <span class="fl">2.6</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
+<span id="cb8-237"><a href="#cb8-237" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"rect"</span>, <span class="at">xmin =</span> <span class="fl">5.4</span>, <span class="at">xmax =</span> <span class="fl">6.0</span>, <span class="at">ymin =</span> <span class="sc">-</span><span class="fl">0.72</span>, <span class="at">ymax =</span> <span class="fl">0.72</span>, <span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"#555555"</span>, <span class="at">linewidth =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb8-238"><a href="#cb8-238" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">5.7</span>, <span class="at">y =</span> <span class="fl">0.88</span>, <span class="at">label =</span> <span class="st">"Passenger</span><span class="sc">\n</span><span class="st">mutations"</span>, <span class="at">size =</span> <span class="fl">2.6</span>, <span class="at">lineheight =</span> <span class="fl">0.95</span>) <span class="sc">+</span></span>
+<span id="cb8-239"><a href="#cb8-239" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>)) <span class="sc">+</span> <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"c"</span>)</span>
+<span id="cb8-240"><a href="#cb8-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-241"><a href="#cb8-241" aria-hidden="true" tabindex="-1"></a>p_vd <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>vaf_early, <span class="fu">aes</span>(VAF, <span class="at">fill =</span> Clone)) <span class="sc">+</span></span>
+<span id="cb8-242"><a href="#cb8-242" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">34</span>, <span class="at">position =</span> <span class="st">"identity"</span>, <span class="at">alpha =</span> <span class="fl">0.82</span>) <span class="sc">+</span></span>
+<span id="cb8-243"><a href="#cb8-243" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Neutral tail"</span> <span class="ot">=</span> <span class="st">"#8E99A4"</span>, <span class="st">"PIK3CA"</span> <span class="ot">=</span> <span class="st">"#9DD84B"</span>, <span class="st">"KRAS"</span> <span class="ot">=</span> <span class="st">"#E6B422"</span>, <span class="st">"Clonal peak"</span> <span class="ot">=</span> <span class="st">"#45B3B8"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb8-244"><a href="#cb8-244" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.38</span>, <span class="at">y =</span> <span class="dv">145</span>, <span class="at">label =</span> <span class="st">"Clonal peak"</span>, <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb8-245"><a href="#cb8-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"d"</span>, <span class="at">x =</span> <span class="st">"VAF"</span>, <span class="at">y =</span> <span class="st">"Number of mutations"</span>) <span class="sc">+</span></span>
+<span id="cb8-246"><a href="#cb8-246" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">9.5</span>) <span class="sc">+</span></span>
+<span id="cb8-247"><a href="#cb8-247" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(), <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb8-248"><a href="#cb8-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-249"><a href="#cb8-249" aria-hidden="true" tabindex="-1"></a>p_ve <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(d<span class="sc">$</span>vaf_late, <span class="fu">aes</span>(VAF, <span class="at">fill =</span> Clone)) <span class="sc">+</span></span>
+<span id="cb8-250"><a href="#cb8-250" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">34</span>, <span class="at">position =</span> <span class="st">"identity"</span>, <span class="at">alpha =</span> <span class="fl">0.86</span>) <span class="sc">+</span></span>
+<span id="cb8-251"><a href="#cb8-251" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Passenger tail"</span> <span class="ot">=</span> <span class="st">"#C0392B"</span>, <span class="st">"Clonal peak"</span> <span class="ot">=</span> <span class="st">"#F28E2B"</span>), <span class="at">guide =</span> <span class="st">"none"</span>) <span class="sc">+</span></span>
+<span id="cb8-252"><a href="#cb8-252" aria-hidden="true" tabindex="-1"></a>  <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">0.38</span>, <span class="at">y =</span> <span class="dv">165</span>, <span class="at">label =</span> <span class="st">"Clonal peak"</span>, <span class="at">size =</span> <span class="fl">2.8</span>, <span class="at">fontface =</span> <span class="st">"bold"</span>) <span class="sc">+</span></span>
+<span id="cb8-253"><a href="#cb8-253" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">tag =</span> <span class="st">"e"</span>, <span class="at">x =</span> <span class="st">"VAF"</span>, <span class="at">y =</span> <span class="st">"Number of mutations"</span>) <span class="sc">+</span></span>
+<span id="cb8-254"><a href="#cb8-254" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_classic</span>(<span class="at">base_size =</span> <span class="fl">9.5</span>) <span class="sc">+</span></span>
+<span id="cb8-255"><a href="#cb8-255" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text =</span> <span class="fu">element_blank</span>(), <span class="at">axis.ticks =</span> <span class="fu">element_blank</span>(), <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb8-256"><a href="#cb8-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-257"><a href="#cb8-257" aria-hidden="true" tabindex="-1"></a>p_top <span class="sc">/</span> (p_tb <span class="sc">|</span> p_tc) <span class="sc">/</span> (p_vd <span class="sc">|</span> p_ve) <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">1.65</span>, <span class="fl">0.72</span>, <span class="fl">0.88</span>))</span>
+<span id="cb8-258"><a href="#cb8-258" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-259"><a href="#cb8-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-260"><a href="#cb8-260" aria-hidden="true" tabindex="-1"></a><span class="fu">### Tumor Evolutionary Modes: Borderless Nested Fishplots</span></span>
+<span id="cb8-261"><a href="#cb8-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-262"><a href="#cb8-262" aria-hidden="true" tabindex="-1"></a><span class="in">`generate_demo_evolution_modes()`</span> and <span class="in">`type_fishplot(axes = FALSE, border_color = NA, passengers = FALSE)`</span> compare the five canonical modes of tumor evolution—linear, natural selection, neutral evolution, punctuated evolution, and the unified sequential model:</span>
+<span id="cb8-263"><a href="#cb8-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-264"><a href="#cb8-264" aria-hidden="true" tabindex="-1"></a><span class="in">```{r evolution-modes-demo, fig.width=7.5, fig.height=9.2, message=FALSE, warning=FALSE}</span></span>
+<span id="cb8-265"><a href="#cb8-265" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">generate_demo_evolution_modes</span>()</span>
+<span id="cb8-266"><a href="#cb8-266" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-267"><a href="#cb8-267" aria-hidden="true" tabindex="-1"></a>make_ev_panel <span class="ot">&lt;-</span> <span class="cf">function</span>(item, title_txt, tag_txt) {</span>
+<span id="cb8-268"><a href="#cb8-268" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cliplot</span>(</span>
+<span id="cb8-269"><a href="#cb8-269" aria-hidden="true" tabindex="-1"></a>    size <span class="sc">~</span> time <span class="sc">|</span> clone,</span>
+<span id="cb8-270"><a href="#cb8-270" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> item<span class="sc">$</span>fish_df,</span>
+<span id="cb8-271"><a href="#cb8-271" aria-hidden="true" tabindex="-1"></a>    <span class="at">type =</span> <span class="fu">type_fishplot</span>(</span>
+<span id="cb8-272"><a href="#cb8-272" aria-hidden="true" tabindex="-1"></a>      <span class="at">parent =</span> <span class="st">"parent"</span>, <span class="at">events =</span> item<span class="sc">$</span>events_df,</span>
+<span id="cb8-273"><a href="#cb8-273" aria-hidden="true" tabindex="-1"></a>      <span class="at">passengers =</span> <span class="cn">FALSE</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>, <span class="at">border_color =</span> <span class="cn">NA</span>,</span>
+<span id="cb8-274"><a href="#cb8-274" aria-hidden="true" tabindex="-1"></a>      <span class="at">alpha =</span> <span class="fl">0.92</span>, <span class="at">palette =</span> item<span class="sc">$</span>palette</span>
+<span id="cb8-275"><a href="#cb8-275" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-276"><a href="#cb8-276" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-277"><a href="#cb8-277" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_void</span>() <span class="sc">+</span></span>
+<span id="cb8-278"><a href="#cb8-278" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(<span class="at">title =</span> title_txt, <span class="at">tag =</span> tag_txt) <span class="sc">+</span></span>
+<span id="cb8-279"><a href="#cb8-279" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>,</span>
+<span id="cb8-280"><a href="#cb8-280" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>, <span class="at">size =</span> <span class="dv">11</span>),</span>
+<span id="cb8-281"><a href="#cb8-281" aria-hidden="true" tabindex="-1"></a>          <span class="at">plot.tag =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">13</span>, <span class="at">face =</span> <span class="st">"bold"</span>))</span>
+<span id="cb8-282"><a href="#cb8-282" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-283"><a href="#cb8-283" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-284"><a href="#cb8-284" aria-hidden="true" tabindex="-1"></a>pA <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>linear, <span class="st">"Linear evolution"</span>, <span class="st">"A"</span>)</span>
+<span id="cb8-285"><a href="#cb8-285" aria-hidden="true" tabindex="-1"></a>pB <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>selection, <span class="st">"ITH generated by</span><span class="sc">\n</span><span class="st">natural selection"</span>, <span class="st">"B"</span>)</span>
+<span id="cb8-286"><a href="#cb8-286" aria-hidden="true" tabindex="-1"></a>pC <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>neutral, <span class="st">"ITH generated by</span><span class="sc">\n</span><span class="st">neutral evolution"</span>, <span class="st">"C"</span>)</span>
+<span id="cb8-287"><a href="#cb8-287" aria-hidden="true" tabindex="-1"></a>pD <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>punctuated, <span class="st">"Punctuated evolution"</span>, <span class="st">"D"</span>)</span>
+<span id="cb8-288"><a href="#cb8-288" aria-hidden="true" tabindex="-1"></a>pE <span class="ot">&lt;-</span> <span class="fu">make_ev_panel</span>(m<span class="sc">$</span>unified, <span class="st">"Unified sequential model"</span>, <span class="st">"E"</span>)</span>
+<span id="cb8-289"><a href="#cb8-289" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-290"><a href="#cb8-290" aria-hidden="true" tabindex="-1"></a>(pA <span class="sc">|</span> pB) <span class="sc">/</span> (pC <span class="sc">|</span> pD) <span class="sc">/</span> pE <span class="sc">+</span> <span class="fu">plot_layout</span>(<span class="at">heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">1.4</span>))</span>
+<span id="cb8-291"><a href="#cb8-291" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb8-292"><a href="#cb8-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-293"><a href="#cb8-293" aria-hidden="true" tabindex="-1"></a>---</span>
+<span id="cb8-294"><a href="#cb8-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-295"><a href="#cb8-295" aria-hidden="true" tabindex="-1"></a><span class="fu">## Chapter Reference: Functions, Options, and Outputs</span></span>
+<span id="cb8-296"><a href="#cb8-296" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-297"><a href="#cb8-297" aria-hidden="true" tabindex="-1"></a><span class="fu">### Core Functions and Key Options</span></span>
+<span id="cb8-298"><a href="#cb8-298" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-299"><a href="#cb8-299" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Purpose <span class="pp">|</span> Key Options &amp; Defaults <span class="pp">|</span> Output <span class="pp">|</span></span>
+<span id="cb8-300"><a href="#cb8-300" aria-hidden="true" tabindex="-1"></a><span class="pp">|:---|:---|:---|:---|</span></span>
+<span id="cb8-301"><a href="#cb8-301" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_manhattan()`</span> <span class="pp">|</span> Genome-wide association (GWAS / mGWAS) Manhattan plot across chromosomes with lead-locus labeling. <span class="pp">|</span> <span class="in">`threshold = 0.05`</span>, <span class="in">`is_already_log10 = FALSE`</span>, <span class="in">`point_size = 1.2`</span>, <span class="in">`chr_colors = c("#2B5C8F", "#82B0D2")`</span>, <span class="in">`highlight_color = "#E64B35"`</span>, <span class="in">`label_hits = TRUE`</span>, <span class="in">`label_col = NULL`</span>, <span class="in">`max_overlaps = 25`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders alternating chromosome blocks, significance threshold line, highlighted lead variants, and repelled locus labels. <span class="pp">|</span></span>
+<span id="cb8-302"><a href="#cb8-302" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_mr_coloc()`</span> <span class="pp">|</span> Proteome-wide Mendelian randomization and colocalization (PP.H4 / PP.H3) evidence grid. <span class="pp">|</span> <span class="in">`beta_col`</span>, <span class="in">`se_col`</span>, <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, <span class="in">`pp3_col`</span>, <span class="in">`fdr_col`</span>, <span class="in">`p_threshold = 0.05`</span>, <span class="in">`bonferroni = TRUE`</span>, <span class="in">`coloc_threshold = 0.8`</span>, <span class="in">`discordant_threshold = 0.8`</span>, <span class="in">`colors = c("#2166AC", "white", "#B2182B")`</span>, <span class="in">`limits = c(-6, 6)`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; draws a diverging Wald-ratio $z$-score matrix overlaid with triangle glyphs marking strong colocalization ($\text{PP.H4} \ge 0.8$) and discordance flags. <span class="pp">|</span></span>
+<span id="cb8-303"><a href="#cb8-303" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_composition()`</span> <span class="pp">|</span> Stacked relative-abundance / cell-lineage composition bars with an aligned clinical cohort track. <span class="pp">|</span> <span class="in">`sample_col`</span>, <span class="in">`lineage_col`</span>, <span class="in">`share_col`</span>, <span class="in">`track_col`</span>, <span class="in">`facet_col`</span>, <span class="in">`track_y = -0.05`</span>, <span class="in">`palette = "nature"`</span>, <span class="in">`show_percentages = TRUE`</span>, <span class="in">`reorder_by_track = TRUE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders 100% stacked sample bars ordered by clinical phenotype track with a bottom phenotype ribbon. <span class="pp">|</span></span>
+<span id="cb8-304"><a href="#cb8-304" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_slope()`</span> <span class="pp">|</span> Paired immune-ageing or pre/post trajectory comparisons across matched donors. <span class="pp">|</span> <span class="in">`pair`</span>, <span class="in">`color_by`</span>, <span class="in">`linewidth = 0.65`</span>, <span class="in">`point_size = 2.6`</span>, <span class="in">`reference_line = NULL`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> object; renders paired slopes connecting matched observations. <span class="pp">|</span></span>
+<span id="cb8-305"><a href="#cb8-305" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`type_fishplot()`</span> / <span class="in">`type_phylo_tree()`</span> <span class="pp">|</span> Nested Muller/fishplot clonal evolution and clonal phylogenetic trees (<span class="in">`generate_demo_clonal_evolution()`</span>). <span class="pp">|</span> <span class="in">`parent`</span>, <span class="in">`landmarks`</span>, <span class="in">`events`</span>, <span class="in">`passengers = TRUE`</span>, <span class="in">`extinct`</span>, <span class="in">`scale_bar = FALSE`</span> <span class="pp">|</span> <span class="in">`cliplot_type`</span> objects for multi-panel tumor evolution and VAF composites. <span class="pp">|</span></span>
+<span id="cb8-306"><a href="#cb8-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-307"><a href="#cb8-307" aria-hidden="true" tabindex="-1"></a><span class="fu">### Working with the Output</span></span>
+<span id="cb8-308"><a href="#cb8-308" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-309"><a href="#cb8-309" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_manhattan()`</span>, set <span class="in">`threshold = 5e-8`</span> for standard human GWAS or <span class="in">`1e-5`</span> for suggestive mGWAS loci; set <span class="in">`is_already_log10 = TRUE`</span> if the y-column is already $-\log_{10}(P)$.</span>
+<span id="cb8-310"><a href="#cb8-310" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>In <span class="in">`type_mr_coloc()`</span>, columns for <span class="in">`z_col`</span>, <span class="in">`p_col`</span>, <span class="in">`pp4_col`</span>, and <span class="in">`pp3_col`</span> can be auto-detected from standard summary tables or named explicitly for full reproducibility.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
